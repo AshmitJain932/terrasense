@@ -40,6 +40,7 @@ KEEP_PROPS = (
     "platform",
     "eo:cloud_cover",
     "s2:processing_baseline",
+    "earthsearch:boa_offset_applied",
     "view:sun_elevation",
     "view:sun_azimuth",
     "proj:epsg",
@@ -136,6 +137,12 @@ class EarthSearchSentinel2:
                 assets["SCL"] = _rb(a["scl"])
             except KeyError:
                 continue  # incomplete item: skip rather than guess
+            if f["properties"].get("earthsearch:boa_offset_applied"):
+                # Earth Search has already shifted the DNs of baseline >= 04.00 items so that DN * scale is BOA
+                # reflectance, but raster:bands still advertises offset -0.1. Applying it again pushed dark and
+                # bright-red pixels negative (12-28 % of clear desert pixels; NDVI outside [-1, 1]).
+                for b in S2_ASSET_FOR_BAND:
+                    assets[b]["offset"] = 0.0
             if "visual" in a:
                 assets["visual"] = {"href": a["visual"]["href"]}
             p = f["properties"]
