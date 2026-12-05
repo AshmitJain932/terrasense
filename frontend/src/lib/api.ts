@@ -41,7 +41,10 @@ async function handle(r: Response) {
     let msg = r.statusText;
     try {
       const j = await r.json();
-      msg = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail);
+      msg = typeof j.detail === "string" ? j.detail
+        : Array.isArray(j.detail) ? j.detail.map((d: { loc?: string[]; msg?: string }) =>
+          `${(d.loc ?? []).filter((x) => x !== "body").join(".")}: ${d.msg ?? "invalid"}`).join("; ")
+        : JSON.stringify(j.detail);
     } catch {
       /* not JSON */
     }

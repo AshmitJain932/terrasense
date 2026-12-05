@@ -212,10 +212,10 @@ function ImageryPanel({ assets, reload, setOverlays }: { assets: Asset[]; reload
       </form>
       <div className="card">
         <h3 className="mb-1 font-semibold">Assets in area ({assets.length})</h3>
-        {assets.length ? <div className="max-h-72 overflow-y-auto"><table className="w-full text-xs"><thead className="text-left muted"><tr><th>Date</th><th>Sensor</th><th>Clear</th><th /></tr></thead>
+        {assets.length ? <div className="max-h-72 overflow-y-auto"><table className="w-full text-xs"><thead className="text-left muted"><tr><th>Date</th><th>Sensor</th><th title="share of the area covered by the scene">Cover</th><th title="share of the area clear of cloud/shadow">Clear</th><th /></tr></thead>
           <tbody>{assets.map((a) => (
             <tr key={a.id} className="border-t border-slate-100 dark:border-slate-800">
-              <td>{date(a.acquired_at)}</td><td>{a.sensor}{a.platform ? ` (${a.platform})` : ""}</td><td>{pct(a.clear_fraction)}</td>
+              <td>{date(a.acquired_at)}</td><td>{a.sensor}{a.platform ? ` (${a.platform})` : ""}</td><td>{pct(a.valid_fraction)}</td><td>{pct(a.clear_fraction)}</td>
               <td><button className="underline" onClick={() => setView(view === a.id ? null : a.id)}>{view === a.id ? "hide" : "view"}</button></td></tr>))}</tbody></table></div>
           : <Empty>No imagery yet.</Empty>}
       </div>

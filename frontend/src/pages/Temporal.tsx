@@ -50,7 +50,7 @@ export default function Temporal() {
                 <Tooltip labelFormatter={(t) => new Date(Number(t)).toISOString().slice(0, 10)}
                   formatter={(v, _n, item) => [`${num(Number(v), 3)} (clear ${pct((item.payload as { clear: number }).clear)})`, index]}
                   contentStyle={{ fontSize: 12 }} />
-                <Line dataKey="value" stroke="#257de0" strokeWidth={2} dot={{ r: 4, strokeWidth: 2, stroke: "#ffffff" }} activeDot={{ r: 6 }} isAnimationActive={false} />
+                <Line dataKey="value" stroke="#257de0" strokeWidth={2} dot={{ r: 4, fill: "#257de0", strokeWidth: 2, stroke: "var(--color-white, #fff)" }} activeDot={{ r: 6, fill: "#257de0" }} connectNulls isAnimationActive={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>

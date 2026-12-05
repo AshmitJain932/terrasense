@@ -148,3 +148,13 @@ def test_scl_and_heuristic_masks():
 def test_sanitise_tags_bounds():
     t = sanitise_tags({f"k{i}": "x" * 1000 for i in range(100)})
     assert len(t) == 64 and all(len(v) <= 256 for v in t.values())
+
+
+def test_polygon_vertex_limit():
+    import math
+    from terramind.geo.grid import validate_polygon_geojson
+    ring = [[73 + 0.01 * math.cos(t / 3000 * 2 * math.pi), 19 + 0.01 * math.sin(t / 3000 * 2 * math.pi)] for t in range(3000)]
+    ring.append(ring[0])
+    with pytest.raises(ValueError, match="vertices"):
+        validate_polygon_geojson({"type": "Polygon", "coordinates": [ring]})
+    assert validate_polygon_geojson({"type": "Polygon", "coordinates": [ring[::2] + [ring[0]]]}).is_valid

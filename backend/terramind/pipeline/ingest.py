@@ -191,12 +191,21 @@ def build_temporal_memory(db: Session, area: Area, collection: str, start: datet
     individual scene failures and reports them; previously ingested data is never removed."""
     prov = get_provider(collection)
     from shapely.geometry import mapping
-    scenes = prov.search(mapping(to_shape(area.geom)), start, end, max_cloud=max_cloud, limit=max_scenes)
-    # one scene per date: keep the lowest provider cloud cover when tiles overlap
+    aoi = to_shape(area.geom)
+    # Adjacent tiles / orbit segments of the same pass return several items per day: search wide, then keep one
+    # scene per date - the one whose footprint covers most of the area, then the lowest provider cloud cover.
+    scenes = prov.search(mapping(aoi), start, end, max_cloud=max_cloud, limit=min(3 * max_scenes, 500))
+
+    def rank(sc):
+        try:
+            cov = shape(sc.footprint).intersection(aoi).area / max(aoi.area, 1e-12)
+        except Exception:  # noqa: BLE001 - malformed footprint: rank last
+            cov = 0.0
+        return (round(cov, 3), -(sc.cloud_cover if sc.cloud_cover is not None else 100))
     by_day: dict = {}
     for s in scenes:
         k = s.acquired_at.date()
-        if k not in by_day or (s.cloud_cover or 100) < (by_day[k].cloud_cover or 100):
+        if k not in by_day or rank(s) > rank(by_day[k]):
             by_day[k] = s
     scenes = sorted(by_day.values(), key=lambda s: s.acquired_at)[:max_scenes]
     created, skipped, failed = 0, 0, []

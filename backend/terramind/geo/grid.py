@@ -85,8 +85,13 @@ def area_mask(grid: Grid, geom_4326) -> np.ndarray:
     return geometry_mask([mapping(g)], (grid.height, grid.width), grid.transform, invert=True)
 
 
-def validate_polygon_geojson(geojson: dict, max_km2: float = 2500.0) -> Polygon:
+def validate_polygon_geojson(geojson: dict, max_km2: float = 2500.0, max_vertices: int = 2000) -> Polygon:
     """Validate a user polygon. Raises ValueError with a human-readable reason."""
+    if not isinstance(geojson, dict):
+        raise ValueError("geometry must be a GeoJSON object")
+    n = sum(len(r) for r in geojson.get("coordinates") or [] if isinstance(r, list | tuple))
+    if n > max_vertices:  # checked before shapely parses it, so huge payloads are cheap to refuse
+        raise ValueError(f"polygon has {n} vertices; limit is {max_vertices}")
     try:
         g = shape(geojson)
     except Exception as e:  # noqa: BLE001 - shapely raises many types for malformed input

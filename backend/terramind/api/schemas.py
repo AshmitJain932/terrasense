@@ -20,7 +20,8 @@ class RegisterIn(BaseModel):
 
 
 class LoginIn(BaseModel):
-    email: EmailStr
+    # Not EmailStr: login only looks the address up; format rules belong to registration.
+    email: str = Field(min_length=3, max_length=320)
     password: str = Field(max_length=256)
 
 

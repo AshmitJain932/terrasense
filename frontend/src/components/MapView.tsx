@@ -1,7 +1,11 @@
 import * as maplibregl from "maplibre-gl";
 import type { GeoJSONSource, Map as MLMap } from "maplibre-gl";
-import { useEffect, useRef } from "react";
+// MapLibre 6 ships its worker as a separate self-contained module; let Vite emit it and tell MapLibre where it is.
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { ASSESSMENT_COLOR } from "../lib/format";
+import { useEffect, useRef } from "react";
+
+maplibregl.setWorkerUrl(workerUrl);
 
 export interface Overlay {
   id: string;
