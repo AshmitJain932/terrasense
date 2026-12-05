@@ -1,0 +1,630 @@
+{
+ "design": "(semi-synthetic, stated plainly):\n  * REAL data: Sentinel-2 L2A time series (Earth Search, 2022-2024) over 7 sites with different seasonality\n    (cropland, rice, deciduous forest, savanna, desert, dense urban). Clouds, shadows, haze, phenology, gaps and\n    SCL mask errors are real. Values are per-object means over clear pixels, exactly like\n    pipeline/verify._object_series.\n  * SYNTHETIC perturbation: for random 6x6-pixel objects we ADD a known offset to the object's index series:\n      - none       : untouched series (any \"persistent\" verdict is spurious, or real unknown change - upper bound)\n      - persistent : offset from the after-date onwards (lasting change, e.g. clearing / construction)\n      - transient1 : offset on the after-date only (e.g. undetected cloud, smoke, ephemeral flooding)\n      - transient2 : offset on the after-date and the next clear acquisition (a two-week event)\n    Offsets of 0.10 / 0.20 / 0.30 index units, random sign. No imagery is fabricated; only index values are\n    perturbed, and every result row says which scenario it came from.\n  * Verifiers compared on the same series:\n      - next_obs      : persistent if the first later clear observation still differs from the pre-change median\n                        by >= half the after-date difference, same sign (a common heuristic);\n      - static_kofn   : k-of-n (3 of 5) persistence vs a STATIC baseline (median, robust std of all pre obs);\n      - terramind     : k-of-n (3 of 5) vs a seasonal HARMONIC baseline (ai/temporal.object_temporal_evidence).",
+ "index": "NDVI",
+ "period": [
+  "2022-01-01",
+  "2024-12-31"
+ ],
+ "n_rows": 8400,
+ "scene_counts": {
+  "punjab_cropland": 164,
+  "bangladesh_rice": 138,
+  "bavaria_forest": 79,
+  "nairobi_savanna": 142,
+  "arizona_desert": 190,
+  "mumbai_urban": 147,
+  "iowa_cropland": 260
+ },
+ "by_scenario": {
+  "none": {
+   "n": 840,
+   "next_obs": {
+    "persistent": 0.6726,
+    "transient": 0.3274,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.6726
+   },
+   "static_kofn": {
+    "persistent": 0.0476,
+    "transient": 0.9524,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.0476
+   },
+   "terramind": {
+    "persistent": 0.0155,
+    "transient": 0.0143,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.9702,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.0155
+   }
+  },
+  "persistent@0.10": {
+   "n": 840,
+   "next_obs": {
+    "persistent": 0.8381,
+    "transient": 0.1619,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.8381
+   },
+   "static_kofn": {
+    "persistent": 0.2595,
+    "transient": 0.7405,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.2595
+   },
+   "terramind": {
+    "persistent": 0.1702,
+    "transient": 0.0417,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.7881,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.1702
+   }
+  },
+  "persistent@0.20": {
+   "n": 840,
+   "next_obs": {
+    "persistent": 0.8869,
+    "transient": 0.1131,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.8869
+   },
+   "static_kofn": {
+    "persistent": 0.4131,
+    "transient": 0.5869,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.4131
+   },
+   "terramind": {
+    "persistent": 0.3738,
+    "transient": 0.0464,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.5798,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.3738
+   }
+  },
+  "persistent@0.30": {
+   "n": 840,
+   "next_obs": {
+    "persistent": 0.9345,
+    "transient": 0.0655,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.9345
+   },
+   "static_kofn": {
+    "persistent": 0.5381,
+    "transient": 0.4619,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.5381
+   },
+   "terramind": {
+    "persistent": 0.494,
+    "transient": 0.0464,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.4595,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.494
+   }
+  },
+  "transient1@0.10": {
+   "n": 840,
+   "next_obs": {
+    "persistent": 0.3488,
+    "transient": 0.6512,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.3488
+   },
+   "static_kofn": {
+    "persistent": 0.0476,
+    "transient": 0.9524,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.0476
+   },
+   "terramind": {
+    "persistent": 0.0155,
+    "transient": 0.2012,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.7833,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.0155
+   }
+  },
+  "transient1@0.20": {
+   "n": 840,
+   "next_obs": {
+    "persistent": 0.2298,
+    "transient": 0.7702,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.2298
+   },
+   "static_kofn": {
+    "persistent": 0.0488,
+    "transient": 0.9512,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.0488
+   },
+   "terramind": {
+    "persistent": 0.0238,
+    "transient": 0.4048,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.5714,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.0238
+   }
+  },
+  "transient1@0.30": {
+   "n": 840,
+   "next_obs": {
+    "persistent": 0.1667,
+    "transient": 0.8333,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.1667
+   },
+   "static_kofn": {
+    "persistent": 0.044,
+    "transient": 0.956,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.044
+   },
+   "terramind": {
+    "persistent": 0.0143,
+    "transient": 0.5179,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.4679,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.0143
+   }
+  },
+  "transient2@0.10": {
+   "n": 840,
+   "next_obs": {
+    "persistent": 0.8345,
+    "transient": 0.1655,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.8345
+   },
+   "static_kofn": {
+    "persistent": 0.0488,
+    "transient": 0.9512,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.0488
+   },
+   "terramind": {
+    "persistent": 0.0143,
+    "transient": 0.1917,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.794,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.0143
+   }
+  },
+  "transient2@0.20": {
+   "n": 840,
+   "next_obs": {
+    "persistent": 0.8893,
+    "transient": 0.1107,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.8893
+   },
+   "static_kofn": {
+    "persistent": 0.0524,
+    "transient": 0.9476,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.0524
+   },
+   "terramind": {
+    "persistent": 0.0262,
+    "transient": 0.3726,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.6012,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.0262
+   }
+  },
+  "transient2@0.30": {
+   "n": 840,
+   "next_obs": {
+    "persistent": 0.931,
+    "transient": 0.069,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.931
+   },
+   "static_kofn": {
+    "persistent": 0.056,
+    "transient": 0.944,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.0,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.056
+   },
+   "terramind": {
+    "persistent": 0.0179,
+    "transient": 0.5143,
+    "undetermined": 0.0,
+    "not_diagnostic": 0.4679,
+    "insufficient_data": 0.0,
+    "persistent_given_decided": 0.0179
+   }
+  }
+ },
+ "by_site": {
+  "punjab_cropland": {
+   "next_obs": {
+    "persistent_recall": 0.8611,
+    "persistent_called_transient": 0.1389,
+    "persistent_not_diagnostic": 0.0,
+    "transient1_false_persistent": 0.4417,
+    "transient2_false_persistent": 0.875,
+    "none_false_persistent": 0.8083,
+    "insufficient": 0.0
+   },
+   "static_kofn": {
+    "persistent_recall": 0.0583,
+    "persistent_called_transient": 0.9417,
+    "persistent_not_diagnostic": 0.0,
+    "transient1_false_persistent": 0.0,
+    "transient2_false_persistent": 0.0,
+    "none_false_persistent": 0.0,
+    "insufficient": 0.0
+   },
+   "terramind": {
+    "persistent_recall": 0.0194,
+    "persistent_called_transient": 0.0167,
+    "persistent_not_diagnostic": 0.9639,
+    "transient1_false_persistent": 0.0,
+    "transient2_false_persistent": 0.0,
+    "none_false_persistent": 0.0,
+    "insufficient": 0.0
+   }
+  },
+  "bangladesh_rice": {
+   "next_obs": {
+    "persistent_recall": 0.7333,
+    "persistent_called_transient": 0.2667,
+    "persistent_not_diagnostic": 0.0,
+    "transient1_false_persistent": 0.4639,
+    "transient2_false_persistent": 0.7389,
+    "none_false_persistent": 0.6167,
+    "insufficient": 0.0
+   },
+   "static_kofn": {
+    "persistent_recall": 0.0833,
+    "persistent_called_transient": 0.9167,
+    "persistent_not_diagnostic": 0.0,
+    "transient1_false_persistent": 0.0,
+    "transient2_false_persistent": 0.0,
+    "none_false_persistent": 0.0,
+    "insufficient": 0.0
+   },
+   "terramind": {
+    "persistent_recall": 0.0667,
+    "persistent_called_transient": 0.0611,
+    "persistent_not_diagnostic": 0.8722,
+    "transient1_false_persistent": 0.0,
+    "transient2_false_persistent": 0.0,
+    "none_false_persistent": 0.0,
+    "insufficient": 0.0
+   }
+  },
+  "bavaria_forest": {
+   "next_obs": {
+    "persistent_recall": 0.9111,
+    "persistent_called_transient": 0.0889,
+    "persistent_not_diagnostic": 0.0,
+    "transient1_false_persistent": 0.1194,
+    "transient2_false_persistent": 0.8861,
+    "none_false_persistent": 0.7,
+    "insufficient": 0.0
+   },
+   "static_kofn": {
+    "persistent_recall": 0.5583,
+    "persistent_called_transient": 0.4417,
+    "persistent_not_diagnostic": 0.0,
+    "transient1_false_persistent": 0.0194,
+    "transient2_false_persistent": 0.05,
+    "none_false_persistent": 0.0167,
+    "insufficient": 0.0
+   },
+   "terramind": {
+    "persistent_recall": 0.4611,
+    "persistent_called_transient": 0.0778,
+    "persistent_not_diagnostic": 0.4611,
+    "transient1_false_persistent": 0.0,
+    "transient2_false_persistent": 0.0139,
+    "none_false_persistent": 0.0,
+    "insufficient": 0.0
+   }
+  },
+  "nairobi_savanna": {
+   "next_obs": {
+    "persistent_recall": 0.8694,
+    "persistent_called_transient": 0.1306,
+    "persistent_not_diagnostic": 0.0,
+    "transient1_false_persistent": 0.2306,
+    "transient2_false_persistent": 0.85,
+    "none_false_persistent": 0.7583,
+    "insufficient": 0.0
+   },
+   "static_kofn": {
+    "persistent_recall": 0.325,
+    "persistent_called_transient": 0.675,
+    "persistent_not_diagnostic": 0.0,
+    "transient1_false_persistent": 0.1583,
+    "transient2_false_persistent": 0.1556,
+    "none_false_persistent": 0.15,
+    "insufficient": 0.0
+   },
+   "terramind": {
+    "persistent_recall": 0.2833,
+    "persistent_called_transient": 0.0583,
+    "persistent_not_diagnostic": 0.6583,
+    "transient1_false_persistent": 0.125,
+    "transient2_false_persistent": 0.1167,
+    "none_false_persistent": 0.1083,
+    "insufficient": 0.0
+   }
+  },
+  "arizona_desert": {
+   "next_obs": {
+    "persistent_recall": 0.9972,
+    "persistent_called_transient": 0.0028,
+    "persistent_not_diagnostic": 0.0,
+    "transient1_false_persistent": 0.0222,
+    "transient2_false_persistent": 0.9917,
+    "none_false_persistent": 0.575,
+    "insufficient": 0.0
+   },
+   "static_kofn": {
+    "persistent_recall": 0.8806,
+    "persistent_called_transient": 0.1194,
+    "persistent_not_diagnostic": 0.0,
+    "transient1_false_persistent": 0.0,
+    "transient2_false_persistent": 0.0,
+    "none_false_persistent": 0.0,
+    "insufficient": 0.0
+   },
+   "terramind": {
+    "persistent_recall": 0.8472,
+    "persistent_called_transient": 0.0222,
+    "persistent_not_diagnostic": 0.1306,
+    "transient1_false_persistent": 0.0,
+    "transient2_false_persistent": 0.0028,
+    "none_false_persistent": 0.0,
+    "insufficient": 0.0
+   }
+  },
+  "mumbai_urban": {
+   "next_obs": {
+    "persistent_recall": 0.9389,
+    "persistent_called_transient": 0.0611,
+    "persistent_not_diagnostic": 0.0,
+    "transient1_false_persistent": 0.0583,
+    "transient2_false_persistent": 0.9333,
+    "none_false_persistent": 0.5667,
+    "insufficient": 0.0
+   },
+   "static_kofn": {
+    "persistent_recall": 0.7194,
+    "persistent_called_transient": 0.2806,
+    "persistent_not_diagnostic": 0.0,
+    "transient1_false_persistent": 0.0,
+    "transient2_false_persistent": 0.0028,
+    "none_false_persistent": 0.0,
+    "insufficient": 0.0
+   },
+   "terramind": {
+    "persistent_recall": 0.6889,
+    "persistent_called_transient": 0.0389,
+    "persistent_not_diagnostic": 0.2722,
+    "transient1_false_persistent": 0.0,
+    "transient2_false_persistent": 0.0028,
+    "none_false_persistent": 0.0,
+    "insufficient": 0.0
+   }
+  },
+  "iowa_cropland": {
+   "next_obs": {
+    "persistent_recall": 0.8944,
+    "persistent_called_transient": 0.1056,
+    "persistent_not_diagnostic": 0.0,
+    "transient1_false_persistent": 0.4028,
+    "transient2_false_persistent": 0.9194,
+    "none_false_persistent": 0.6833,
+    "insufficient": 0.0
+   },
+   "static_kofn": {
+    "persistent_recall": 0.2,
+    "persistent_called_transient": 0.8,
+    "persistent_not_diagnostic": 0.0,
+    "transient1_false_persistent": 0.15,
+    "transient2_false_persistent": 0.1583,
+    "none_false_persistent": 0.1667,
+    "insufficient": 0.0
+   },
+   "terramind": {
+    "persistent_recall": 0.0556,
+    "persistent_called_transient": 0.0389,
+    "persistent_not_diagnostic": 0.9056,
+    "transient1_false_persistent": 0.0,
+    "transient2_false_persistent": 0.0,
+    "none_false_persistent": 0.0,
+    "insufficient": 0.0
+   }
+  }
+ },
+ "by_site_terramind_delta030": {
+  "punjab_cropland": {
+   "none": {
+    "not_diagnostic": 1.0
+   },
+   "persistent": {
+    "not_diagnostic": 0.933,
+    "persistent": 0.042,
+    "transient": 0.025
+   },
+   "transient1": {
+    "not_diagnostic": 0.908,
+    "transient": 0.092
+   },
+   "transient2": {
+    "not_diagnostic": 0.925,
+    "transient": 0.075
+   }
+  },
+  "bangladesh_rice": {
+   "none": {
+    "not_diagnostic": 0.983,
+    "transient": 0.017
+   },
+   "persistent": {
+    "not_diagnostic": 0.75,
+    "persistent": 0.175,
+    "transient": 0.075
+   },
+   "transient1": {
+    "not_diagnostic": 0.767,
+    "transient": 0.233
+   },
+   "transient2": {
+    "not_diagnostic": 0.758,
+    "transient": 0.242
+   }
+  },
+  "bavaria_forest": {
+   "none": {
+    "not_diagnostic": 0.958,
+    "transient": 0.042
+   },
+   "persistent": {
+    "not_diagnostic": 0.108,
+    "persistent": 0.842,
+    "transient": 0.05
+   },
+   "transient1": {
+    "not_diagnostic": 0.092,
+    "transient": 0.908
+   },
+   "transient2": {
+    "not_diagnostic": 0.108,
+    "persistent": 0.008,
+    "transient": 0.883
+   }
+  },
+  "nairobi_savanna": {
+   "none": {
+    "not_diagnostic": 0.875,
+    "persistent": 0.108,
+    "transient": 0.017
+   },
+   "persistent": {
+    "not_diagnostic": 0.525,
+    "persistent": 0.383,
+    "transient": 0.092
+   },
+   "transient1": {
+    "not_diagnostic": 0.55,
+    "persistent": 0.1,
+    "transient": 0.35
+   },
+   "transient2": {
+    "not_diagnostic": 0.508,
+    "persistent": 0.117,
+    "transient": 0.375
+   }
+  },
+  "arizona_desert": {
+   "none": {
+    "not_diagnostic": 1.0
+   },
+   "persistent": {
+    "not_diagnostic": 0.058,
+    "persistent": 0.933,
+    "transient": 0.008
+   },
+   "transient1": {
+    "not_diagnostic": 0.058,
+    "transient": 0.942
+   },
+   "transient2": {
+    "not_diagnostic": 0.05,
+    "transient": 0.95
+   }
+  },
+  "mumbai_urban": {
+   "none": {
+    "not_diagnostic": 0.975,
+    "transient": 0.025
+   },
+   "persistent": {
+    "not_diagnostic": 0.05,
+    "persistent": 0.95
+   },
+   "transient1": {
+    "not_diagnostic": 0.05,
+    "transient": 0.95
+   },
+   "transient2": {
+    "not_diagnostic": 0.042,
+    "transient": 0.958
+   }
+  },
+  "iowa_cropland": {
+   "none": {
+    "not_diagnostic": 1.0
+   },
+   "persistent": {
+    "not_diagnostic": 0.792,
+    "persistent": 0.133,
+    "transient": 0.075
+   },
+   "transient1": {
+    "not_diagnostic": 0.85,
+    "transient": 0.15
+   },
+   "transient2": {
+    "not_diagnostic": 0.883,
+    "transient": 0.117
+   }
+  }
+ }
+}

@@ -286,7 +286,7 @@ TOOL_SPECS = [
         "vegetation_gain, water_increase, water_decrease, surface_change; assessment in supported, corroborated, contradicted, "
         "insufficient_evidence, likely_false_positive; review_status in pending, approved, rejected, inconclusive, "
         "needs_more_evidence; evidence_level in high, medium, low, unusable; temporal_status in persistent, transient, "
-        "undetermined, insufficient_data. Dates ISO 8601.",
+        "undetermined, not_diagnostic, insufficient_data. Dates ISO 8601.",
         "input_schema": {
             "type": "object",
             "additionalProperties": False,

@@ -1,6 +1,6 @@
 """Break down TerraMind Verify errors from research/benchmark_objects.csv into markdown tables.
 
-    python research/experiments/error_breakdown.py > research/error_tables.md
+python research/experiments/error_breakdown.py > research/error_tables.md
 """
 
 from __future__ import annotations
@@ -17,7 +17,15 @@ REJECT = {"likely_false_positive", "contradicted"}
 
 
 def size_bin(px: float) -> str:
-    return "6-19 px (<0.2 ha)" if px < 20 else "20-99 px" if px < 100 else "100-499 px" if px < 500 else ">=500 px (>=5 ha)"
+    return (
+        "6-19 px (<0.2 ha)"
+        if px < 20
+        else "20-99 px"
+        if px < 100
+        else "100-499 px"
+        if px < 500
+        else ">=500 px (>=5 ha)"
+    )
 
 
 def main(path=ROOT / "research" / "benchmark_objects.csv"):
@@ -32,7 +40,9 @@ def main(path=ROOT / "research" / "benchmark_objects.csv"):
     p(f"_Generated from `{pathlib.Path(path).name}` ({len(rows)} candidate objects)._\n")
 
     p("### E1 - decision vs truth, per condition\n")
-    p("| Condition | Claimed true | Claimed false | Abstained true | Abstained false | Rejected true | Rejected false |")
+    p(
+        "| Condition | Claimed true | Claimed false | Abstained true | Abstained false | Rejected true | Rejected false |"
+    )
     p("|---|---|---|---|---|---|---|")
     for c in conds:
         k = Counter((r["group"], r["truth"]) for r in rows if r["condition"] == c)

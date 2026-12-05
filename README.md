@@ -81,7 +81,9 @@ The UI runs at http://localhost:5173 and proxies `/api` to port 8000.
 
 The trained weights are **not committed**. OSCD, the dataset they are trained on, is licensed for non-commercial
 research, and weights derived from it may carry those terms. The model cards, with hashes, training logs and
-validation metrics, are in `models/*/card.json`. To reproduce the weights on CPU (about 1.5 h on 4 cores):
+validation metrics, are in `models/*/card.json`. The object verifier's 14 logistic-regression coefficients
+(`models/s2_object_verifier/verifier.json`) are committed so the benchmark tables can be checked; they are also
+derived from OSCD, so the same terms apply to them. To reproduce the weights on CPU (about 1.5 h on 4 cores):
 
 ```bash
 python research/experiments/prepare_oscd.py --src data_cache/oscd/data --dst data_cache/oscd/npz
@@ -163,9 +165,19 @@ run without weights. The double is declared as such in the test code.
     on Bolivia.
   - Water claims from SAR alone were right only 58–62% of the time.
   - The abstaining policy makes a claim on about 91–92% of pixels.
-- **Detector:** the change detector's absolute OSCD F1 is low (about 0.25–0.3 on validation). The product's value
-  claim rests on the verification layer cutting false positives, measured against the same detector. We do not
-  claim state-of-the-art detection; see the benchmark report.
+- **OSCD, 10 test cities, same detector with and without verification** (`research/benchmark_report.md`):
+  - object precision 0.415 → **0.628**;
+  - false-positive objects 1.62 → **0.58 per km²**;
+  - ground-truth objects found 41.4% → 36.1%.
+
+  Under synthetic clouds, precision is 0.275 → 0.586 and false positives 2.26 → 0.40 per km², but recall halves.
+- **Absolute detection is weak:** pixel F1 is 0.26 (ensemble) and 0.30 (verified), well below published OSCD
+  results. We do not claim state-of-the-art detection.
+- **What did not work** (all in the benchmark report):
+  - Platt calibration made test calibration worse;
+  - the object verifier inverts under synthetic cloud;
+  - policy thresholds could not be learned from 3 validation cities;
+  - the detector fails on one bright arid test city.
 
 ## Limitations (read before use)
 

@@ -5,6 +5,8 @@
 * Persistence: an apparent change is *persistent* if at least k of the first n valid observations after the
   after-date remain anomalous relative to the pre-change baseline; *transient* if at most n-k remain anomalous
   (it reverted); otherwise undetermined. Fewer than ``min_obs`` later observations -> insufficient_data.
+  If the after-date value is itself within the seasonal envelope (|z| < threshold) the test cannot work and the
+  status is not_diagnostic (neither corroborating nor contradicting).
 """
 
 from __future__ import annotations
@@ -142,4 +144,15 @@ def object_temporal_evidence(
     zs_dir = [z if np.sign(z) == sign else 0.0 for z in zs]
     out.update(persistence(np.array(zs_dir), thresh, k, n))
     out.update({"baseline_rmse": round(fit.rmse, 4), "baseline_n": fit.n, "harmonics": fit.harmonics})
+    if out["status"] != "insufficient_data" and "after_date_z" in out and abs(out["after_date_z"]) < thresh:
+        # The change at the after-date is itself inside the seasonal envelope, so later observations cannot show
+        # whether it persisted: "not anomalous later" would be expected either way. Without this rule, real changes
+        # on cropland were labelled "transient" (and hence contradicted) for 90-96 % of injected lasting changes
+        # (research/exp2_temporal_persistence.md).
+        out["persistence_status_raw"] = out["status"]
+        out["status"] = "not_diagnostic"
+        out["reason"] = (
+            f"the change at the after-date (|z|={abs(out['after_date_z']):.1f}) is within the seasonal variability "
+            f"of this location (baseline RMSE {fit.rmse:.3f}); later acquisitions cannot confirm or refute it"
+        )
     return out

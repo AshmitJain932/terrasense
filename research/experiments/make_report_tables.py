@@ -1,6 +1,6 @@
 """Render research/benchmark_results.json into markdown tables (no number is typed by hand).
 
-    python research/experiments/make_report_tables.py > research/benchmark_tables.md
+python research/experiments/make_report_tables.py > research/benchmark_tables.md
 """
 
 from __future__ import annotations
@@ -91,7 +91,9 @@ def main(path=ROOT / "research" / "benchmark_results.json"):
             f"{f(ens['pixel_nll_uncalibrated'], 4)} | – |"
         )
     p("\nObject-level confidence (TerraMind Verify candidates): verifier vs mean pixel probability.\n")
-    p("| Condition | ECE verifier | ECE p_mean | Brier verifier | Brier p_mean | AURC verifier | AURC p_mean | AUC verifier | AUC p_mean |")
+    p(
+        "| Condition | ECE verifier | ECE p_mean | Brier verifier | Brier p_mean | AURC verifier | AURC p_mean | AUC verifier | AUC p_mean |"
+    )
     p("|---|---|---|---|---|---|---|---|---|")
     for r in rows:
         if r["method"] == "terramind_verify" and "object_ece_verifier" in r:

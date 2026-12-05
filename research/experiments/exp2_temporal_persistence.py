@@ -235,6 +235,7 @@ def summarise(rows):
                 "persistent": round(st.count("persistent") / len(st), 4),
                 "transient": round(st.count("transient") / len(st), 4),
                 "undetermined": round(st.count("undetermined") / len(st), 4),
+                "not_diagnostic": round(st.count("not_diagnostic") / len(st), 4),
                 "insufficient_data": round(st.count("insufficient_data") / len(st), 4),
                 "persistent_given_decided": round(decided.count("persistent") / max(len(decided), 1), 4),
             }
@@ -250,12 +251,24 @@ def summarise(rows):
 
             per_site[site][m] = {
                 "persistent_recall": rate("persistent", "persistent"),
+                "persistent_called_transient": rate("persistent", "transient"),
+                "persistent_not_diagnostic": rate("persistent", "not_diagnostic"),
                 "transient1_false_persistent": rate("transient1", "persistent"),
                 "transient2_false_persistent": rate("transient2", "persistent"),
                 "none_false_persistent": rate("none", "persistent"),
                 "insufficient": rate("persistent", "insufficient_data"),
             }
-    return {"by_scenario": out, "by_site": per_site}
+    # per site at the largest offset (0.30), full status distribution for TerraMind
+    site_030 = {}
+    for site in SITES:
+        site_030[site] = {}
+        for scen in ("none", "persistent", "transient1", "transient2"):
+            x = [
+                r for r in rows if r["site"] == site and r["scenario"] == scen and (scen == "none" or r["delta"] == 0.3)
+            ]
+            st = [r["terramind"] for r in x]
+            site_030[site][scen] = {k: round(st.count(k) / max(len(st), 1), 3) for k in sorted(set(st))}
+    return {"by_scenario": out, "by_site": per_site, "by_site_terramind_delta030": site_030}
 
 
 if __name__ == "__main__":

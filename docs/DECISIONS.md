@@ -118,3 +118,13 @@ consequences, including what the decision costs.
   offset. Spectral indices, temporal memory, the demo database, the Experiment 2 cache and the cloud-mask evaluation
   were all regenerated.
 
+
+## D14. "Cannot tell" is a first-class temporal outcome
+
+- **Context:** Experiment 2 showed that on cropland the seasonal NDVI swing exceeds most real changes. The
+  persistence test then reported "transient" for 90–96% of lasting changes, and the policy turned that into
+  "contradicted".
+- **Decision:** if the after-date value is inside the seasonal envelope (|z| < 3), the temporal status is
+  `not_diagnostic` and the policy ignores it.
+- **Consequence:** wrong "transient" verdicts on lasting changes fell from 46% to 4.6% (pooled, δ = 0.30). The
+  temporal engine now abstains on about 46% of objects; on cropland it abstains on 75–93%.

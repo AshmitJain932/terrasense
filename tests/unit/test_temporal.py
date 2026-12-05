@@ -64,3 +64,24 @@ def test_seasonal_change_is_within_envelope():
 def test_missing_later_observations_gives_insufficient_data():
     s, b, a = _series(-0.3, missing=True)
     assert object_temporal_evidence(s, b, a, "NDVI")["status"] == "insufficient_data"
+
+
+def test_change_inside_seasonal_variability_is_not_diagnostic():
+    """A lasting step smaller than the natural seasonal scatter must not be called transient (or persistent)."""
+    rng = np.random.default_rng(4)
+    s, b, a = _series(-0.1)
+    for x in s:  # noisy crop-like baseline: scatter ~0.12 >> the 0.1 step
+        x["value"] += float(rng.normal(0, 0.12))
+    ev = object_temporal_evidence(s, b, a, "NDVI")
+    assert abs(ev["after_date_z"]) < 3
+    assert ev["status"] == "not_diagnostic"
+    assert "seasonal variability" in ev["reason"]
+
+
+def test_not_diagnostic_neither_corroborates_nor_contradicts():
+    from terramind.ai.evidence import PolicyConfig, assess
+
+    eq = {"level": "high", "score": 0.95}
+    cfg = PolicyConfig(tau_supported=0.5, tau_reject=0.1)
+    status, _ = assess(0.8, eq, [], {"status": "not_diagnostic"}, None, cfg)
+    assert status == "supported"
