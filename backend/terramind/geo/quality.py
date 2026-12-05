@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import cv2
 import numpy as np
+from scipy import ndimage
 
 # Sentinel-2 L2A Scene Classification Layer (ESA Sen2Cor) classes
 SCL_NODATA, SCL_SATURATED, SCL_DARK, SCL_SHADOW, SCL_VEG, SCL_BARE, SCL_WATER, SCL_UNCLASS = 0, 1, 2, 3, 4, 5, 6, 7
@@ -22,21 +23,36 @@ def masks_from_scl(scl: np.ndarray) -> dict[str, np.ndarray]:
             "water": scl == SCL_WATER}
 
 
-def heuristic_cloud_shadow(img: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+def heuristic_cloud_shadow(img: dict[str, np.ndarray], blue_swir_ratio: float = 0.8,
+                           min_cloud_px: int = 100) -> dict[str, np.ndarray]:
     """Fallback cloud/shadow test for imagery without a provider mask (e.g. uploads).
 
-    Rules (reflectance 0-1): cloud if blue > 0.18 and visible bands are bright and flat ("whiteness" < 0.7)
-    and NDSI < 0.4 (excludes snow); shadow if NIR < 0.12 and SWIR1 < 0.08 and not water-like (MNDWI < 0.2).
-    These are coarse rules adapted from Zhu & Woodcock's Fmask first-pass tests; accuracy is substantially
-    lower than Sen2Cor/Fmask/OmniCloudMask and the quality report says so (method = "heuristic").
+    Rules (reflectance 0-1):
+      * cloud candidate: blue > 0.18, mean visible > 0.2, visible "whiteness" < 0.7 and NDSI < 0.4 (excludes snow)
+        - first-pass tests adapted from Zhu & Woodcock's Fmask;
+      * bright-surface guard (TerraMind addition): blue / SWIR1 > ``blue_swir_ratio``. Cloud reflectance is
+        spectrally flat or falls from blue to SWIR, whereas sand, bare soil and new concrete/roofs rise towards SWIR;
+      * size guard: candidate components smaller than ``min_cloud_px`` pixels (1 ha at 10 m) are discarded, because
+        isolated bright buildings are the dominant false-cloud source in urban change scenes;
+      * shadow: NIR < 0.12 and SWIR1 < 0.08 and not water-like (MNDWI < 0.2).
+    Measured (research/cloud_mask_eval.json, 18 Earth Search L2A scenes, 6 cities, vs Sen2Cor SCL classes 8/9/10):
+    the guards cut false cloud on clear desert scenes from 6-10 % to <= 1 % of pixels and on OSCD change pixels from
+    ~20 % to ~1 %, but recall against SCL is low (~0.15-0.55; thin cloud is largely missed). Assets masked this way
+    carry mask_method="heuristic" and their evidence quality is down-weighted accordingly.
     """
     b, g, r, n, s1 = (img[k] for k in ("B02", "B03", "B04", "B08", "B11"))
-    mean_vis = (b + g + r) / 3
-    whiteness = (np.abs(b - mean_vis) + np.abs(g - mean_vis) + np.abs(r - mean_vis)) / np.maximum(mean_vis, 1e-6)
-    ndsi = (g - s1) / np.maximum(g + s1, 1e-6)
-    cloud = (b > 0.18) & (mean_vis > 0.2) & (whiteness < 0.7) & (ndsi < 0.4)
-    mndwi = (g - s1) / np.maximum(g + s1, 1e-6)
-    shadow = (n < 0.12) & (s1 < 0.08) & (mndwi < 0.2) & ~cloud
+    with np.errstate(invalid="ignore", divide="ignore"):
+        mean_vis = (b + g + r) / 3
+        whiteness = (np.abs(b - mean_vis) + np.abs(g - mean_vis) + np.abs(r - mean_vis)) / np.maximum(mean_vis, 1e-6)
+        ndsi = (g - s1) / np.maximum(g + s1, 1e-6)
+        cloud = (b > 0.18) & (mean_vis > 0.2) & (whiteness < 0.7) & (ndsi < 0.4) & \
+            (b / np.maximum(s1, 1e-6) > blue_swir_ratio)
+        mndwi = ndsi
+        shadow = (n < 0.12) & (s1 < 0.08) & (mndwi < 0.2) & ~cloud
+    if min_cloud_px > 1 and cloud.any():
+        lab, k = ndimage.label(cloud, structure=np.ones((3, 3)))
+        sizes = ndimage.sum(np.ones_like(lab), lab, np.arange(1, k + 1))
+        cloud = np.isin(lab, np.flatnonzero(sizes >= min_cloud_px) + 1)
     cloud = cv2.dilate(cloud.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
     return {"cloud": cloud, "shadow": shadow, "nodata": ~np.isfinite(b), "snow": (ndsi > 0.4) & (n > 0.11),
             "water": mndwi > 0.3}

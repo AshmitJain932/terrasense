@@ -132,12 +132,17 @@ def test_scl_and_heuristic_masks():
     m = masks_from_scl(scl)
     assert m["nodata"][0, 0] and m["shadow"][0, 1] and not m["cloud"][0, 2]
     assert m["cloud"][0, 3] and m["cloud"][1, 0] and m["cloud"][1, 1] and m["snow"][1, 2] and m["water"][1, 3]
-    img = {k: np.full((20, 20), v, np.float32) for k, v in dict(B02=0.05, B03=0.07, B04=0.06, B08=0.3, B11=0.18).items()}
+    img = {k: np.full((40, 40), v, np.float32) for k, v in dict(B02=0.05, B03=0.07, B04=0.06, B08=0.3, B11=0.18).items()}
     for k in ("B02", "B03", "B04"):
-        img[k][:5, :5] = 0.5
-    img["B08"][:5, :5] = 0.5; img["B11"][:5, :5] = 0.45
+        img[k][:15, :15] = 0.5                       # 225 px cloud: bright, flat, blue >= SWIR1
+    img["B08"][:15, :15] = 0.5; img["B11"][:15, :15] = 0.45
+    for k, v in dict(B02=0.25, B03=0.26, B04=0.27, B08=0.29, B11=0.33).items():
+        img[k][30:35, 30:35] = v                     # 25 px bright new roof: must not be cloud (size guard)
     hm = heuristic_cloud_shadow(img)
-    assert hm["cloud"][:5, :5].all() and not hm["cloud"][15:, 15:].any()
+    assert hm["cloud"][:15, :15].all() and not hm["cloud"][30:35, 30:35].any() and not hm["cloud"][20:28, 20:28].any()
+    desert = dict(B02=0.22, B03=0.27, B04=0.33, B08=0.40, B11=0.50)  # bright sand: reflectance rises to SWIR
+    hd = heuristic_cloud_shadow({k: np.full((40, 40), v, np.float32) for k, v in desert.items()})
+    assert not hd["cloud"].any()
 
 
 def test_sanitise_tags_bounds():

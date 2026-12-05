@@ -39,10 +39,11 @@ def setup_logging():
 SECURITY_HEADERS = {
     "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer",
     "Permissions-Policy": "geolocation=(), camera=(), microphone=()",
-    "Content-Security-Policy": ("default-src 'self'; img-src 'self' data: blob: https://*.openstreetmap.org "
-                                "https://tiles.maps.eox.at https://server.arcgisonline.com; style-src 'self' 'unsafe-inline'; "
-                                "script-src 'self'; worker-src 'self' blob:; connect-src 'self' https://tiles.maps.eox.at "
-                                "https://*.openstreetmap.org https://server.arcgisonline.com; frame-ancestors 'none'"),
+    "Content-Security-Policy": ("default-src 'self'; img-src 'self' data: blob: https://tiles.maps.eox.at; "
+                                "style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; "
+                                "connect-src 'self' blob: https://tiles.maps.eox.at; object-src 'none'; base-uri 'none'; "
+                                "form-action 'self'; frame-ancestors 'none'"),
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
 }
 
 

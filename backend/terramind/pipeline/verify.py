@@ -338,7 +338,7 @@ def run_analysis(db: Session, analysis: Analysis, progress=None) -> dict:
                    for r, a in (("before", before), ("after", after))],
         "model": {"name": ens.name, "version_id": ens.version_id, "architecture": ens.arch,
                   "member_sha256": ens.member_hashes, "temperature": ens.temperature, "bias": ens.bias},
-        "verifier": vmeta, "policy": cfg.to_json(), "config": analysis.config, "config_hash": analysis.config_hash,
+        "verifier": {**vmeta, "method": conf_method}, "policy": cfg.to_json(), "config": analysis.config, "config_hash": analysis.config_hash,
         "code_version": code_version(),
         "environment": {"python": platform.python_version(), "torch": torch.__version__,
                         "rasterio": rasterio.__version__, "gdal": rasterio.__gdal_version__, "numpy": np.__version__},
