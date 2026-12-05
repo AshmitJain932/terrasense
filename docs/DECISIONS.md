@@ -128,3 +128,26 @@ consequences, including what the decision costs.
   `not_diagnostic` and the policy ignores it.
 - **Consequence:** wrong "transient" verdicts on lasting changes fell from 46% to 4.6% (pooled, δ = 0.30). The
   temporal engine now abstains on about 46% of objects; on cropland it abstains on 75–93%.
+
+
+## D15. The offset flag itself is checked against the data
+
+- **Context:** after D13, the demo's water map showed 0.49 km² of "SAR-only water (optical clouded)" on a 100%-clear
+  Sentinel-2 scene. Those pixels had negative reflectance. Six Mumbai scenes between 2025-01-31 and 2025-03-07
+  (S2B and S2C, baseline 05.11) are flagged `earthsearch:boa_offset_applied: false`, but their DNs are already
+  harmonised. Applying the advertised −0.1 made 20–56% of clear pixels negative. Their neighbours, flagged `true`,
+  were normal. The flag is not always wrong, though: baseline 04.00 items from early 2022 are also flagged `false`
+  and do need the offset.
+- **Decision:** after applying a negative offset, check the data (`offset_already_in_data` in `providers/stac.py`).
+  If the median share of clear B02/B03/B04 pixels below −0.005 is above 5% (at least 1,000 clear pixels), remove the
+  offset again. The asset's quality record keeps a `radiometry_notes` entry and the log has a warning.
+  Offset-coded DNs store reflectance + 0.1, so after a correct offset almost no clear pixel is negative. We measured
+  0.0% in the 151 unaffected demo scenes, and the check flagged exactly the 6 affected ones.
+- **Limitations:**
+  - The opposite error is not detected: if the offset is present in the data but flagged as applied, the data ends
+    up 0.1 too bright.
+  - Scenes dominated by very dark water could in principle exceed the 5% limit.
+- **Consequence:**
+  - The 6 demo scenes were re-ingested and Experiment 2 was re-fetched and re-run.
+  - Unaffected: the cloud-mask evaluation (all 18 scenes flagged `true`, checked against the live catalogue), OSCD
+    and Sen1Floods11 (which are not read from Earth Search), and the demo's before/after pair.

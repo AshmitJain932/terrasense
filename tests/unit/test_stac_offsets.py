@@ -2,7 +2,10 @@
 
 from datetime import UTC, datetime
 
+import numpy as np
+
 from terramind.providers import stac
+from terramind.providers.stac import offset_already_in_data
 
 
 def _feature(offset_applied):
@@ -36,3 +39,40 @@ def test_offset_applied_when_provider_did_not(monkeypatch):
     for flag in (False, None):
         (s,) = _search(monkeypatch, [_feature(flag)])
         assert all(s.assets[b]["offset"] == -0.1 for b in stac.S2_ASSET_FOR_BAND)
+
+
+# --- data-based guard against a double-applied BOA offset (DECISIONS.md D15) --------------------------------------
+BANDS = ["B02", "B03", "B04", "B08"]
+
+
+def _scene(shift: float, n: int = 64, seed: int = 0) -> np.ndarray:
+    """Plausible BOA reflectance (land 0.03-0.25) with ``shift`` added, e.g. -0.1 for a double offset."""
+    rng = np.random.default_rng(seed)
+    return (rng.uniform(0.03, 0.25, (len(BANDS), n, n)) + shift).astype(np.float32)
+
+
+def test_correct_offset_is_kept():
+    clear = np.ones((64, 64), bool)
+    assert not offset_already_in_data(_scene(0.0), BANDS, clear, [-0.1] * 4)
+
+
+def test_double_offset_is_detected():
+    clear = np.ones((64, 64), bool)
+    assert offset_already_in_data(_scene(-0.1), BANDS, clear, [-0.1] * 4)
+
+
+def test_no_offset_requested_means_nothing_to_undo():
+    clear = np.ones((64, 64), bool)
+    assert not offset_already_in_data(_scene(-0.1), BANDS, clear, [0.0] * 4)
+
+
+def test_too_few_clear_pixels_trusts_metadata():
+    clear = np.zeros((64, 64), bool)
+    clear[:10, :10] = True  # 100 px < 1,000
+    assert not offset_already_in_data(_scene(-0.1), BANDS, clear, [-0.1] * 4)
+
+
+def test_dark_water_minority_does_not_trigger():
+    d = _scene(0.0)
+    d[:, :2, :] = -0.01  # ~3% of pixels slightly negative (noise over dark water)
+    assert not offset_already_in_data(d, BANDS, np.ones((64, 64), bool), [-0.1] * 4)

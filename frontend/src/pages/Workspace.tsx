@@ -331,6 +331,17 @@ function WaterPanel({ assets, setOverlays }: { assets: Asset[]; setOverlays: (o:
   const [res, setRes] = useState<WaterResult | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Default to the optical/SAR pair closest in time (corroboration needs <= 3 days); the user can change either.
+  useEffect(() => {
+    if (o || r) return;
+    const t = (a: Asset) => (a.acquired_at ? Date.parse(a.acquired_at) : NaN);
+    let best: [number, string, string] | null = null;
+    for (const a of opt) for (const b of sar) {
+      const gap = Math.abs(t(a) - t(b));
+      if (Number.isFinite(gap) && (!best || gap < best[0])) best = [gap, a.id, b.id];
+    }
+    if (best) { setO(best[1]); setR(best[2]); }
+  }, [opt, sar, o, r]);
   const q = o && r ? `/api/areas/${s.areaId}/water-extent?optical_asset_id=${o}&sar_asset_id=${r}` : null;
   const img = useAuthImage(res && q ? `${q}&format=png` : null);
   useEffect(() => {

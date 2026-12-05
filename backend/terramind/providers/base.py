@@ -59,6 +59,7 @@ class Materialised:
     mask_method: str  # e.g. "sentinel2-scl", "heuristic", "landsat-qa_pixel", "none"
     units: str  # "reflectance" | "gamma0_db" | "metres"
     source_hrefs: list[str]
+    notes: list[str] = field(default_factory=list)  # radiometric corrections etc., stored with the asset quality
 
 
 class ImageryProvider(Protocol):

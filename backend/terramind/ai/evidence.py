@@ -200,6 +200,29 @@ def alternative_explanations(
     return sorted(alts, key=lambda x: -x["strength"])
 
 
+def quality_limiting_factors(b: dict) -> list[str]:
+    """Plain-language list of what lowered the evidence-quality score (the factors in evidence_quality())."""
+    out = []
+    clear = b.get("clear_in_both_dates")
+    if clear is not None and clear < 0.95:
+        out.append(f"only {clear:.0%} of the object is clear in both dates (cloud, shadow or missing data)")
+    if b.get("registration_factor", 1.0) < 1.0:
+        if not b.get("registration_reliable", True):
+            out.append(
+                "co-registration of the two dates could not be estimated reliably (weak phase-correlation peak), "
+                "so sub-pixel alignment is not assured"
+            )
+        else:
+            out.append(f"residual misalignment of {b.get('registration_residual_px', 0):.2f} px between the dates")
+    if b.get("illumination_factor", 1.0) < 1.0:
+        out.append(f"sun elevation differs by {b.get('sun_elevation_difference_deg') or 0:.0f} deg between the dates")
+    if b.get("mask_method_factor", 1.0) < 1.0:
+        out.append("cloud mask is heuristic (no provider mask), so thin cloud may be missed")
+    if (b.get("snow_fraction") or 0) > 0:
+        out.append(f"{b['snow_fraction']:.0%} of the object is snow-covered")
+    return out
+
+
 def assess(
     model_conf: float, eq: dict, alts: list[dict], temporal: dict | None, sar: dict | None, cfg: PolicyConfig
 ) -> tuple[str, list[str]]:
@@ -207,6 +230,7 @@ def assess(
     reasons: list[str] = []
     if LEVELS.index(eq["level"]) < LEVELS.index(cfg.min_evidence_for_conclusion):
         reasons += [ABSTAIN_TEXT, f"evidence quality is {eq['level']} ({eq['score']:.2f})"]
+        reasons += quality_limiting_factors(eq.get("breakdown") or {})
         return "insufficient_evidence", reasons
     strong = [a for a in alts if a["strength"] >= cfg.alt_explanation_strength and a["code"] != "sensor_difference"]
     t_status = (temporal or {}).get("status")

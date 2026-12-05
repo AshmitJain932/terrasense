@@ -8,6 +8,7 @@ data <year>"). Landsat: USGS public domain. Planetary Computer: see per-collecti
 
 from __future__ import annotations
 
+import logging
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -54,6 +55,32 @@ KEEP_PROPS = (
     "grid:code",
     "mgrs:utm_zone",
 )
+
+
+log = logging.getLogger(__name__)
+
+# Share of clear visible-band pixels allowed below NEG_REFLECTANCE before the BOA offset is judged to be present in
+# the data already. Offset-coded DNs (baseline >= 04.00) store reflectance + 0.1, so after a correct -0.1 offset
+# almost no clear pixel is below zero (0.0% in the scenes we checked). Earth Search items from early 2025 (S2B and
+# S2C, ~2025-01-31 to 2025-03-07 over Mumbai) carry earthsearch:boa_offset_applied=false although their DNs were
+# already harmonised; applying the offset made 20-56% of clear pixels negative. See docs/DECISIONS.md D15.
+NEG_REFLECTANCE = -0.005
+NEG_SHARE_LIMIT = 0.05
+_VISIBLE = ("B02", "B03", "B04")
+
+
+def offset_already_in_data(data: np.ndarray, bands: list[str], clear: np.ndarray, offsets: list[float]) -> bool:
+    """True when a negative BOA offset was applied but the result is physically implausible (see NEG_SHARE_LIMIT).
+
+    ``data`` is reflectance after the offset was applied. Needs at least 1,000 clear pixels to decide; otherwise the
+    metadata is trusted. Limitation: the opposite error (offset present but flagged as applied) makes the data
+    too bright by 0.1 and is not detected here.
+    """
+    idx = [i for i, b in enumerate(bands) if b in _VISIBLE and offsets[i] < 0]
+    if len(idx) < 2 or int(clear.sum()) < 1000:
+        return False
+    shares = [float(np.mean(data[i][clear] < NEG_REFLECTANCE)) for i in idx]
+    return float(np.median(shares)) > NEG_SHARE_LIMIT
 
 
 def _parse_dt(s: str) -> datetime:
@@ -190,6 +217,16 @@ class EarthSearchSentinel2:
         valid = np.all([r[1] for r in res], axis=0) & scl_valid
         masks = masks_from_scl(np.where(scl_valid, scl[0], 0))
         masks["nodata"] |= ~valid
+        offsets = [float(scene.assets[b].get("offset") or 0.0) for b in bands]
+        clear = valid & ~masks["cloud"] & ~masks["shadow"] & ~masks["snow"]
+        notes = []
+        if offset_already_in_data(data, bands, clear, offsets):
+            data -= np.asarray(offsets, np.float32)[:, None, None]
+            notes.append(
+                "BOA offset not applied: the item metadata asks for it, but applying it made "
+                f">{NEG_SHARE_LIMIT:.0%} of clear visible-band pixels negative, so the data is already harmonised"
+            )
+            log.warning("%s: BOA offset already present in data; not applied again", scene.item_id)
         data[:, ~valid] = np.nan
         return Materialised(
             data,
@@ -198,6 +235,7 @@ class EarthSearchSentinel2:
             "sentinel2-scl",
             "reflectance",
             [scene.assets[b]["href"] for b in bands] + [scene.assets["SCL"]["href"]],
+            notes,
         )
 
 

@@ -109,3 +109,22 @@ def test_policy_alternative_explanation():
 
 def test_not_diagnostic_sar_does_not_corroborate():
     assert _assess(0.8, sar={"agreement": "not_diagnostic"})[0] == "supported"
+
+
+def test_abstention_names_the_limiting_factors():
+    from terramind.ai.evidence import quality_limiting_factors
+
+    b = {
+        "clear_in_both_dates": 1.0,
+        "registration_reliable": False,
+        "registration_factor": 0.7,
+        "registration_residual_px": 0.8,
+        "illumination_factor": 0.85,
+        "sun_elevation_difference_deg": 16.1,
+        "mask_method_factor": 1.0,
+        "snow_fraction": 0.0,
+    }
+    out = quality_limiting_factors(b)
+    assert len(out) == 2
+    assert "co-registration" in out[0] and "sun elevation differs by 16 deg" in out[1]
+    assert quality_limiting_factors({"clear_in_both_dates": 1.0, "registration_factor": 1.0}) == []

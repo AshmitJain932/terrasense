@@ -76,7 +76,7 @@ export default function Temporal() {
             </div>
             <div className="card">
               <h2 className="mb-1 font-semibold">Temporal events</h2>
-              <p className="mb-2 text-xs muted">Change events tracked through later acquisitions (persistent / transient / pending).</p>
+              <p className="mb-2 text-xs muted">Change events tracked through later acquisitions: persistent, transient, undetermined, or not diagnostic (the change is within this location's seasonal variability, so later acquisitions cannot confirm or refute it).</p>
               {ev.data?.length ? <table className="w-full text-xs"><thead className="muted text-left"><tr><th>First seen</th><th>Type</th><th>Status</th><th>Last checked</th></tr></thead>
                 <tbody>{ev.data.map((e) => <tr key={e.id} className="border-t border-slate-100 dark:border-slate-800"><td>{date(e.first_seen)}</td>
                   <td className="capitalize">{e.event_type.replaceAll("_", " ")}</td><td className="capitalize">{e.status.replaceAll("_", " ")}</td><td>{date(e.last_checked)}</td></tr>)}</tbody></table>

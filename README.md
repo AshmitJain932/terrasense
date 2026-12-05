@@ -115,6 +115,16 @@ The demo:
 - finds a Sentinel-1 RTC pair with matching geometry (Planetary Computer);
 - runs the verification and writes the PDF report.
 
+**What to expect.** On the current scenes (2019-03-29 → 2024-02-06), the verification finds 54 change objects and
+abstains on **all 54** ("Insufficient evidence for a reliable conclusion."). Five years of airport construction
+weaken the phase-correlation peak (response 0.046, against a reliability cut-off of 0.05), so the alignment of the
+two dates cannot be confirmed. The sun elevation also differs by 16°. Evidence quality is 0.59, just under the
+"medium" level needed for a conclusion. Each object's reasons name both factors. We left this as it is rather than
+tune a threshold to make the demo look better; the objects stay in the review queue. The Water tab opens on the
+closest-in-time S1/S2 pair (0.2 days apart). There, 0.38 km² of water is corroborated by both sensors and about
+1 km² is shown as disputed. The two acquisitions are about 5 hours apart over tidal creeks, a plausible but
+unverified cause of the disagreement.
+
 The demo password is printed once; set `TERRAMIND_DEMO_PASSWORD` to choose your own. If a provider is
 unreachable, the demo stops and says which data is missing. It never fabricates imagery.
 

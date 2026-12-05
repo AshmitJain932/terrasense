@@ -327,7 +327,9 @@ class TemporalEvent(Base):
         ForeignKey("change_observations.id", ondelete="SET NULL"), nullable=True
     )
     event_type: Mapped[str] = mapped_column(String(50))
-    status: Mapped[str] = mapped_column(String(30))  # candidate | persistent | transient | insufficient_data
+    status: Mapped[str] = mapped_column(
+        String(30)
+    )  # persistent | transient | undetermined | not_diagnostic | insufficient_data
     first_seen: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     last_checked: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     details: Mapped[dict] = mapped_column(JSONType, default=dict)

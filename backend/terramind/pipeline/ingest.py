@@ -109,6 +109,8 @@ def store_materialised(
     q = quality_summary(m.masks, aoi, m.mask_method)
     q["units"] = m.units
     q["source_hrefs"] = m.source_hrefs[:20]
+    if m.notes:
+        q["radiometry_notes"] = m.notes
     qa = encode_qa(m.masks).astype(np.float32)
     stack = np.concatenate([m.data.astype(np.float32), qa[None]], 0)
     st = get_storage()

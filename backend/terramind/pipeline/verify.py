@@ -369,7 +369,13 @@ def run_analysis(db: Session, analysis: Analysis, progress=None) -> dict:
         )
         db.add(obs)
         db.flush()
-        if tev and tev.get("status") in ("persistent", "transient", "undetermined", "insufficient_data"):
+        if tev and tev.get("status") in (
+            "persistent",
+            "transient",
+            "undetermined",
+            "not_diagnostic",
+            "insufficient_data",
+        ):
             db.add(
                 TemporalEvent(
                     org_id=analysis.org_id,
