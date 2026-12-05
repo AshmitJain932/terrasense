@@ -127,7 +127,8 @@ consequences, including what the decision costs.
 - **Decision:** if the after-date value is inside the seasonal envelope (|z| < 3), the temporal status is
   `not_diagnostic` and the policy ignores it.
 - **Consequence:** wrong "transient" verdicts on lasting changes fell from 46% to 4.6% (pooled, δ = 0.30). The
-  temporal engine now abstains on about 46% of objects; on cropland it abstains on 75–93%.
+  temporal engine now abstains on about 46% of objects; on cropland it abstains on 75–93%. After the D15 data fix,
+  the figures are 5.8% wrong "transient", 41% abstention overall and 71–74% on cropland.
 
 
 ## D15. The offset flag itself is checked against the data
