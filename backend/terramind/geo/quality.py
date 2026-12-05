@@ -40,8 +40,9 @@ def heuristic_cloud_shadow(
         isolated bright buildings are the dominant false-cloud source in urban change scenes;
       * shadow: NIR < 0.12 and SWIR1 < 0.08 and not water-like (MNDWI < 0.2).
     Measured (research/cloud_mask_eval.json, 18 Earth Search L2A scenes, 6 cities, vs Sen2Cor SCL classes 8/9/10):
-    the guards cut false cloud on clear desert scenes from 6-10 % to <= 1 % of pixels and on OSCD change pixels from
-    ~20 % to ~1 %, but recall against SCL is low (~0.15-0.55; thin cloud is largely missed). Assets masked this way
+    on clear desert scenes the guards cut false cloud from 14 % (Phoenix) and 62 % (Dubai) to 2.0 % and 0.4 % of
+    pixels, and on OSCD change pixels from ~20 % to ~1 %. Precision against SCL is ~0.8-1.0 but recall is only
+    ~0.2-0.7 on cloudy scenes, and ~0.01 on a hazy monsoon scene (thin cloud and haze are largely missed). Assets masked this way
     carry mask_method="heuristic" and their evidence quality is down-weighted accordingly.
     """
     b, g, r, n, s1 = (img[k] for k in ("B02", "B03", "B04", "B08", "B11"))

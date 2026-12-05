@@ -173,8 +173,8 @@ run without weights. The double is declared as such in the test code.
   categories describe spectral behaviour, not land use, ownership or intent.
 - **Training data:** the detector was trained on OSCD, which has 24 cities, L1C, and no acquisition dates. The
   platform runs on L2A, so the radiometric domain shifts. Performance outside urban change is not established.
-- **Cloud masking:** uploads without a provider mask fall back to a heuristic mask with low recall (about 0.15–0.55
-  against SCL).
+- **Cloud masking:** uploads without a provider mask fall back to a heuristic mask with limited recall (about 0.2–0.7
+  against SCL on cloudy scenes; thin cloud and haze are largely missed).
 - **SAR corroboration** applies only to built-up and water changes, and only with a comparable S1 pair.
 - **Assessments are advisory:** they are not decisions. Human review is a separate, audited step.
 - **Out of scope:** the system is not built for, and must not be used for, targeting, weapons guidance,

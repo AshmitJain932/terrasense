@@ -1,0 +1,13 @@
+train cities=['train_00', 'train_01', 'train_03', 'train_04', 'train_05', 'train_06', 'train_08', 'train_09', 'train_10', 'train_12', 'train_13'] val cities=['train_02', 'train_07', 'train_11']
+  [bit_lite seed=0] it=250 loss=0.5464 val_f1=0.1819 (210s)
+  [bit_lite seed=0] it=500 loss=0.3846 val_f1=0.1986 (565s)
+  [bit_lite seed=0] it=750 loss=0.4695 val_f1=0.2444 (946s)
+  [bit_lite seed=0] it=1000 loss=0.4878 val_f1=0.2546 (1134s)
+  [bit_lite seed=0] it=1250 loss=0.3684 val_f1=0.2136 (1327s)
+  [bit_lite seed=0] it=1500 loss=0.3319 val_f1=0.2658 (1518s)
+  [bit_lite seed=0] it=1750 loss=0.2676 val_f1=0.2488 (1707s)
+  [bit_lite seed=0] it=2000 loss=0.2716 val_f1=0.2195 (1897s)
+  [bit_lite seed=0] it=2250 loss=0.3504 val_f1=0.2469 (2089s)
+  [bit_lite seed=0] it=2500 loss=0.3519 val_f1=0.2291 (2283s)
+Platt calibration on validation cities: T=3.0926 b=-2.4027 NLL 0.2046 -> 0.0758
+done

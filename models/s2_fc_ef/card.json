@@ -1,0 +1,77 @@
+{
+  "name": "s2_fc_ef",
+  "arch": "fc_ef",
+  "bands": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B8A",
+    "B11",
+    "B12"
+  ],
+  "members": [
+    "member_0.pt"
+  ],
+  "member_sha256": [
+    "335e81e53fb819786e45fe29c3ce9d9caf7dba72d6d49bcae45d5b9c88723264"
+  ],
+  "temperature": 1.5327296554585055,
+  "bias": -2.179142992066934,
+  "params_per_member": 973889,
+  "training": {
+    "dataset": "OSCD (Daudt et al. 2018), HF mirror blanchon/OSCD_MSI",
+    "processing_level": "L1C",
+    "train_cities": [
+      "train_00",
+      "train_01",
+      "train_03",
+      "train_04",
+      "train_05",
+      "train_06",
+      "train_08",
+      "train_09",
+      "train_10",
+      "train_12",
+      "train_13"
+    ],
+    "val_cities": [
+      "train_02",
+      "train_07",
+      "train_11"
+    ],
+    "test_cities": "OSCD official test split (10 cities), untouched during training",
+    "iters": 2500,
+    "batch": 12,
+    "patch": 96,
+    "lr": 0.002,
+    "optimizer": "AdamW+OneCycle",
+    "loss": "BCE + 0.5*Dice",
+    "augmentation": "rot90, flip, date swap, 50% change-centred crops",
+    "normalisation": "joint per-pair per-band median/IQR (terramind.ai.data.normalise_pair)",
+    "members": [
+      {
+        "seed": 0,
+        "best_val_f1": 0.24141786872414175,
+        "best_iter": 1000,
+        "train_seconds": 390.77614641189575
+      }
+    ],
+    "torch": "2.15.0+cpu",
+    "python": "3.13.18"
+  },
+  "calibration": {
+    "method": "Platt (T, b) on ensemble mean, validation cities",
+    "val_nll_before": 0.14133719108814108,
+    "val_nll_after": 0.08198657470541187
+  },
+  "limitations": [
+    "Trained on 11 cities of urban change only (OSCD); not validated for floods, fires or crops.",
+    "Trained on L1C top-of-atmosphere reflectance; L2A input is a domain shift.",
+    "10 m resolution: changes narrower than ~20 m are often undetectable.",
+    "OSCD licence restricts use to research; commercial use requires separate training data."
+  ]
+}

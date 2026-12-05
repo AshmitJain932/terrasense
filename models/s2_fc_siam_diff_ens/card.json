@@ -1,0 +1,134 @@
+{
+  "name": "s2_fc_siam_diff_ens",
+  "arch": "fc_siam_diff",
+  "bands": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B8A",
+    "B11",
+    "B12"
+  ],
+  "members": [
+    "member_0.pt",
+    "member_1.pt",
+    "member_2.pt",
+    "member_3.pt",
+    "member_4.pt"
+  ],
+  "member_sha256": [
+    "80d3330f350e3ef45306879bd7633f5c42601a90c08f8a8b82c8153d28357b9a",
+    "20fc03f6e4679cb6f5e0883e65b1e62101b096d146f20a9d4872590930ec4682",
+    "e01658642155cb6a253cf93fc685bc4f64abe5989bf34d9743477b0c3ca0a155",
+    "66b3521fff18483c159b9fd50d34761713213aa5baa46a56be0f9f7c59888fdf",
+    "f0dca443b5515cd0555db3c43e737557f590ee504c06d92cc6fc8f3892203056"
+  ],
+  "temperature": 1.015883504447366,
+  "bias": -1.7285861114038656,
+  "params_per_member": 972449,
+  "training": {
+    "dataset": "OSCD (Daudt et al. 2018), HF mirror blanchon/OSCD_MSI",
+    "processing_level": "L1C",
+    "train_cities": [
+      "train_00",
+      "train_01",
+      "train_03",
+      "train_04",
+      "train_05",
+      "train_06",
+      "train_08",
+      "train_09",
+      "train_10",
+      "train_12",
+      "train_13"
+    ],
+    "val_cities": [
+      "train_02",
+      "train_07",
+      "train_11"
+    ],
+    "test_cities": "OSCD official test split (10 cities), untouched during training",
+    "iters": 2500,
+    "batch": 12,
+    "patch": 96,
+    "lr": 0.002,
+    "optimizer": "AdamW+OneCycle",
+    "loss": "BCE + 0.5*Dice",
+    "augmentation": "rot90, flip, date swap, 50% change-centred crops",
+    "normalisation": "joint per-pair per-band median/IQR (terramind.ai.data.normalise_pair)",
+    "members": [
+      {
+        "seed": 0,
+        "best_val_f1": 0.24313963639124,
+        "best_iter": 1000,
+        "train_seconds": 511.9065852165222
+      },
+      {
+        "seed": 1,
+        "best_val_f1": 0.2592511125023265,
+        "best_iter": 1000,
+        "train_seconds": 498.8846197128296
+      },
+      {
+        "seed": 2,
+        "best_val_f1": 0.23653367092743088,
+        "best_iter": 250,
+        "train_seconds": 684.8558075428009
+      },
+      {
+        "seed": 3,
+        "best_val_f1": 0.2615671458711545,
+        "best_iter": 250,
+        "train_seconds": 688.6330184936523
+      },
+      {
+        "seed": 4,
+        "best_val_f1": 0.2519122282226818,
+        "best_iter": 500,
+        "train_seconds": 578.5751719474792
+      }
+    ],
+    "torch": "2.15.0+cpu",
+    "python": "3.13.18"
+  },
+  "calibration": {
+    "method": "Platt (T, b) on ensemble mean, validation cities",
+    "val_nll_before": 0.1287533891160482,
+    "val_nll_after": 0.08737254416743305
+  },
+  "limitations": [
+    "Trained on 11 cities of urban change only (OSCD); not validated for floods, fires or crops.",
+    "Trained on L1C top-of-atmosphere reflectance; L2A input is a domain shift.",
+    "10 m resolution: changes narrower than ~20 m are often undetectable.",
+    "OSCD licence restricts use to research; commercial use requires separate training data."
+  ],
+  "test_metrics": {
+    "dataset": "OSCD test split (10 cities)",
+    "source": "research/benchmark_results.csv",
+    "terramind_ensemble": {
+      "pixel_f1": 0.25894636413298555,
+      "pixel_f1_ci95": [
+        0.0983851710495953,
+        0.460172784650791
+      ],
+      "object_precision": 0.41480611045828436,
+      "fp_objects_per_km2": 1.6179673651433946,
+      "gt_object_recall": 0.41389728096676737,
+      "pixel_ece": 0.033302438751178665
+    },
+    "terramind_verify": {
+      "pixel_f1": 0.3040068557990294,
+      "pixel_f1_ci95": [
+        0.12268792341975747,
+        0.4770626080006176
+      ],
+      "object_precision": 0.6276150627615062,
+      "fp_objects_per_km2": 0.5783096204729402,
+      "gt_object_recall": 0.3610271903323263
+    }
+  }
+}

@@ -64,9 +64,12 @@ consequences, including what the decision costs.
 - **Decision:** provider masks (Sen2Cor SCL, Landsat QA) are always preferred. Uploaded images without a mask use
   a Fmask-like heuristic with a bright-surface guard and a size guard. Such assets carry
   `mask_method="heuristic"` and their evidence quality is down-weighted.
-- **Measured:** precision ~0.8–1.0, recall ~0.15–0.55 against SCL (`research/cloud_mask_eval.json`). The guards
-  were added because the first version flagged new concrete and deserts as cloud, which made 337 of 381 true OSCD
-  objects abstain.
+- **Measured** (`research/cloud_mask_eval.json`, re-run after the reflectance-offset fix, see D13):
+  - against SCL, precision ~0.8–1.0 and recall ~0.2–0.7 on cloudy scenes; recall ~0.01 on a hazy monsoon scene;
+  - on clear desert scenes, the guards cut false cloud from 14% (Phoenix) and 62% (Dubai) to 2.0% and 0.4%.
+
+  The guards were added because the first version flagged new concrete and deserts as cloud, which made 337 of 381
+  true OSCD objects abstain.
 
 ## D8. The assistant is deterministic by default; the LLM is optional and checked
 
@@ -102,3 +105,16 @@ consequences, including what the decision costs.
 - **Note:** "TerraMind" is also the name of an IBM/ESA geospatial foundation model (released April 2025). This project is not
   affiliated with it and does not use its weights.
 - **Recommendation:** rename the product before any public release to avoid confusion.
+
+## D13. Provider metadata is checked, not trusted, for radiometric scaling
+
+- **Context:** Earth Search marks Sentinel-2 items of processing baseline 04.00+ with
+  `earthsearch:boa_offset_applied: true` (the DNs are already shifted), while `raster:bands` still lists
+  `offset: -0.1`. TerraMind applied the offset a second time. On clear desert pixels 12–28% of red reflectances became
+  negative and NDVI left [-1, 1]. Experiment 2's first run, with near-zero persistence recall, exposed it.
+- **Decision:** skip the offset when the provider says it was applied (`providers/stac.py`), with a regression test
+  (`tests/unit/test_stac_offsets.py`).
+- **Consequence:** the change model was unaffected, since per-pair median/IQR normalisation removes a constant
+  offset. Spectral indices, temporal memory, the demo database, the Experiment 2 cache and the cloud-mask evaluation
+  were all regenerated.
+
