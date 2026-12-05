@@ -8,7 +8,7 @@ import { useApi, useAuthImage, useJobPoll } from "../lib/hooks";
 import { can, useScope } from "../lib/scope";
 import type { Analysis, Asset, Job, Observation, Scene } from "../lib/types";
 
-type Tab = "areas" | "imagery" | "analyse";
+type Tab = "areas" | "imagery" | "analyse" | "water";
 
 export default function Workspace() {
   const s = useScope();
@@ -26,7 +26,7 @@ export default function Workspace() {
     <div className="flex h-full">
       <div className="w-[26rem] shrink-0 space-y-3 overflow-y-auto border-r border-slate-200 p-3 dark:border-slate-800">
         <div className="flex gap-1 rounded-lg bg-slate-100 p-1 text-sm dark:bg-slate-800">
-          {([["areas", "1 · Area"], ["imagery", "2 · Imagery"], ["analyse", "3 · Analyse"]] as const).map(([t, l]) => (
+          {([["areas", "1 · Area"], ["imagery", "2 · Imagery"], ["analyse", "3 · Analyse"], ["water", "Water"]] as const).map(([t, l]) => (
             <button key={t} onClick={() => setTab(t)} className={`flex-1 rounded-md py-1 ${tab === t ? "bg-white font-semibold shadow dark:bg-slate-900" : ""}`}>{l}</button>
           ))}
         </div>
@@ -34,6 +34,7 @@ export default function Workspace() {
         {tab === "imagery" && <ImageryPanel assets={assets.data ?? []} reload={assets.reload} setOverlays={setOverlays} />}
         {tab === "analyse" && <AnalysePanel assets={assets.data ?? []} analysisId={analysisId} setAnalysisId={setAnalysisId}
           setOverlays={setOverlays} selected={selected} setSelected={setSelected} />}
+        {tab === "water" && <WaterPanel assets={assets.data ?? []} setOverlays={setOverlays} />}
       </div>
       <div className="relative min-w-0 flex-1">
         <MapView area={drawn ?? s.area?.geometry} observations={geo.data} overlays={overlays} selectedId={selected}
@@ -301,6 +302,80 @@ function AnalysePanel({ assets, analysisId, setAnalysisId, setOverlays, selected
             <div className="font-mono text-xs">{sel.ref}</div>
             <ul className="mt-1 list-disc pl-4 text-xs">{sel.assessment_reasons.map((r, i) => <li key={i}>{r}</li>)}</ul>
             <Link className="mt-1 inline-block text-xs underline" to={`/verify?obs=${sel.id}`}>Open in verification centre →</Link></div>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+interface WaterResult {
+  gap_days: number; comparability: "near_coincident" | "not_comparable";
+  summary_km2: Record<string, number | null>; notes: string[]; measured_reliability: string;
+  method: Record<string, string>;
+}
+// Same colours as the PNG the API renders (reference blue slot 1, sequential blue 250, orange slot 2).
+const WATER_LEGEND: [string, string, string][] = [
+  ["corroborated_water", "#257de0", "Water - both sensors agree"],
+  ["sar_only_water", "#84b9f3", "Water - SAR only (optical clouded)"],
+  ["optical_only_water", "#84b9f3", "Water - optical only (no SAR)"],
+  ["disputed_optical_water", "#f47230", "Disputed - optical water, SAR dry"],
+  ["disputed_sar_water", "#f47230", "Disputed - SAR water, optical dry"],
+];
+
+/** Flood / surface-water extent from one optical and one SAR acquisition. Disagreements are shown, not resolved. */
+function WaterPanel({ assets, setOverlays }: { assets: Asset[]; setOverlays: (o: Overlay[]) => void }) {
+  const s = useScope();
+  const opt = useMemo(() => assets.filter((a) => a.sensor === "sentinel-2" || a.sensor === "landsat"), [assets]);
+  const sar = useMemo(() => assets.filter((a) => a.sensor === "sentinel-1"), [assets]);
+  const [o, setO] = useState(""); const [r, setR] = useState("");
+  const [res, setRes] = useState<WaterResult | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const q = o && r ? `/api/areas/${s.areaId}/water-extent?optical_asset_id=${o}&sar_asset_id=${r}` : null;
+  const img = useAuthImage(res && q ? `${q}&format=png` : null);
+  useEffect(() => {
+    if (!img.url || !o) return setOverlays([]);
+    api.get<{ coordinates: Overlay["coordinates"] }>(`/api/assets/${o}/bounds`)
+      .then((b) => setOverlays([{ id: "water", url: img.url!, coordinates: b.coordinates, opacity: 0.9 }]));
+  }, [img.url, o, setOverlays]);
+  if (!s.areaId) return <Empty>Select or create an area first.</Empty>;
+
+  async function run() {
+    if (!q) return;
+    setErr(null); setBusy(true); setRes(null);
+    try { setRes(await api.get<WaterResult>(q)); } catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
+  }
+  const sm = res?.summary_km2;
+  return (
+    <div className="space-y-3">
+      <ErrorBox msg={err} />
+      <div className="card space-y-2">
+        <h3 className="font-semibold">Surface-water extent</h3>
+        <p className="text-xs muted">Maps water separately from an optical and a SAR acquisition. Only pixels where both
+          sensors agree are called corroborated; disagreements stay visible.</p>
+        <label className="label">Optical (Sentinel-2 / Landsat)</label>
+        <AssetSelect assets={opt} value={o} onChange={setO} />
+        <label className="label">SAR (Sentinel-1)</label>
+        <AssetSelect assets={sar} value={r} onChange={setR} />
+        <button className="btn-primary" disabled={!q || busy} onClick={run}>{busy ? <Spinner /> : "Map water"}</button>
+      </div>
+      {res && sm && (
+        <div className="card space-y-2 text-sm">
+          <p>Acquisitions {num(res.gap_days, 1)} days apart ·{" "}
+            <b>{res.comparability === "near_coincident" ? "near-coincident" : "not comparable for corroboration"}</b></p>
+          {res.notes.map((n, i) => <p key={i} className="rounded bg-amber-50 p-2 text-xs dark:bg-amber-900/30">{n}</p>)}
+          <table className="w-full text-xs"><tbody>
+            {WATER_LEGEND.map(([k, c, label]) => (
+              <tr key={k} className="border-t border-slate-100 dark:border-slate-800">
+                <td className="py-1"><span className="mr-2 inline-block h-3 w-4 rounded-sm align-middle" style={{ background: c }} />{label}</td>
+                <td className="text-right tabular-nums">{num(sm[k] as number, 3)} km²</td></tr>))}
+            <tr className="border-t border-slate-200 font-semibold dark:border-slate-700"><td className="py-1">Water claimed</td>
+              <td className="text-right tabular-nums">{num(sm.water_claimed_km2 as number, 3)} km²</td></tr>
+            <tr><td>Share independently corroborated</td><td className="text-right tabular-nums">{pct(sm.water_corroborated_share as number | null)}</td></tr>
+          </tbody></table>
+          <p className="text-xs muted">Measured reliability: {res.measured_reliability}</p>
+          <details className="text-xs"><summary className="cursor-pointer">Method</summary>
+            <ul className="mt-1 list-disc pl-4">{Object.entries(res.method).map(([k, v]) => <li key={k}><b>{k}</b>: {v}</li>)}</ul></details>
         </div>
       )}
     </div>

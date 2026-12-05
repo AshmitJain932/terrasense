@@ -129,6 +129,43 @@ def clearest_s2(db, area, window, user, n_candidates=4) -> ImageryAsset:
     return best
 
 
+def coincident_water_pair(db, area, user, max_gap_days: float = 2.0):
+    """For the water-extent view: a Sentinel-1 scene acquired within ``max_gap_days`` of a clear Sentinel-2 scene
+    already in the Temporal Earth Memory (2024/25 season, when S1A and S1C were both in orbit)."""
+    opt = (
+        db.execute(
+            select(ImageryAsset).where(
+                ImageryAsset.area_id == area.id,
+                ImageryAsset.sensor == "sentinel-2",
+                ImageryAsset.acquired_at >= datetime(2024, 11, 1, tzinfo=UTC),
+            )
+        )
+        .scalars()
+        .all()
+    )
+    opt = [o for o in opt if (o.clear_fraction or 0) >= 0.9]
+    if not opt:
+        log("  no clear 2024/25 Sentinel-2 scene in memory; skipping the water-extent pair")
+        return None
+    prov = get_provider("sentinel-1-rtc")
+    s1 = prov.search(
+        mapping(shape(SITE)), datetime(2024, 11, 1, tzinfo=UTC), datetime(2025, 5, 31, tzinfo=UTC), limit=100
+    )
+    best = None
+    for sc in s1:
+        for o in opt:
+            gap = abs((sc.acquired_at - o.acquired_at).total_seconds()) / 86400
+            if gap <= max_gap_days and (best is None or gap < best[0]):
+                best = (gap, sc, o)
+    if best is None:
+        log(f"  no Sentinel-1 scene within {max_gap_days} days of a clear Sentinel-2 scene; skipping")
+        return None
+    a, _ = ingest_scene(db, area, best[1], user.id)
+    db.commit()
+    log(f"  water pair: {best[2].external_id} + {best[1].item_id} ({best[0]:.1f} days apart)")
+    return best[2], a
+
+
 def sar_pair(db, area, before: ImageryAsset, after: ImageryAsset, user):
     """S1 RTC scenes with identical relative orbit + pass direction: last before the optical 'before' date and
     first after the optical 'after' date (so the SAR interval brackets the optical one)."""
@@ -194,6 +231,8 @@ def main(argv=None):
         log(f"  baseline season 2018/2019: {r}")
     log("Sentinel-1 RTC pair (Planetary Computer):")
     sb, sa = sar_pair(db, area, before, after, admin)
+    log("Near-coincident Sentinel-1/Sentinel-2 pair for the water-extent view:")
+    coincident_water_pair(db, area, admin)
     if a.skip_analysis:
         return
     cfg = {"use_temporal_memory": True, "use_weather_context": True, "min_object_pixels": 6}

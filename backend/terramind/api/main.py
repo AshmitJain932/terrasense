@@ -124,7 +124,7 @@ def create_app(start_worker: bool | None = None) -> FastAPI:
             )
         return resp
 
-    from .routers import analyses, assistant, auth, imagery, projects, reports, system
+    from .routers import analyses, assistant, auth, flood, imagery, projects, reports, system
 
     for r in (
         auth.router,
@@ -138,6 +138,7 @@ def create_app(start_worker: bool | None = None) -> FastAPI:
         system.router,
         assistant.router,
         reports.router,
+        flood.router,
     ):
         app.include_router(r)
 
