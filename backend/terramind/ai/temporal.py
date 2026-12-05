@@ -6,6 +6,7 @@
   after-date remain anomalous relative to the pre-change baseline; *transient* if at most n-k remain anomalous
   (it reverted); otherwise undetermined. Fewer than ``min_obs`` later observations -> insufficient_data.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -47,16 +48,18 @@ class HarmonicFit:
         return np.stack(cols, 1) @ self.coef
 
 
-def fit_harmonic(t: np.ndarray, v: np.ndarray, harmonics: int = 1, min_obs: int = 6, rmse_floor: float = 0.02) -> HarmonicFit | None:
+def fit_harmonic(
+    t: np.ndarray, v: np.ndarray, harmonics: int = 1, min_obs: int = 6, rmse_floor: float = 0.02
+) -> HarmonicFit | None:
     """Robust (one round of 3-sigma outlier rejection) least-squares harmonic fit. None if too few obs."""
     m = np.isfinite(v)
     t, v = t[m], v[m]
     if len(t) < min_obs:
         return None
     span = t.max() - t.min()
-    trend = span > 1.5          # don't fit a trend on less than ~1.5 years
+    trend = span > 1.5  # don't fit a trend on less than ~1.5 years
     if span < 0.75:
-        harmonics = 0           # can't resolve seasonality from less than ~9 months
+        harmonics = 0  # can't resolve seasonality from less than ~9 months
     X = design(t, harmonics, trend) if trend else design(t, harmonics, False)
     tm = t.mean()
     if trend:
@@ -69,7 +72,7 @@ def fit_harmonic(t: np.ndarray, v: np.ndarray, harmonics: int = 1, min_obs: int 
         coef, *_ = np.linalg.lstsq(X[keep], v[keep], rcond=None)
         r = v[keep] - X[keep] @ coef
     dof = max(len(r) - X.shape[1], 1)
-    rmse = max(float(np.sqrt((r ** 2).sum() / dof)), rmse_floor)
+    rmse = max(float(np.sqrt((r**2).sum() / dof)), rmse_floor)
     return HarmonicFit(coef, rmse, int(len(t)), harmonics, float(tm), trend)
 
 
@@ -90,8 +93,9 @@ def persistence(z_after: np.ndarray, thresh: float = 3.0, k: int = 3, n: int = 5
     return {"status": status, "n_after": int(len(z)), "n_anomalous": an, "k": kk, "threshold_z": thresh}
 
 
-def object_temporal_evidence(series: list[dict], before: datetime, after: datetime, index: str,
-                             thresh: float = 3.0, k: int = 3, n: int = 5) -> dict:
+def object_temporal_evidence(
+    series: list[dict], before: datetime, after: datetime, index: str, thresh: float = 3.0, k: int = 3, n: int = 5
+) -> dict:
     """Evaluate one object's index time series against its pre-change harmonic baseline.
 
     ``series`` items: {"date": datetime, "value": float|None, "clear_frac": float, "asset_id": str}.
@@ -101,9 +105,17 @@ def object_temporal_evidence(series: list[dict], before: datetime, after: dateti
     usable = [s for s in series if s["value"] is not None and np.isfinite(s["value"]) and s["clear_frac"] >= 0.6]
     pre = [s for s in usable if s["date"] <= before]
     post = [s for s in usable if s["date"] > after]
-    out = {"index": index, "n_baseline": len(pre), "n_post": len(post), "status": "insufficient_data",
-           "within_seasonal_envelope": None, "post_observations": [], "method": "harmonic baseline + k-of-n persistence"}
-    tb = np.array([decimal_year(s["date"]) for s in pre]); vb = np.array([s["value"] for s in pre])
+    out = {
+        "index": index,
+        "n_baseline": len(pre),
+        "n_post": len(post),
+        "status": "insufficient_data",
+        "within_seasonal_envelope": None,
+        "post_observations": [],
+        "method": "harmonic baseline + k-of-n persistence",
+    }
+    tb = np.array([decimal_year(s["date"]) for s in pre])
+    vb = np.array([s["value"] for s in pre])
     fit = fit_harmonic(tb, vb)
     if fit is None:
         out["reason"] = f"need >= 6 clear pre-change observations for a seasonal baseline, have {len(pre)}"
@@ -117,8 +129,14 @@ def object_temporal_evidence(series: list[dict], before: datetime, after: dateti
     for s in post[:n]:
         z = (s["value"] - fit.predict(np.array([decimal_year(s["date"])]))[0]) / fit.rmse
         zs.append(z)
-        out["post_observations"].append({"date": s["date"].isoformat(), "value": round(float(s["value"]), 4),
-                                         "z": round(float(z), 2), "asset_id": s.get("asset_id")})
+        out["post_observations"].append(
+            {
+                "date": s["date"].isoformat(),
+                "value": round(float(s["value"]), 4),
+                "z": round(float(z), 2),
+                "asset_id": s.get("asset_id"),
+            }
+        )
     # Direction must match the original change: a large anomaly of opposite sign is not persistence.
     sign = np.sign(out.get("after_date_z", 0.0)) or 1.0
     zs_dir = [z if np.sign(z) == sign else 0.0 for z in zs]

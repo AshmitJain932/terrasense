@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import numpy as np
 
@@ -29,7 +29,7 @@ def test_persistence_statuses():
 
 
 def _series(level_after, revert=False, n_pre=30, n_post=6, missing=False):
-    start = datetime(2019, 1, 5, tzinfo=timezone.utc)
+    start = datetime(2019, 1, 5, tzinfo=UTC)
     out = []
     for i in range(n_pre + n_post + 1):
         d = start + timedelta(days=12 * i)
@@ -37,7 +37,9 @@ def _series(level_after, revert=False, n_pre=30, n_post=6, missing=False):
         val = seasonal
         if i >= n_pre:
             val = seasonal + level_after if not (revert and i > n_pre) else seasonal
-        out.append({"date": d, "value": float(val), "clear_frac": 0.0 if (missing and i > n_pre) else 1.0, "asset_id": str(i)})
+        out.append(
+            {"date": d, "value": float(val), "clear_frac": 0.0 if (missing and i > n_pre) else 1.0, "asset_id": str(i)}
+        )
     return out, out[n_pre - 1]["date"], out[n_pre]["date"]
 
 

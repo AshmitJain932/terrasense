@@ -1,4 +1,5 @@
 """FastAPI application factory."""
+
 from __future__ import annotations
 
 import json
@@ -37,12 +38,16 @@ def setup_logging():
 
 
 SECURITY_HEADERS = {
-    "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
     "Permissions-Policy": "geolocation=(), camera=(), microphone=()",
-    "Content-Security-Policy": ("default-src 'self'; img-src 'self' data: blob: https://tiles.maps.eox.at; "
-                                "style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; "
-                                "connect-src 'self' blob: https://tiles.maps.eox.at; object-src 'none'; base-uri 'none'; "
-                                "form-action 'self'; frame-ancestors 'none'"),
+    "Content-Security-Policy": (
+        "default-src 'self'; img-src 'self' data: blob: https://tiles.maps.eox.at; "
+        "style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; "
+        "connect-src 'self' blob: https://tiles.maps.eox.at; object-src 'none'; base-uri 'none'; "
+        "form-action 'self'; frame-ancestors 'none'"
+    ),
     "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
 }
 
@@ -60,6 +65,7 @@ def create_app(start_worker: bool | None = None) -> FastAPI:
         run = start_worker if start_worker is not None else (s.env == "development")
         if run:
             from ..worker import EmbeddedWorker
+
             worker = EmbeddedWorker()
             worker.start()
             log.info("embedded worker started")
@@ -67,10 +73,21 @@ def create_app(start_worker: bool | None = None) -> FastAPI:
         if worker:
             worker.stop()
 
-    app = FastAPI(title="TerraMind Verify API", version=__version__, lifespan=lifespan,
-                  docs_url="/api/docs", openapi_url="/api/openapi.json", redoc_url=None)
-    app.add_middleware(CORSMiddleware, allow_origins=s.cors_origins, allow_credentials=False,
-                       allow_methods=["GET", "POST", "DELETE", "PATCH"], allow_headers=["Authorization", "Content-Type", "X-Org-Id"])
+    app = FastAPI(
+        title="TerraMind Verify API",
+        version=__version__,
+        lifespan=lifespan,
+        docs_url="/api/docs",
+        openapi_url="/api/openapi.json",
+        redoc_url=None,
+    )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=s.cors_origins,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "DELETE", "PATCH"],
+        allow_headers=["Authorization", "Content-Type", "X-Org-Id"],
+    )
 
     @app.middleware("http")
     async def guard(request: Request, call_next):
@@ -83,8 +100,9 @@ def create_app(start_worker: bool | None = None) -> FastAPI:
             lim = s.auth_rate_limit_per_minute if is_auth else s.rate_limit_per_minute
             ok, retry = limiter.allow(f"{ip}:{'auth' if is_auth else 'api'}", lim)
             if not ok:
-                return JSONResponse({"detail": "rate limit exceeded"}, status_code=429,
-                                    headers={"Retry-After": str(int(retry) + 1)})
+                return JSONResponse(
+                    {"detail": "rate limit exceeded"}, status_code=429, headers={"Retry-After": str(int(retry) + 1)}
+                )
         try:
             resp = await call_next(request)
         except Exception:
@@ -94,18 +112,39 @@ def create_app(start_worker: bool | None = None) -> FastAPI:
             resp.headers.setdefault(k, v)
         resp.headers["X-Request-ID"] = rid
         if path.startswith("/api/"):
-            log.info("request", extra={"request_id": rid, "path": path, "method": request.method,
-                                       "status": resp.status_code, "ms": round((time.perf_counter() - t0) * 1000, 1)})
+            log.info(
+                "request",
+                extra={
+                    "request_id": rid,
+                    "path": path,
+                    "method": request.method,
+                    "status": resp.status_code,
+                    "ms": round((time.perf_counter() - t0) * 1000, 1),
+                },
+            )
         return resp
 
     from .routers import analyses, assistant, auth, imagery, projects, reports, system
-    for r in (auth.router, projects.router, projects.areas_router, imagery.router, imagery.jobs_router, analyses.router,
-              analyses.obs_router, analyses.events_router, system.router, assistant.router, reports.router):
+
+    for r in (
+        auth.router,
+        projects.router,
+        projects.areas_router,
+        imagery.router,
+        imagery.jobs_router,
+        analyses.router,
+        analyses.obs_router,
+        analyses.events_router,
+        system.router,
+        assistant.router,
+        reports.router,
+    ):
         app.include_router(r)
 
     dist = s.frontend_dist
     if dist.exists():
         from fastapi.staticfiles import StaticFiles
+
         app.mount("/assets", StaticFiles(directory=dist / "assets"), name="assets")
 
         @app.get("/{full_path:path}", include_in_schema=False)
@@ -116,6 +155,7 @@ def create_app(start_worker: bool | None = None) -> FastAPI:
             if full_path and dist.resolve() in p.parents and p.is_file():
                 return FileResponse(p)
             return FileResponse(dist / "index.html")
+
     return app
 
 

@@ -22,5 +22,3 @@ llm = ["anthropic>=0.40"]
 [tool.setuptools.packages.find]
 include = ["terramind*"]
 
-[tool.ruff]
-line-length = 120

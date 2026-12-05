@@ -1,4 +1,5 @@
 """Pydantic request/response models. All inputs are validated here before reaching services."""
+
 from __future__ import annotations
 
 import uuid

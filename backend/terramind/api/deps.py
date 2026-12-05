@@ -1,4 +1,5 @@
 """Request dependencies: DB session, authentication, organisation context and role checks."""
+
 from __future__ import annotations
 
 import uuid
@@ -36,8 +37,9 @@ def current_user(creds: HTTPAuthorizationCredentials | None = Depends(bearer), d
     try:
         uid = decode_access_token(creds.credentials)
     except (jwt.PyJWTError, ValueError):
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid or expired token",
-                            headers={"WWW-Authenticate": "Bearer"}) from None
+        raise HTTPException(
+            status.HTTP_401_UNAUTHORIZED, "invalid or expired token", headers={"WWW-Authenticate": "Bearer"}
+        ) from None
     user = db.get(User, uid)
     if user is None or not user.is_active:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "user inactive or not found")
@@ -54,8 +56,9 @@ class OrgContext:
         return self.role in CAPABILITIES[capability]
 
 
-def org_context(x_org_id: str | None = Header(default=None), user: User = Depends(current_user),
-                db: Session = Depends(get_db)) -> OrgContext:
+def org_context(
+    x_org_id: str | None = Header(default=None), user: User = Depends(current_user), db: Session = Depends(get_db)
+) -> OrgContext:
     q = select(Membership).where(Membership.user_id == user.id)
     if x_org_id:
         try:
@@ -75,6 +78,7 @@ def require(capability: str):
         if not ctx.can(capability):
             raise HTTPException(status.HTTP_403_FORBIDDEN, f"role '{ctx.role.value}' lacks '{capability}' permission")
         return ctx
+
     return dep
 
 

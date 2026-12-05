@@ -1,0 +1,104 @@
+# Engineering and research decisions
+
+This is a short log of decisions that shape TerraMind Verify. Each entry gives the context, the decision, and its
+consequences, including what the decision costs.
+
+## D1. The first product is verification, not detection
+
+- **Context:** change detectors are plentiful (see `COMPETITIVE_ANALYSIS.md`). The gap we found is not a lack of
+  detections but the lack of *trustworthy* ones: separate trust measures, disagreement kept visible, and
+  abstention.
+- **Decision:** TerraMind Verify wraps an ordinary change detector in an evidence engine. Every observation carries
+  three separate measures:
+  - model confidence (calibrated probability);
+  - evidence quality (cloud, coregistration, sensor and temporal coverage);
+  - verification status (system assessment plus human review).
+  The policy may abstain with the fixed text "Insufficient evidence for a reliable conclusion."
+- **Consequence:** recall is lower than the raw detector's. The benchmark reports this rather than hiding it (see
+  `research/benchmark_report.md`).
+
+## D2. Three trust measures are stored separately and never merged
+
+- **Decision:** no single "trust score" exists. `assess()` reads the measures but never changes them, and the UI,
+  reports and assistant show all three.
+- **Reason:** a merged score hides *why* a claim is weak. A low-quality image and an uncertain model call for
+  different actions: get another image in the first case, send the claim to review in the second.
+
+## D3. Corroboration needs independent, comparable evidence
+
+- **Decision:** SAR evidence counts only if both of these hold:
+  - the S1 pair has the same relative orbit and pass direction;
+  - the S1 interval overlaps the optical change interval.
+  Otherwise the result is `not_comparable`. SAR is `not_diagnostic` for vegetation phenology. Temporal evidence
+  uses only acquisitions *after* the after-image. In flood mapping (`ai/water.py`), only pixels where both sensors
+  agree count as corroborated.
+- **Consequence:** "corroborated" is rare by design. Experiment 3 found it was wrong 1.7% of the time on the test
+  split and 4.1% on Bolivia.
+
+## D4. Disagreement is preserved, not averaged away
+
+- **Decision:** sensors that disagree produce `contradicted` (change detection) or `disputed` (water). The
+  disagreement is not resolved with a weighted mean.
+- **Cost:** Experiment 3 shows that 66–78% of pixels where optical says water and SAR says dry are in fact water.
+  An abstaining policy loses that recall. Disputed areas are shown and prioritised for review.
+
+## D5. Thresholds are chosen on validation data only
+
+- **Decision:** OSCD validation cities are train_02, train_07 and train_11. The detection threshold, Platt
+  calibration, verifier and policy thresholds are fitted there; the verifier is cross-fitted leave-one-city-out.
+  The 10 test cities are used once, for the final report.
+- **Reason:** to avoid optimistic test numbers. This is also why the policy's tau_supported is selected by F0.5 of
+  the *whole decision*. An earlier version that selected by verifier AUC gave a degenerate tau of 0.05.
+
+## D6. Small CPU-trainable models, an ensemble, and honest absolute numbers
+
+- **Context:** no GPU in development. OSCD is tiny (14 training cities).
+- **Decision:** the detector is FC-Siam-diff, a 5-seed deep ensemble used for uncertainty, with FC-EF and a small
+  BIT-style transformer as comparison models. All were trained from scratch on CPU with 2,500 iterations.
+- **Consequence:** absolute F1 (~0.25–0.3 on validation) is well below published OSCD results, which depend on the
+  protocol and are often around 0.4–0.6. We report it as is. The verification layer works on any detector, and
+  `models/` can be replaced by a stronger detector without touching the evidence engine.
+
+## D7. Heuristic cloud mask only as a fallback, and marked as such
+
+- **Decision:** provider masks (Sen2Cor SCL, Landsat QA) are always preferred. Uploaded images without a mask use
+  a Fmask-like heuristic with a bright-surface guard and a size guard. Such assets carry
+  `mask_method="heuristic"` and their evidence quality is down-weighted.
+- **Measured:** precision ~0.8–1.0, recall ~0.15–0.55 against SCL (`research/cloud_mask_eval.json`). The guards
+  were added because the first version flagged new concrete and deserts as cloud, which made 337 of 381 true OSCD
+  objects abstain.
+
+## D8. The assistant is deterministic by default; the LLM is optional and checked
+
+- **Decision:** the default assistant maps intents to structured, org-scoped queries and fills templates. With an
+  API key, Claude can pick the same tools, but every `OBS-…` reference in its answer is checked against the tool
+  output. On any mismatch the LLM answer is discarded.
+- **Reason:** "never fabricate" has to hold without trusting the model.
+
+## D9. PostgreSQL job queue instead of Celery/Redis
+
+- **Decision:** a `processing_jobs` table claimed with `FOR UPDATE SKIP LOCKED`, and a separate worker process.
+- **Reason:** one fewer service to run and secure, and transactional with the data it changes. Throughput needs
+  are modest: analyses run for minutes.
+- **Revisit** when there are many workers or a need for priority scheduling.
+
+## D10. Only open data and public providers in demo mode
+
+- **Decision:** Earth Search (S2 L2A, Cop-DEM), Planetary Computer (S1 RTC, Landsat C2 L2) and NASA POWER. No paid
+  credentials are needed. CDSE is optional.
+- **Safety:**
+  - remote asset reads are limited to an exact allow-list of hosts;
+  - scene references from clients are validated (`validate_scene_ref`);
+  - the demo site is public civilian infrastructure (Navi Mumbai International Airport works).
+
+## D11. The analysis grid is UTM at 10 m with a 200 m pad
+
+- **Decision:** every analysis reprojects to the local UTM zone at 10 m and adds a 200 m pad so object edges and
+  coregistration shifts are not clipped. Areas are computed geodesically.
+- **Cost:** 20 m and 60 m bands are upsampled (bilinear). SAR is resampled from 10 m RTC.
+
+## D12. Naming
+
+- **Note:** "TerraMind" is also the name of an IBM/ESA geospatial foundation model (released April 2025). This project is not
+  affiliated with it and does not use its weights.
+- **Recommendation:** rename the product before any public release to avoid confusion.

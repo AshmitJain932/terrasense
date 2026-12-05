@@ -1,4 +1,5 @@
 """Hash-chained audit log writer and verifier."""
+
 from __future__ import annotations
 
 import hashlib
@@ -12,20 +13,41 @@ from ..db.models import AuditLog, utcnow
 
 
 def _row_digest(prev_hash: str, org_id, user_id, action, rtype, rid, details, ts) -> str:
-    payload = json.dumps([prev_hash, str(org_id or ""), str(user_id or ""), action, rtype, rid, details, ts.isoformat()],
-                         sort_keys=True, default=str)
+    payload = json.dumps(
+        [prev_hash, str(org_id or ""), str(user_id or ""), action, rtype, rid, details, ts.isoformat()],
+        sort_keys=True,
+        default=str,
+    )
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
-def audit(db: Session, action: str, *, org_id: uuid.UUID | None = None, user_id: uuid.UUID | None = None,
-          resource_type: str = "", resource_id: str = "", details: dict | None = None, ip: str = "") -> AuditLog:
+def audit(
+    db: Session,
+    action: str,
+    *,
+    org_id: uuid.UUID | None = None,
+    user_id: uuid.UUID | None = None,
+    resource_type: str = "",
+    resource_id: str = "",
+    details: dict | None = None,
+    ip: str = "",
+) -> AuditLog:
     """Append an audit record. Serialised with an advisory lock so the hash chain is linear."""
     db.execute(text("SELECT pg_advisory_xact_lock(724001)"))
     prev = db.execute(select(AuditLog.row_hash).order_by(AuditLog.id.desc()).limit(1)).scalar()
     ts = utcnow()
     details = details or {}
-    row = AuditLog(org_id=org_id, user_id=user_id, action=action, resource_type=resource_type,
-                   resource_id=str(resource_id), details=details, ip=ip, prev_hash=prev or "", created_at=ts)
+    row = AuditLog(
+        org_id=org_id,
+        user_id=user_id,
+        action=action,
+        resource_type=resource_type,
+        resource_id=str(resource_id),
+        details=details,
+        ip=ip,
+        prev_hash=prev or "",
+        created_at=ts,
+    )
     row.row_hash = _row_digest(row.prev_hash, org_id, user_id, action, resource_type, str(resource_id), details, ts)
     db.add(row)
     return row

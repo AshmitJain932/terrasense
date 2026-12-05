@@ -11,6 +11,7 @@ All models map a pair of co-registered images (B, C, H, W) x2 to change logits (
 The implementations follow the published architectures; they are written from the papers, not copied.
 Dropout layers exist so MC-dropout can be evaluated, but the default uncertainty method is a deep ensemble.
 """
+
 from __future__ import annotations
 
 import torch
@@ -21,8 +22,12 @@ import torch.nn.functional as F
 def _conv_block(cin: int, cout: int, n: int, p_drop: float) -> nn.Sequential:
     layers: list[nn.Module] = []
     for i in range(n):
-        layers += [nn.Conv2d(cin if i == 0 else cout, cout, 3, padding=1), nn.BatchNorm2d(cout), nn.ReLU(inplace=True),
-                   nn.Dropout2d(p_drop)]
+        layers += [
+            nn.Conv2d(cin if i == 0 else cout, cout, 3, padding=1),
+            nn.BatchNorm2d(cout),
+            nn.ReLU(inplace=True),
+            nn.Dropout2d(p_drop),
+        ]
     return nn.Sequential(*layers)
 
 
@@ -44,7 +49,7 @@ class _Encoder(nn.Module):
 
     def forward(self, x):
         skips = []
-        for i, b in enumerate(self.blocks):
+        for b in self.blocks:
             x = b(x)
             skips.append(x)
             x = F.max_pool2d(x, 2)
@@ -105,8 +110,11 @@ class _ResBlock(nn.Module):
         self.b1 = nn.BatchNorm2d(cout)
         self.c2 = nn.Conv2d(cout, cout, 3, 1, 1, bias=False)
         self.b2 = nn.BatchNorm2d(cout)
-        self.sc = (nn.Sequential(nn.Conv2d(cin, cout, 1, stride, bias=False), nn.BatchNorm2d(cout))
-                   if stride != 1 or cin != cout else nn.Identity())
+        self.sc = (
+            nn.Sequential(nn.Conv2d(cin, cout, 1, stride, bias=False), nn.BatchNorm2d(cout))
+            if stride != 1 or cin != cout
+            else nn.Identity()
+        )
 
     def forward(self, x):
         y = F.relu(self.b1(self.c1(x)))
@@ -129,8 +137,13 @@ class BITLite(nn.Module):
         self.encoder = nn.TransformerEncoder(enc_layer, depth)
         dec_layer = nn.TransformerDecoderLayer(dim, heads, dim * 2, p_drop, batch_first=True)
         self.decoder = nn.TransformerDecoder(dec_layer, depth)
-        self.head = nn.Sequential(nn.Conv2d(dim + 32, 32, 3, padding=1), nn.BatchNorm2d(32), nn.ReLU(inplace=True),
-                                  nn.Dropout2d(p_drop), nn.Conv2d(32, 1, 1))
+        self.head = nn.Sequential(
+            nn.Conv2d(dim + 32, 32, 3, padding=1),
+            nn.BatchNorm2d(32),
+            nn.ReLU(inplace=True),
+            nn.Dropout2d(p_drop),
+            nn.Conv2d(32, 1, 1),
+        )
         self.tokens = tokens
 
     def _backbone(self, x):
@@ -148,7 +161,7 @@ class BITLite(nn.Module):
         fb, sb = self._backbone(b)
         t = torch.cat([self._tokenize(fa), self._tokenize(fb)], 1) + self.pos
         t = self.encoder(t)
-        ta, tb = t[:, : self.tokens], t[:, self.tokens:]
+        ta, tb = t[:, : self.tokens], t[:, self.tokens :]
         B, C, H, W = fa.shape
 
         def refine(f, tk):

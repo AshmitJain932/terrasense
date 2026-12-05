@@ -18,6 +18,7 @@ What it does (every step uses the same code paths as the API/worker):
 Nothing here fabricates imagery or results: if a provider is unreachable the step fails loudly and the
 script says which data is missing.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -38,10 +39,16 @@ from .providers.registry import get_provider
 from .security.passwords import hash_password
 
 DEMO_ORG = "TerraMind Demo"
-DEMO_USERS = [("admin@demo.terramind.local", Role.admin), ("analyst@demo.terramind.local", Role.analyst),
-              ("reviewer@demo.terramind.local", Role.reviewer), ("viewer@demo.terramind.local", Role.viewer)]
-SITE = {"type": "Polygon", "coordinates": [[[73.050, 18.980], [73.080, 18.980], [73.080, 19.005],
-                                            [73.050, 19.005], [73.050, 18.980]]]}
+DEMO_USERS = [
+    ("admin@demo.terramind.local", Role.admin),
+    ("analyst@demo.terramind.local", Role.analyst),
+    ("reviewer@demo.terramind.local", Role.reviewer),
+    ("viewer@demo.terramind.local", Role.viewer),
+]
+SITE = {
+    "type": "Polygon",
+    "coordinates": [[[73.050, 18.980], [73.080, 18.980], [73.080, 19.005], [73.050, 19.005], [73.050, 18.980]]],
+}
 BEFORE_WINDOW = (datetime(2019, 1, 1, tzinfo=UTC), datetime(2019, 3, 31, tzinfo=UTC))
 AFTER_WINDOW = (datetime(2024, 1, 1, tzinfo=UTC), datetime(2024, 3, 31, tzinfo=UTC))
 
@@ -55,7 +62,8 @@ def ensure_org(db) -> tuple[Organisation, User, str | None]:
     password = None
     if org is None:
         org = Organisation(name=DEMO_ORG, slug="terramind-demo")
-        db.add(org); db.flush()
+        db.add(org)
+        db.flush()
     admin = None
     for email, role in DEMO_USERS:
         u = db.execute(select(User).where(User.email == email)).scalar()
@@ -63,7 +71,8 @@ def ensure_org(db) -> tuple[Organisation, User, str | None]:
             if password is None:
                 password = os.environ.get("TERRAMIND_DEMO_PASSWORD") or ("Demo-" + secrets.token_urlsafe(12))
             u = User(email=email, full_name=f"Demo {role.value}", password_hash=hash_password(password))
-            db.add(u); db.flush()
+            db.add(u)
+            db.flush()
             db.add(Membership(user_id=u.id, org_id=org.id, role=role))
         if role == Role.admin:
             admin = u
@@ -72,18 +81,32 @@ def ensure_org(db) -> tuple[Organisation, User, str | None]:
 
 
 def ensure_area(db, org, user) -> Area:
-    p = db.execute(select(Project).where(Project.org_id == org.id, Project.name == "Navi Mumbai airport works")).scalar()
+    p = db.execute(
+        select(Project).where(Project.org_id == org.id, Project.name == "Navi Mumbai airport works")
+    ).scalar()
     if p is None:
-        p = Project(org_id=org.id, name="Navi Mumbai airport works", domain="infrastructure", created_by=user.id,
-                    description="Demo: verifying large-scale civilian construction (airport platform, runway, access "
-                                "roads) between 2019 and 2024 from open Sentinel-1/2 data.")
-        db.add(p); db.flush()
+        p = Project(
+            org_id=org.id,
+            name="Navi Mumbai airport works",
+            domain="infrastructure",
+            created_by=user.id,
+            description="Demo: verifying large-scale civilian construction (airport platform, runway, access "
+            "roads) between 2019 and 2024 from open Sentinel-1/2 data.",
+        )
+        db.add(p)
+        db.flush()
     a = db.execute(select(Area).where(Area.project_id == p.id)).scalar()
     if a is None:
         g = validate_polygon_geojson(SITE)
         c = shape(SITE).centroid
-        a = Area(org_id=org.id, project_id=p.id, name="Airport platform", geom=from_shape(g, srid=4326),
-                 area_km2=geodesic_area_km2(g), utm_epsg=utm_epsg_for(c.x, c.y))
+        a = Area(
+            org_id=org.id,
+            project_id=p.id,
+            name="Airport platform",
+            geom=from_shape(g, srid=4326),
+            area_km2=geodesic_area_km2(g),
+            utm_epsg=utm_epsg_for(c.x, c.y),
+        )
         db.add(a)
     db.commit()
     return a
@@ -116,11 +139,13 @@ def sar_pair(db, area, before: ImageryAsset, after: ImageryAsset, user):
 
     def key(s):
         return (s.properties.get("sat:relative_orbit"), s.properties.get("sat:orbit_state"))
+
     for s_post in sorted(post, key=lambda s: s.acquired_at):
         match = [s for s in pre if key(s) == key(s_post) and None not in key(s)]
         if match:
             s_pre = max(match, key=lambda s: s.acquired_at)
-            a1, _ = ingest_scene(db, area, s_pre, user.id); a2, _ = ingest_scene(db, area, s_post, user.id)
+            a1, _ = ingest_scene(db, area, s_pre, user.id)
+            a2, _ = ingest_scene(db, area, s_post, user.id)
             db.commit()
             log(f"  SAR pair: {s_pre.item_id} -> {s_post.item_id} (orbit {key(s_post)})")
             return a1, a2
@@ -145,22 +170,48 @@ def main(argv=None):
     if not a.skip_memory:
         log(f"building Temporal Earth Memory (dry seasons 2023-2025, <= {a.memory_scenes} scenes per season)...")
         for y in (2023, 2024, 2025):
-            r = build_temporal_memory(db, area, "sentinel-2-l2a", datetime(y - 1, 11, 1, tzinfo=UTC),
-                                      datetime(y, 5, 31, tzinfo=UTC), 40, a.memory_scenes, user_id=admin.id)
+            r = build_temporal_memory(
+                db,
+                area,
+                "sentinel-2-l2a",
+                datetime(y - 1, 11, 1, tzinfo=UTC),
+                datetime(y, 5, 31, tzinfo=UTC),
+                40,
+                a.memory_scenes,
+                user_id=admin.id,
+            )
             log(f"  season {y - 1}/{y}: {r}")
-        r = build_temporal_memory(db, area, "sentinel-2-l2a", datetime(2018, 11, 1, tzinfo=UTC),
-                                  datetime(2019, 5, 31, tzinfo=UTC), 40, a.memory_scenes, user_id=admin.id)
+        r = build_temporal_memory(
+            db,
+            area,
+            "sentinel-2-l2a",
+            datetime(2018, 11, 1, tzinfo=UTC),
+            datetime(2019, 5, 31, tzinfo=UTC),
+            40,
+            a.memory_scenes,
+            user_id=admin.id,
+        )
         log(f"  baseline season 2018/2019: {r}")
     log("Sentinel-1 RTC pair (Planetary Computer):")
     sb, sa = sar_pair(db, area, before, after, admin)
     if a.skip_analysis:
         return
     cfg = {"use_temporal_memory": True, "use_weather_context": True, "min_object_pixels": 6}
-    an = Analysis(org_id=org.id, project_id=area.project_id, area_id=area.id, before_asset_id=before.id,
-                  after_asset_id=after.id, sar_before_asset_id=sb.id if sb else None,
-                  sar_after_asset_id=sa.id if sa else None, config=cfg, config_hash=config_hash(cfg),
-                  created_by=admin.id, status=JobStatus.running)
-    db.add(an); db.commit()
+    an = Analysis(
+        org_id=org.id,
+        project_id=area.project_id,
+        area_id=area.id,
+        before_asset_id=before.id,
+        after_asset_id=after.id,
+        sar_before_asset_id=sb.id if sb else None,
+        sar_after_asset_id=sa.id if sa else None,
+        config=cfg,
+        config_hash=config_hash(cfg),
+        created_by=admin.id,
+        status=JobStatus.running,
+    )
+    db.add(an)
+    db.commit()
     log("running verification analysis...")
     summary = run_analysis(db, an, progress=lambda f, m="": None)
     an.status = JobStatus.succeeded
@@ -168,6 +219,7 @@ def main(argv=None):
     db.commit()
     log(f"  objects={summary.get('n_objects')} assessments={summary.get('assessment_counts')}")
     from .services.reports import generate_report
+
     rep = generate_report(db, an.id, admin.id, "Navi Mumbai airport works - verification report (demo)")
     db.commit()
     log(f"  report {rep.id} sha256={rep.sha256[:16]}...")

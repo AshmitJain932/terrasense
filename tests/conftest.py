@@ -1,4 +1,5 @@
 """Shared fixtures. Tests run against a real PostgreSQL+PostGIS database (TERRAMIND_TEST_DATABASE_URL)."""
+
 from __future__ import annotations
 
 import os
@@ -10,8 +11,9 @@ import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
-TEST_DB = os.environ.get("TERRAMIND_TEST_DATABASE_URL",
-                         "postgresql+psycopg://terramind:terramind_dev@localhost:5432/terramind_test")
+TEST_DB = os.environ.get(
+    "TERRAMIND_TEST_DATABASE_URL", "postgresql+psycopg://terramind:terramind_dev@localhost:5432/terramind_test"
+)
 os.environ["TERRAMIND_DATABASE_URL"] = TEST_DB
 os.environ["TERRAMIND_ENV"] = "test"
 os.environ.setdefault("TERRAMIND_SECRET_KEY", "test-secret-key-0123456789-abcdefghijklmnop")
@@ -33,10 +35,18 @@ def migrated_db(storage_dir):
     from alembic import command
     from alembic.config import Config
     from sqlalchemy import create_engine, text
+
     eng = create_engine(TEST_DB)
     with eng.begin() as c:
-        rows = c.execute(text("SELECT tablename FROM pg_tables WHERE schemaname='public' AND tablename NOT IN "
-                              "('spatial_ref_sys')")).scalars().all()
+        rows = (
+            c.execute(
+                text(
+                    "SELECT tablename FROM pg_tables WHERE schemaname='public' AND tablename NOT IN ('spatial_ref_sys')"
+                )
+            )
+            .scalars()
+            .all()
+        )
         for t in rows:
             c.execute(text(f'DROP TABLE IF EXISTS "{t}" CASCADE'))
         for t in ("role", "job_status", "evidence_level", "system_assessment", "review_status"):
@@ -45,6 +55,7 @@ def migrated_db(storage_dir):
     cfg.set_main_option("script_location", str(ROOT / "backend" / "migrations"))
     command.upgrade(cfg, "head")
     from terramind.config import get_settings
+
     get_settings.cache_clear()
     yield eng
 
@@ -52,10 +63,20 @@ def migrated_db(storage_dir):
 @pytest.fixture()
 def db(migrated_db):
     from sqlalchemy import text
+
     from terramind.db.session import get_sessionmaker
+
     with migrated_db.begin() as c:
-        tables = c.execute(text("SELECT tablename FROM pg_tables WHERE schemaname='public' AND tablename NOT IN "
-                                "('spatial_ref_sys','alembic_version')")).scalars().all()
+        tables = (
+            c.execute(
+                text(
+                    "SELECT tablename FROM pg_tables WHERE schemaname='public' AND tablename NOT IN "
+                    "('spatial_ref_sys','alembic_version')"
+                )
+            )
+            .scalars()
+            .all()
+        )
         c.execute(text("TRUNCATE " + ", ".join(f'"{t}"' for t in tables) + " RESTART IDENTITY CASCADE"))
     s = get_sessionmaker()()
     yield s
@@ -65,8 +86,10 @@ def db(migrated_db):
 @pytest.fixture()
 def client(db):
     from fastapi.testclient import TestClient
+
     from terramind.api.main import create_app
     from terramind.security.ratelimit import limiter
+
     limiter.reset()
     app = create_app(start_worker=False)
     with TestClient(app) as c:
@@ -84,8 +107,10 @@ def auth(client):
     return register(client)
 
 
-AOI = {"type": "Polygon", "coordinates": [[[73.050, 18.980], [73.070, 18.980], [73.070, 18.995],
-                                            [73.050, 18.995], [73.050, 18.980]]]}
+AOI = {
+    "type": "Polygon",
+    "coordinates": [[[73.050, 18.980], [73.070, 18.980], [73.070, 18.995], [73.050, 18.995], [73.050, 18.980]]],
+}
 
 
 def synthetic_s2_pair(tmp_path, change=True, shift_px=0.0, cloud=False, seed=0):
@@ -95,8 +120,10 @@ def synthetic_s2_pair(tmp_path, change=True, shift_px=0.0, cloud=False, seed=0):
     40x40 px block with a bright impervious-surface spectrum (when change=True)."""
     import rasterio
     from rasterio.transform import from_origin
-    from terramind.geo.grid import to_crs
     from shapely.geometry import shape
+
+    from terramind.geo.grid import to_crs
+
     rng = np.random.default_rng(seed)
     g = to_crs(shape(AOI), 4326, 32643)
     l, b, r, t = g.bounds
@@ -107,21 +134,31 @@ def synthetic_s2_pair(tmp_path, change=True, shift_px=0.0, cloud=False, seed=0):
     imp = np.array([0.22, 0.24, 0.26, 0.27, 0.28, 0.28, 0.29, 0.29, 0.33, 0.31])
     yy, xx = np.mgrid[0:H, 0:W]
     parcels = np.kron(np.random.default_rng(99).random((H // 12 + 1, W // 12 + 1)), np.ones((12, 12)))[:H, :W]
-    frac = 0.4 * (np.sin(xx / 13.0) * np.cos(yy / 17.0) + 1) / 2 + 0.6 * parcels   # smooth field + parcel edges
+    frac = 0.4 * (np.sin(xx / 13.0) * np.cos(yy / 17.0) + 1) / 2 + 0.6 * parcels  # smooth field + parcel edges
     base = frac[None] * veg[:, None, None] + (1 - frac[None]) * soil[:, None, None]
     before = base + rng.normal(0, 0.004, base.shape)
     after = base + rng.normal(0, 0.004, base.shape)
     if change:
         y0, x0 = H // 2 - 20, W // 2 - 20
-        after[:, y0:y0 + 40, x0:x0 + 40] = imp[:, None, None] + rng.normal(0, 0.004, (10, 40, 40))
+        after[:, y0 : y0 + 40, x0 : x0 + 40] = imp[:, None, None] + rng.normal(0, 0.004, (10, 40, 40))
     if cloud:
         after[:, 10:60, 10:60] = 0.6
     paths = []
     for name, arr, sh in (("before", before, 0.0), ("after", after, shift_px)):
         p = tmp_path / f"{name}.tif"
         tr = from_origin(l + sh * 10, t, 10, 10)
-        with rasterio.open(p, "w", driver="GTiff", width=W, height=H, count=10, dtype="uint16", crs="EPSG:32643",
-                           transform=tr, nodata=0) as ds:
+        with rasterio.open(
+            p,
+            "w",
+            driver="GTiff",
+            width=W,
+            height=H,
+            count=10,
+            dtype="uint16",
+            crs="EPSG:32643",
+            transform=tr,
+            nodata=0,
+        ) as ds:
             ds.write(np.clip(arr * 10000, 1, 65535).astype("uint16"))
         paths.append(p)
     return paths

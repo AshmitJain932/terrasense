@@ -1,4 +1,5 @@
 """Evaluation metrics: segmentation, calibration, selective prediction and object-level change metrics."""
+
 from __future__ import annotations
 
 import numpy as np
@@ -6,11 +7,16 @@ from scipy import ndimage
 
 
 def confusion(pred: np.ndarray, gt: np.ndarray, valid: np.ndarray | None = None) -> dict[str, int]:
-    pred = pred.astype(bool); gt = gt.astype(bool)
+    pred = pred.astype(bool)
+    gt = gt.astype(bool)
     if valid is not None:
         pred, gt = pred[valid], gt[valid]
-    return {"tp": int((pred & gt).sum()), "fp": int((pred & ~gt).sum()), "fn": int((~pred & gt).sum()),
-            "tn": int((~pred & ~gt).sum())}
+    return {
+        "tp": int((pred & gt).sum()),
+        "fp": int((pred & ~gt).sum()),
+        "fn": int((~pred & gt).sum()),
+        "tn": int((~pred & ~gt).sum()),
+    }
 
 
 def prf(c: dict[str, int]) -> dict[str, float]:
@@ -32,7 +38,8 @@ def sum_confusions(cs):
 
 def ece(prob: np.ndarray, y: np.ndarray, n_bins: int = 15) -> float:
     """Expected calibration error for binary probabilities (equal-width bins on P(change))."""
-    prob = prob.ravel(); y = y.ravel().astype(float)
+    prob = prob.ravel()
+    y = y.ravel().astype(float)
     bins = np.linspace(0, 1, n_bins + 1)
     idx = np.clip(np.digitize(prob, bins) - 1, 0, n_bins - 1)
     e = 0.0
@@ -48,7 +55,8 @@ def brier(prob, y) -> float:
 
 
 def nll(prob, y) -> float:
-    p = np.clip(prob.ravel(), 1e-7, 1 - 1e-7); y = y.ravel().astype(float)
+    p = np.clip(prob.ravel(), 1e-7, 1 - 1e-7)
+    y = y.ravel().astype(float)
     return float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
 
 
@@ -99,9 +107,17 @@ def object_metrics(pred_mask, gt, pixel_area_m2: float = 100.0, min_pixels: int 
         detected = 0
     area_km2 = gt.size * pixel_area_m2 / 1e6
     fp = int((~truth).sum())
-    return {"pred_objects": int(n), "tp_objects": int(truth.sum()), "fp_objects": fp, "gt_objects": int(gn),
-            "gt_detected": detected, "object_precision": float(truth.mean()) if n else 0.0,
-            "object_recall": detected / gn if gn else 0.0, "fp_per_km2": fp / area_km2, "area_km2": area_km2}
+    return {
+        "pred_objects": int(n),
+        "tp_objects": int(truth.sum()),
+        "fp_objects": fp,
+        "gt_objects": int(gn),
+        "gt_detected": detected,
+        "object_precision": float(truth.mean()) if n else 0.0,
+        "object_recall": detected / gn if gn else 0.0,
+        "fp_per_km2": fp / area_km2,
+        "area_km2": area_km2,
+    }
 
 
 def bootstrap_ci(values_per_unit: list[dict], stat_fn, n_boot: int = 2000, seed: int = 0, alpha: float = 0.05):
@@ -121,7 +137,8 @@ def otsu_threshold(x: np.ndarray, bins: int = 256) -> float:
     hist, edges = np.histogram(x, bins=bins)
     hist = hist.astype(float)
     centers = (edges[:-1] + edges[1:]) / 2
-    w0 = np.cumsum(hist); w1 = w0[-1] - w0
+    w0 = np.cumsum(hist)
+    w1 = w0[-1] - w0
     m0 = np.cumsum(hist * centers) / np.maximum(w0, 1e-12)
     m1 = (np.sum(hist * centers) - np.cumsum(hist * centers)) / np.maximum(w1, 1e-12)
     between = w0 * w1 * (m0 - m1) ** 2

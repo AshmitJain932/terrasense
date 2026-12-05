@@ -16,6 +16,7 @@ pixels (both sensors valid and agreeing) are reported as independently corrobora
 disagree are kept as "disputed" rather than resolved silently. Pixels seen by only one sensor are labelled
 single-sensor.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -30,11 +31,11 @@ STATES = {
     0: "no_data",
     1: "corroborated_dry",
     2: "corroborated_water",
-    3: "disputed_optical_water",   # optical says water, SAR says dry
-    4: "disputed_sar_water",       # SAR says water, optical says dry
-    5: "sar_only_water",           # optical unavailable (cloud / shadow / missing)
+    3: "disputed_optical_water",  # optical says water, SAR says dry
+    4: "disputed_sar_water",  # SAR says water, optical says dry
+    5: "sar_only_water",  # optical unavailable (cloud / shadow / missing)
     6: "sar_only_dry",
-    7: "optical_only_water",       # SAR unavailable
+    7: "optical_only_water",  # SAR unavailable
     8: "optical_only_dry",
 }
 

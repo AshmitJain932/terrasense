@@ -1,4 +1,5 @@
 """Runtime configuration. All secrets come from the environment (or a .env file excluded from git)."""
+
 from __future__ import annotations
 
 import pathlib
@@ -51,6 +52,7 @@ class Settings(BaseSettings):
     def assert_production_safe(self) -> None:
         if self.env == "production":
             import os
+
             if "TERRAMIND_SECRET_KEY" not in os.environ:
                 raise RuntimeError("TERRAMIND_SECRET_KEY must be set explicitly in production")
             if "terramind_dev" in self.database_url:

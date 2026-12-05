@@ -1,4 +1,5 @@
 """Band conventions, normalisation and dataset utilities shared by training and inference."""
+
 from __future__ import annotations
 
 import json
@@ -14,8 +15,13 @@ OSCD_BAND_ORDER = ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B8A"
 OSCD_INDEX = [OSCD_BAND_ORDER.index(b) for b in S2_MODEL_BANDS]
 
 
-def normalise_pair(a: np.ndarray, b: np.ndarray, valid: np.ndarray | None = None, eps: float = 1e-6,
-                   stats_mask: np.ndarray | None = None):
+def normalise_pair(
+    a: np.ndarray,
+    b: np.ndarray,
+    valid: np.ndarray | None = None,
+    eps: float = 1e-6,
+    stats_mask: np.ndarray | None = None,
+):
     """Jointly standardise a co-registered image pair band-by-band.
 
     Statistics (median, IQR) are computed over pixels of both dates in ``stats_mask`` (default: ``valid``) so
@@ -60,8 +66,14 @@ def load_oscd(root: str | pathlib.Path, split: str) -> list[ChangePair]:
         if m["split"] != split:
             continue
         z = np.load(root / m["file"])
-        pairs.append(ChangePair(m["file"].replace(".npz", ""), z["image1"][OSCD_INDEX], z["image2"][OSCD_INDEX],
-                                z["mask"].astype(np.uint8)))
+        pairs.append(
+            ChangePair(
+                m["file"].replace(".npz", ""),
+                z["image1"][OSCD_INDEX],
+                z["image2"][OSCD_INDEX],
+                z["mask"].astype(np.uint8),
+            )
+        )
     return pairs
 
 
@@ -96,12 +108,14 @@ def sample_patches(pairs, n: int, size: int, rng: np.random.Generator, pos_frac:
             x0 = int(np.clip(xs[j] - s // 2 + rng.integers(-s // 4, s // 4 + 1), 0, W - s))
         else:
             y0, x0 = int(rng.integers(0, H - s + 1)), int(rng.integers(0, W - s + 1))
-        pa, pb, pm = a[:, y0:y0 + s, x0:x0 + s], b[:, y0:y0 + s, x0:x0 + s], m[y0:y0 + s, x0:x0 + s]
+        pa, pb, pm = a[:, y0 : y0 + s, x0 : x0 + s], b[:, y0 : y0 + s, x0 : x0 + s], m[y0 : y0 + s, x0 : x0 + s]
         r = int(rng.integers(4))
         pa, pb, pm = np.rot90(pa, r, (1, 2)), np.rot90(pb, r, (1, 2)), np.rot90(pm, r)
         if rng.random() < 0.5:
             pa, pb, pm = pa[:, :, ::-1], pb[:, :, ::-1], pm[:, ::-1]
         if rng.random() < 0.5:
             pa, pb = pb, pa
-        A.append(np.ascontiguousarray(pa)); B.append(np.ascontiguousarray(pb)); M.append(np.ascontiguousarray(pm))
+        A.append(np.ascontiguousarray(pa))
+        B.append(np.ascontiguousarray(pb))
+        M.append(np.ascontiguousarray(pm))
     return np.stack(A), np.stack(B), np.stack(M)[:, None].astype(np.float32)

@@ -1,4 +1,5 @@
 """Raster-to-vector conversion of change objects."""
+
 from __future__ import annotations
 
 import numpy as np

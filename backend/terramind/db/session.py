@@ -1,4 +1,5 @@
 """Engine/session factory."""
+
 from __future__ import annotations
 
 from collections.abc import Iterator
@@ -12,8 +13,9 @@ from ..config import get_settings
 
 @lru_cache
 def get_engine(url: str | None = None):
-    return create_engine(url or get_settings().database_url, pool_pre_ping=True, pool_size=10, max_overflow=10,
-                         future=True)
+    return create_engine(
+        url or get_settings().database_url, pool_pre_ping=True, pool_size=10, max_overflow=10, future=True
+    )
 
 
 def get_sessionmaker(url: str | None = None) -> sessionmaker:

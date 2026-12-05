@@ -5,12 +5,13 @@ requests directly onto the analysis grid.
 Provider terms: Copernicus Sentinel data are free and open (attribution: "Contains modified Copernicus Sentinel
 data <year>"). Landsat: USGS public domain. Planetary Computer: see per-collection licences.
 """
+
 from __future__ import annotations
 
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import httpx
 import numpy as np
@@ -23,15 +24,39 @@ from ..geo.raster import read_to_grid
 from .base import Materialised, ProviderUnavailable, SceneRef
 
 UA = {"User-Agent": "TerraMind-Verify/0.1 (geospatial research software)"}
-S2_ASSET_FOR_BAND = {"B02": "blue", "B03": "green", "B04": "red", "B05": "rededge1", "B06": "rededge2",
-                     "B07": "rededge3", "B08": "nir", "B8A": "nir08", "B11": "swir16", "B12": "swir22"}
-KEEP_PROPS = ("platform", "eo:cloud_cover", "s2:processing_baseline", "view:sun_elevation", "view:sun_azimuth",
-              "proj:epsg", "sat:orbit_state", "sat:relative_orbit", "sar:instrument_mode", "sar:polarizations",
-              "landsat:wrs_path", "landsat:wrs_row", "s2:mgrs_tile", "grid:code", "mgrs:utm_zone")
+S2_ASSET_FOR_BAND = {
+    "B02": "blue",
+    "B03": "green",
+    "B04": "red",
+    "B05": "rededge1",
+    "B06": "rededge2",
+    "B07": "rededge3",
+    "B08": "nir",
+    "B8A": "nir08",
+    "B11": "swir16",
+    "B12": "swir22",
+}
+KEEP_PROPS = (
+    "platform",
+    "eo:cloud_cover",
+    "s2:processing_baseline",
+    "view:sun_elevation",
+    "view:sun_azimuth",
+    "proj:epsg",
+    "sat:orbit_state",
+    "sat:relative_orbit",
+    "sar:instrument_mode",
+    "sar:polarizations",
+    "landsat:wrs_path",
+    "landsat:wrs_row",
+    "s2:mgrs_tile",
+    "grid:code",
+    "mgrs:utm_zone",
+)
 
 
 def _parse_dt(s: str) -> datetime:
-    return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(timezone.utc)
+    return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(UTC)
 
 
 def _stac_search(url: str, body: dict, max_items: int) -> list[dict]:
@@ -44,8 +69,11 @@ def _stac_search(url: str, body: dict, max_items: int) -> list[dict]:
             while nxt and len(feats) < max_items:
                 for attempt in range(4):
                     try:
-                        r = c.post(nxt["href"], json=nxt.get("body", body)) if nxt.get("method", "GET") == "POST" \
+                        r = (
+                            c.post(nxt["href"], json=nxt.get("body", body))
+                            if nxt.get("method", "GET") == "POST"
                             else c.get(nxt["href"])
+                        )
                         if r.status_code in (429, 502, 503, 504):
                             raise httpx.HTTPStatusError("retryable", request=r.request, response=r)
                         r.raise_for_status()
@@ -53,7 +81,7 @@ def _stac_search(url: str, body: dict, max_items: int) -> list[dict]:
                     except (httpx.TransportError, httpx.HTTPStatusError):
                         if attempt == 3:
                             raise
-                        time.sleep(1.5 * 2 ** attempt)
+                        time.sleep(1.5 * 2**attempt)
                 js = r.json()
                 feats += js.get("features", [])
                 nxt = next((ln for ln in js.get("links", []) if ln.get("rel") == "next"), None)
@@ -76,8 +104,12 @@ def _https(href: str) -> str:
 
 def _rb(asset: dict) -> dict:
     rb = (asset.get("raster:bands") or [{}])[0]
-    return {"href": _https(asset["href"]), "scale": rb.get("scale", 1.0), "offset": rb.get("offset", 0.0),
-            "nodata": rb.get("nodata")}
+    return {
+        "href": _https(asset["href"]),
+        "scale": rb.get("scale", 1.0),
+        "offset": rb.get("offset", 0.0),
+        "nodata": rb.get("nodata"),
+    }
 
 
 class EarthSearchSentinel2:
@@ -86,10 +118,14 @@ class EarthSearchSentinel2:
     sensors = ("sentinel-2",)
 
     def search(self, geom_4326, start, end, max_cloud=None, limit=100):
-        body = {"collections": [self.collection], "intersects": geom_4326,
-                "datetime": f"{start.astimezone(timezone.utc).isoformat().replace('+00:00', 'Z')}/"
-                            f"{end.astimezone(timezone.utc).isoformat().replace('+00:00', 'Z')}",
-                "limit": min(limit, 100), "sortby": [{"field": "properties.datetime", "direction": "asc"}]}
+        body = {
+            "collections": [self.collection],
+            "intersects": geom_4326,
+            "datetime": f"{start.astimezone(UTC).isoformat().replace('+00:00', 'Z')}/"
+            f"{end.astimezone(UTC).isoformat().replace('+00:00', 'Z')}",
+            "limit": min(limit, 100),
+            "sortby": [{"field": "properties.datetime", "direction": "asc"}],
+        }
         if max_cloud is not None:
             body["query"] = {"eo:cloud_cover": {"lte": max_cloud}}
         out = []
@@ -103,8 +139,21 @@ class EarthSearchSentinel2:
             if "visual" in a:
                 assets["visual"] = {"href": a["visual"]["href"]}
             p = f["properties"]
-            out.append(SceneRef(self.name, self.collection, f["id"], _parse_dt(p["datetime"]), "sentinel-2",
-                                p.get("platform"), "L2A", p.get("eo:cloud_cover"), f["geometry"], assets, _props(p)))
+            out.append(
+                SceneRef(
+                    self.name,
+                    self.collection,
+                    f["id"],
+                    _parse_dt(p["datetime"]),
+                    "sentinel-2",
+                    p.get("platform"),
+                    "L2A",
+                    p.get("eo:cloud_cover"),
+                    f["geometry"],
+                    assets,
+                    _props(p),
+                )
+            )
         return out
 
     def materialise(self, scene: SceneRef, grid: Grid) -> Materialised:
@@ -112,16 +161,22 @@ class EarthSearchSentinel2:
 
         def read(b):
             a = scene.assets[b]
-            arr, valid = read_to_grid("/vsicurl/" + a["href"], grid, resampling=Resampling.bilinear,
-                                      src_nodata=a.get("nodata"), remote=True)
+            arr, valid = read_to_grid(
+                "/vsicurl/" + a["href"], grid, resampling=Resampling.bilinear, src_nodata=a.get("nodata"), remote=True
+            )
             # Harmonise processing baselines: reflectance = DN*scale + offset (offset -0.1 from baseline 04.00)
             return arr[0] * float(a.get("scale") or 1e-4) + float(a.get("offset") or 0.0), valid
 
         try:
             with ThreadPoolExecutor(max_workers=6) as ex:
                 res = list(ex.map(read, bands))
-            scl, scl_valid = read_to_grid("/vsicurl/" + scene.assets["SCL"]["href"], grid,
-                                          resampling=Resampling.nearest, src_nodata=0, remote=True)
+            scl, scl_valid = read_to_grid(
+                "/vsicurl/" + scene.assets["SCL"]["href"],
+                grid,
+                resampling=Resampling.nearest,
+                src_nodata=0,
+                remote=True,
+            )
         except Exception as e:  # noqa: BLE001 - GDAL raises generic errors for network/COG issues
             raise ProviderUnavailable(f"failed to read {scene.item_id}: {str(e)[:200]}") from None
         data = np.stack([r[0] for r in res]).astype(np.float32)
@@ -129,12 +184,19 @@ class EarthSearchSentinel2:
         masks = masks_from_scl(np.where(scl_valid, scl[0], 0))
         masks["nodata"] |= ~valid
         data[:, ~valid] = np.nan
-        return Materialised(data, bands, masks, "sentinel2-scl", "reflectance",
-                            [scene.assets[b]["href"] for b in bands] + [scene.assets["SCL"]["href"]])
+        return Materialised(
+            data,
+            bands,
+            masks,
+            "sentinel2-scl",
+            "reflectance",
+            [scene.assets[b]["href"] for b in bands] + [scene.assets["SCL"]["href"]],
+        )
 
 
 class _PCToken:
     """Anonymous Planetary Computer SAS tokens, cached per collection until shortly before expiry."""
+
     _cache: dict[str, tuple[str, float]] = {}
     _lock = threading.Lock()
 
@@ -145,8 +207,9 @@ class _PCToken:
             if tok and time.time() < exp - 300:
                 return tok
             try:
-                r = httpx.get(f"https://planetarycomputer.microsoft.com/api/sas/v1/token/{collection}", timeout=30,
-                              headers=UA)
+                r = httpx.get(
+                    f"https://planetarycomputer.microsoft.com/api/sas/v1/token/{collection}", timeout=30, headers=UA
+                )
                 r.raise_for_status()
                 js = r.json()
             except httpx.HTTPError as e:
@@ -158,15 +221,20 @@ class _PCToken:
 
 class PlanetaryComputerSentinel1RTC:
     """Sentinel-1 IW GRD, radiometrically terrain corrected (gamma0, linear power) - converted to dB."""
+
     name = "planetary-computer"
     collection = "sentinel-1-rtc"
     sensors = ("sentinel-1",)
 
     def search(self, geom_4326, start, end, max_cloud=None, limit=100):
-        body = {"collections": [self.collection], "intersects": geom_4326,
-                "datetime": f"{start.astimezone(timezone.utc).isoformat().replace('+00:00', 'Z')}/"
-                            f"{end.astimezone(timezone.utc).isoformat().replace('+00:00', 'Z')}",
-                "limit": min(limit, 100), "sortby": [{"field": "properties.datetime", "direction": "asc"}]}
+        body = {
+            "collections": [self.collection],
+            "intersects": geom_4326,
+            "datetime": f"{start.astimezone(UTC).isoformat().replace('+00:00', 'Z')}/"
+            f"{end.astimezone(UTC).isoformat().replace('+00:00', 'Z')}",
+            "limit": min(limit, 100),
+            "sortby": [{"field": "properties.datetime", "direction": "asc"}],
+        }
         out = []
         for f in _stac_search(get_settings().planetary_computer_url, body, limit):
             a = f["assets"]
@@ -176,8 +244,21 @@ class PlanetaryComputerSentinel1RTC:
             if "vh" in a:
                 assets["VH"] = _rb(a["vh"])
             p = f["properties"]
-            out.append(SceneRef(self.name, self.collection, f["id"], _parse_dt(p["datetime"]), "sentinel-1",
-                                p.get("platform"), "GRD-RTC", None, f["geometry"], assets, _props(p)))
+            out.append(
+                SceneRef(
+                    self.name,
+                    self.collection,
+                    f["id"],
+                    _parse_dt(p["datetime"]),
+                    "sentinel-1",
+                    p.get("platform"),
+                    "GRD-RTC",
+                    None,
+                    f["geometry"],
+                    assets,
+                    _props(p),
+                )
+            )
         return out
 
     def materialise(self, scene: SceneRef, grid: Grid) -> Materialised:
@@ -188,34 +269,53 @@ class PlanetaryComputerSentinel1RTC:
                 if b not in scene.assets:
                     continue
                 a = scene.assets[b]
-                arr, valid = read_to_grid(f"/vsicurl/{a['href']}?{tok}", grid, resampling=Resampling.average,
-                                          src_nodata=a.get("nodata", -32768), remote=True)
+                arr, valid = read_to_grid(
+                    f"/vsicurl/{a['href']}?{tok}",
+                    grid,
+                    resampling=Resampling.average,
+                    src_nodata=a.get("nodata", -32768),
+                    remote=True,
+                )
                 lin = np.where(valid & (arr[0] > 0), arr[0], np.nan)
-                arrs.append(10 * np.log10(lin)); valids.append(np.isfinite(lin)); bands.append(b); hrefs.append(a["href"])
+                arrs.append(10 * np.log10(lin))
+                valids.append(np.isfinite(lin))
+                bands.append(b)
+                hrefs.append(a["href"])
         except Exception as e:  # noqa: BLE001
             raise ProviderUnavailable(f"failed to read {scene.item_id}: {str(e)[:200]}") from None
         valid = np.all(valids, axis=0)
         data = np.stack(arrs).astype(np.float32)
         data[:, ~valid] = np.nan
         z = np.zeros_like(valid)
-        return Materialised(data, bands, {"nodata": ~valid, "cloud": z, "shadow": z, "snow": z, "water": z},
-                            "sar-nodata-only", "gamma0_db", hrefs)
+        return Materialised(
+            data,
+            bands,
+            {"nodata": ~valid, "cloud": z, "shadow": z, "snow": z, "water": z},
+            "sar-nodata-only",
+            "gamma0_db",
+            hrefs,
+        )
 
 
 class PlanetaryComputerLandsat:
     """Landsat 8/9 Collection 2 Level-2 surface reflectance; QA_PIXEL cloud/shadow masks. Mapped onto the
     Sentinel-2 band names it shares (B02,B03,B04,B08,B11,B12). No red-edge bands."""
+
     name = "planetary-computer"
     collection = "landsat-c2-l2"
     sensors = ("landsat",)
     BANDS = {"B02": "blue", "B03": "green", "B04": "red", "B08": "nir08", "B11": "swir16", "B12": "swir22"}
 
     def search(self, geom_4326, start, end, max_cloud=None, limit=100):
-        body = {"collections": [self.collection], "intersects": geom_4326,
-                "datetime": f"{start.astimezone(timezone.utc).isoformat().replace('+00:00', 'Z')}/"
-                            f"{end.astimezone(timezone.utc).isoformat().replace('+00:00', 'Z')}",
-                "limit": min(limit, 100), "query": {"platform": {"in": ["landsat-8", "landsat-9"]}},
-                "sortby": [{"field": "properties.datetime", "direction": "asc"}]}
+        body = {
+            "collections": [self.collection],
+            "intersects": geom_4326,
+            "datetime": f"{start.astimezone(UTC).isoformat().replace('+00:00', 'Z')}/"
+            f"{end.astimezone(UTC).isoformat().replace('+00:00', 'Z')}",
+            "limit": min(limit, 100),
+            "query": {"platform": {"in": ["landsat-8", "landsat-9"]}},
+            "sortby": [{"field": "properties.datetime", "direction": "asc"}],
+        }
         if max_cloud is not None:
             body["query"]["eo:cloud_cover"] = {"lte": max_cloud}
         out = []
@@ -227,8 +327,21 @@ class PlanetaryComputerLandsat:
             except KeyError:
                 continue
             p = f["properties"]
-            out.append(SceneRef(self.name, self.collection, f["id"], _parse_dt(p["datetime"]), "landsat",
-                                p.get("platform"), "C2L2", p.get("eo:cloud_cover"), f["geometry"], assets, _props(p)))
+            out.append(
+                SceneRef(
+                    self.name,
+                    self.collection,
+                    f["id"],
+                    _parse_dt(p["datetime"]),
+                    "landsat",
+                    p.get("platform"),
+                    "C2L2",
+                    p.get("eo:cloud_cover"),
+                    f["geometry"],
+                    assets,
+                    _props(p),
+                )
+            )
         return out
 
     def materialise(self, scene: SceneRef, grid: Grid) -> Materialised:
@@ -237,20 +350,39 @@ class PlanetaryComputerLandsat:
             arrs, valids = [], []
             for b in self.BANDS:
                 a = scene.assets[b]
-                arr, valid = read_to_grid(f"/vsicurl/{a['href']}?{tok}", grid, src_nodata=a.get("nodata", 0), remote=True)
-                arrs.append(arr[0] * float(a.get("scale") or 2.75e-5) + float(a.get("offset") or -0.2)); valids.append(valid)
-            qa, qv = read_to_grid(f"/vsicurl/{scene.assets['QA']['href']}?{tok}", grid, resampling=Resampling.nearest,
-                                  src_nodata=1, remote=True)
+                arr, valid = read_to_grid(
+                    f"/vsicurl/{a['href']}?{tok}", grid, src_nodata=a.get("nodata", 0), remote=True
+                )
+                arrs.append(arr[0] * float(a.get("scale") or 2.75e-5) + float(a.get("offset") or -0.2))
+                valids.append(valid)
+            qa, qv = read_to_grid(
+                f"/vsicurl/{scene.assets['QA']['href']}?{tok}",
+                grid,
+                resampling=Resampling.nearest,
+                src_nodata=1,
+                remote=True,
+            )
         except Exception as e:  # noqa: BLE001
             raise ProviderUnavailable(f"failed to read {scene.item_id}: {str(e)[:200]}") from None
         q = np.nan_to_num(qa[0], nan=1).astype(np.uint16)
         valid = np.all(valids, axis=0) & qv & ((q & 1) == 0)
-        masks = {"nodata": ~valid, "cloud": ((q >> 3) & 1).astype(bool) | ((q >> 2) & 1).astype(bool) | ((q >> 1) & 1).astype(bool),
-                 "shadow": ((q >> 4) & 1).astype(bool), "snow": ((q >> 5) & 1).astype(bool), "water": ((q >> 7) & 1).astype(bool)}
+        masks = {
+            "nodata": ~valid,
+            "cloud": ((q >> 3) & 1).astype(bool) | ((q >> 2) & 1).astype(bool) | ((q >> 1) & 1).astype(bool),
+            "shadow": ((q >> 4) & 1).astype(bool),
+            "snow": ((q >> 5) & 1).astype(bool),
+            "water": ((q >> 7) & 1).astype(bool),
+        }
         data = np.stack(arrs).astype(np.float32)
         data[:, ~valid] = np.nan
-        return Materialised(data, list(self.BANDS), masks, "landsat-qa_pixel", "reflectance",
-                            [scene.assets[b]["href"] for b in self.BANDS])
+        return Materialised(
+            data,
+            list(self.BANDS),
+            masks,
+            "landsat-qa_pixel",
+            "reflectance",
+            [scene.assets[b]["href"] for b in self.BANDS],
+        )
 
 
 class EarthSearchCopDEM:
@@ -262,8 +394,21 @@ class EarthSearchCopDEM:
         body = {"collections": [self.collection], "intersects": geom_4326, "limit": limit}
         out = []
         for f in _stac_search(get_settings().earth_search_url, body, limit):
-            out.append(SceneRef(self.name, self.collection, f["id"], _parse_dt(f["properties"].get("datetime") or "2021-04-22T00:00:00Z"),
-                                "dem", None, "GLO-30", None, f["geometry"], {"DEM": _rb(f["assets"]["data"])}, {}))
+            out.append(
+                SceneRef(
+                    self.name,
+                    self.collection,
+                    f["id"],
+                    _parse_dt(f["properties"].get("datetime") or "2021-04-22T00:00:00Z"),
+                    "dem",
+                    None,
+                    "GLO-30",
+                    None,
+                    f["geometry"],
+                    {"DEM": _rb(f["assets"]["data"])},
+                    {},
+                )
+            )
         return out
 
     def materialise_many(self, scenes: list[SceneRef], grid: Grid) -> Materialised:
@@ -273,8 +418,14 @@ class EarthSearchCopDEM:
             out = np.where(np.isnan(out) & valid, arr[0], out)
         valid = np.isfinite(out)
         z = np.zeros_like(valid)
-        return Materialised(out[None], ["DEM"], {"nodata": ~valid, "cloud": z, "shadow": z, "snow": z, "water": z},
-                            "none", "metres", [s.assets["DEM"]["href"] for s in scenes])
+        return Materialised(
+            out[None],
+            ["DEM"],
+            {"nodata": ~valid, "cloud": z, "shadow": z, "snow": z, "water": z},
+            "none",
+            "metres",
+            [s.assets["DEM"]["href"] for s in scenes],
+        )
 
     def materialise(self, scene: SceneRef, grid: Grid) -> Materialised:
         return self.materialise_many([scene], grid)

@@ -1,14 +1,15 @@
 """Analysis grids: every Area is analysed on a fixed UTM grid so that all sensors/dates are pixel-aligned."""
+
 from __future__ import annotations
 
 import math
 from dataclasses import dataclass
 
 import numpy as np
+import shapely
 from pyproj import CRS, Transformer
 from rasterio.transform import Affine, from_origin
 from shapely.geometry import Polygon, mapping, shape
-import shapely
 
 
 def utm_epsg_for(lon: float, lat: float) -> int:
@@ -28,7 +29,7 @@ def geodesic_area_km2(geom_4326) -> float:
 
 @dataclass(frozen=True)
 class Grid:
-    crs: str            # e.g. "EPSG:32643"
+    crs: str  # e.g. "EPSG:32643"
     transform: Affine
     width: int
     height: int
@@ -56,7 +57,7 @@ class Grid:
         return {"crs": self.crs, "transform": list(self.transform)[:6], "width": self.width, "height": self.height}
 
     @classmethod
-    def from_json(cls, d: dict) -> "Grid":
+    def from_json(cls, d: dict) -> Grid:
         return cls(d["crs"], Affine(*d["transform"]), int(d["width"]), int(d["height"]))
 
 
@@ -81,6 +82,7 @@ def grid_for_area(geom_4326, epsg: int, res: float = 10.0, pad_m: float = 0.0) -
 def area_mask(grid: Grid, geom_4326) -> np.ndarray:
     """Boolean mask of grid pixels whose centre lies inside the area polygon."""
     from rasterio.features import geometry_mask
+
     g = to_crs(geom_4326, 4326, grid.crs)
     return geometry_mask([mapping(g)], (grid.height, grid.width), grid.transform, invert=True)
 
@@ -102,6 +104,7 @@ def validate_polygon_geojson(geojson: dict, max_km2: float = 2500.0, max_vertice
         raise ValueError("geometry is empty")
     if not g.is_valid:
         from shapely.validation import explain_validity
+
         raise ValueError(f"invalid polygon: {explain_validity(g)}")
     minx, miny, maxx, maxy = g.bounds
     if minx < -180 or maxx > 180 or miny < -90 or maxy > 90:

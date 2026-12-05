@@ -1,4 +1,5 @@
 """Change detectors behind one interface: classical CVA baseline and the deep ensemble."""
+
 from __future__ import annotations
 
 import numpy as np
@@ -25,4 +26,5 @@ def cva_detect(a_norm: np.ndarray, b_norm: np.ndarray, valid: np.ndarray | None 
 def objects_from_probability(prob: np.ndarray, threshold: float, valid: np.ndarray, min_pixels: int = 4):
     """Connected components (8-connectivity) of prob >= threshold within valid pixels, size-filtered."""
     from .metrics import label_objects
+
     return label_objects((prob >= threshold) & valid, min_pixels)

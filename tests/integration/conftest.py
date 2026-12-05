@@ -1,4 +1,5 @@
 """Integration fixtures: a seeded org with an area and two uploaded Sentinel-2-like scenes."""
+
 from __future__ import annotations
 
 import numpy as np
@@ -15,6 +16,7 @@ class SpectralDifferenceDouble:
 
     Integration tests exercise the pipeline mechanics (grids, objects, evidence, persistence, provenance) and must
     not depend on gitignored trained weights. Detection *quality* is measured by research/benchmarks, not here."""
+
     name, version_id, arch = "test-double-spectral-difference", "test0000", "spectral_difference"
     members = [None]
     member_hashes: list[str] = []
@@ -32,15 +34,21 @@ class SpectralDifferenceDouble:
 @pytest.fixture()
 def model_double(monkeypatch):
     from terramind.pipeline import verify
-    monkeypatch.setattr(verify, "get_models", lambda: (SpectralDifferenceDouble(), None, {"path": None, "sha256": None}))
+
+    monkeypatch.setattr(
+        verify, "get_models", lambda: (SpectralDifferenceDouble(), None, {"path": None, "sha256": None})
+    )
     return SpectralDifferenceDouble
 
 
 def upload(client, h, area_id, path, when, bands=S2_BANDS, sensor="sentinel-2", scale="0.0001"):
     with open(path, "rb") as fh:
-        return client.post(f"/api/areas/{area_id}/upload", headers=h,
-                           files={"file": ("scene.tif", fh, "image/tiff")},
-                           data={"band_names": bands, "sensor": sensor, "acquired_at": when, "scale": scale})
+        return client.post(
+            f"/api/areas/{area_id}/upload",
+            headers=h,
+            files={"file": ("scene.tif", fh, "image/tiff")},
+            data={"band_names": bands, "sensor": sensor, "acquired_at": when, "scale": scale},
+        )
 
 
 @pytest.fixture()
@@ -60,6 +68,7 @@ def seeded(client, tmp_path):
 
 def run_jobs(max_jobs=10):
     from terramind.worker import run_one
+
     n = 0
     while n < max_jobs and run_one():
         n += 1

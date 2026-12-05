@@ -6,9 +6,10 @@ Design rule: three separate axes.
   3. system_assessment  - policy decision combining 1, 2, temporal and cross-sensor evidence + reasons
 They are stored separately and are never multiplied into a single "trust score".
 """
+
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime
 
 import numpy as np
@@ -21,9 +22,9 @@ class PolicyConfig:
     # thresholds on the calibrated object probability (selected on validation cities; see research/benchmark_report.md)
     tau_supported: float = 0.6
     tau_reject: float = 0.2
-    min_evidence_for_conclusion: str = "medium"        # objects with lower evidence quality -> abstain
-    alt_explanation_strength: float = 0.7              # alternative explanation this strong -> likely false positive
-    cloud_contamination: float = 0.2                   # fraction of object pixels cloud/shadow in either date
+    min_evidence_for_conclusion: str = "medium"  # objects with lower evidence quality -> abstain
+    alt_explanation_strength: float = 0.7  # alternative explanation this strong -> likely false positive
+    cloud_contamination: float = 0.2  # fraction of object pixels cloud/shadow in either date
     seasonal_doy_gap_days: int = 45
 
     def to_json(self):
@@ -38,8 +39,9 @@ def doy_gap(a: datetime, b: datetime) -> int:
     return min(d, 365 - d)
 
 
-def evidence_quality(obj_mask: np.ndarray, qa_before: dict, qa_after: dict, registration: dict,
-                     sun_elev_diff: float | None) -> dict:
+def evidence_quality(
+    obj_mask: np.ndarray, qa_before: dict, qa_after: dict, registration: dict, sun_elev_diff: float | None
+) -> dict:
     """Measured quality of the evidence for one object (0..1) with a full breakdown."""
     n = max(int(obj_mask.sum()), 1)
 
@@ -50,8 +52,16 @@ def evidence_quality(obj_mask: np.ndarray, qa_before: dict, qa_after: dict, regi
     cloud_b, cloud_a = frac(qa_before["cloud"]), frac(qa_after["cloud"])
     shadow_b, shadow_a = frac(qa_before["shadow"]), frac(qa_after["shadow"])
     snow = frac(qa_before["snow"] | qa_after["snow"])
-    clear_both = frac(~(qa_before["nodata"] | qa_after["nodata"] | qa_before["cloud"] | qa_after["cloud"] |
-                        qa_before["shadow"] | qa_after["shadow"]))
+    clear_both = frac(
+        ~(
+            qa_before["nodata"]
+            | qa_after["nodata"]
+            | qa_before["cloud"]
+            | qa_after["cloud"]
+            | qa_before["shadow"]
+            | qa_after["shadow"]
+        )
+    )
     reg_ok = registration.get("reliable", False)
     resid = float(registration.get("residual_px", 0.0))
     reg_factor = 1.0 if (reg_ok and resid <= 0.3) else (0.85 if reg_ok and resid <= 0.6 else 0.7)
@@ -59,14 +69,25 @@ def evidence_quality(obj_mask: np.ndarray, qa_before: dict, qa_after: dict, regi
     mask_factor = 1.0 if qa_before.get("_method") != "heuristic" and qa_after.get("_method") != "heuristic" else 0.8
     score = clear_both * reg_factor * illum_factor * mask_factor * (1 - 0.5 * snow)
     level = "high" if score >= 0.85 else "medium" if score >= 0.6 else "low" if score >= 0.3 else "unusable"
-    return {"score": round(score, 4), "level": level,
-            "breakdown": {"clear_in_both_dates": round(clear_both, 4), "nodata_fraction": round(nod, 4),
-                          "cloud_before": round(cloud_b, 4), "cloud_after": round(cloud_a, 4),
-                          "shadow_before": round(shadow_b, 4), "shadow_after": round(shadow_a, 4),
-                          "snow_fraction": round(snow, 4), "registration_reliable": reg_ok,
-                          "registration_residual_px": round(resid, 3), "registration_factor": reg_factor,
-                          "sun_elevation_difference_deg": None if sun_elev_diff is None else round(sun_elev_diff, 2),
-                          "illumination_factor": illum_factor, "mask_method_factor": mask_factor}}
+    return {
+        "score": round(score, 4),
+        "level": level,
+        "breakdown": {
+            "clear_in_both_dates": round(clear_both, 4),
+            "nodata_fraction": round(nod, 4),
+            "cloud_before": round(cloud_b, 4),
+            "cloud_after": round(cloud_a, 4),
+            "shadow_before": round(shadow_b, 4),
+            "shadow_after": round(shadow_a, 4),
+            "snow_fraction": round(snow, 4),
+            "registration_reliable": reg_ok,
+            "registration_residual_px": round(resid, 3),
+            "registration_factor": reg_factor,
+            "sun_elevation_difference_deg": None if sun_elev_diff is None else round(sun_elev_diff, 2),
+            "illumination_factor": illum_factor,
+            "mask_method_factor": mask_factor,
+        },
+    }
 
 
 def spectral_category(f: dict) -> str:
@@ -87,48 +108,101 @@ def spectral_category(f: dict) -> str:
     return "surface_change"
 
 
-def alternative_explanations(f: dict, eq: dict, before: datetime, after: datetime, cfg: PolicyConfig,
-                             temporal: dict | None = None, platforms: tuple | None = None) -> list[dict]:
+def alternative_explanations(
+    f: dict,
+    eq: dict,
+    before: datetime,
+    after: datetime,
+    cfg: PolicyConfig,
+    temporal: dict | None = None,
+    platforms: tuple | None = None,
+) -> list[dict]:
     """Competing non-change explanations, each with the measured trigger and a 0..1 strength."""
     alts = []
     b = eq["breakdown"]
     cont = max(b["cloud_before"] + b["shadow_before"], b["cloud_after"] + b["shadow_after"])
     if cont >= 0.05:
-        alts.append({"code": "cloud_or_shadow", "strength": round(min(1.0, cont / max(cfg.cloud_contamination, 1e-6) * 0.7), 3),
-                     "evidence": f"{cont:.0%} of object pixels are cloud/shadow-masked in at least one date"})
-    if f["edge_frac"] > 0.35 and (f["compactness"] < 0.3 or not b["registration_reliable"] or b["registration_residual_px"] > 0.3):
-        alts.append({"code": "misregistration", "strength": round(min(1.0, f["edge_frac"] * 1.3), 3),
-                     "evidence": f"{f['edge_frac']:.0%} of object pixels lie on strong edges in both images; "
-                                 f"compactness {f['compactness']:.2f}; residual shift {b['registration_residual_px']:.2f} px"})
+        alts.append(
+            {
+                "code": "cloud_or_shadow",
+                "strength": round(min(1.0, cont / max(cfg.cloud_contamination, 1e-6) * 0.7), 3),
+                "evidence": f"{cont:.0%} of object pixels are cloud/shadow-masked in at least one date",
+            }
+        )
+    if f["edge_frac"] > 0.35 and (
+        f["compactness"] < 0.3 or not b["registration_reliable"] or b["registration_residual_px"] > 0.3
+    ):
+        alts.append(
+            {
+                "code": "misregistration",
+                "strength": round(min(1.0, f["edge_frac"] * 1.3), 3),
+                "evidence": f"{f['edge_frac']:.0%} of object pixels lie on strong edges in both images; "
+                f"compactness {f['compactness']:.2f}; residual shift {b['registration_residual_px']:.2f} px",
+            }
+        )
     gap = doy_gap(before, after)
     veg_dominated = f["abs_dNDVI"] > 0.1 and f["abs_dNDBI"] < 0.6 * f["abs_dNDVI"] and f["abs_dMNDWI"] < f["abs_dNDVI"]
     if veg_dominated and gap >= cfg.seasonal_doy_gap_days:
         s = 0.5 + 0.5 * min(gap / 120, 1.0)
         if temporal and temporal.get("within_seasonal_envelope") is True:
             s = max(s, 0.85)
-        alts.append({"code": "seasonal_vegetation", "strength": round(s, 3),
-                     "evidence": f"change dominated by NDVI ({f['dNDVI']:+.2f}) with {gap} days of seasonal (day-of-year) gap"})
+        alts.append(
+            {
+                "code": "seasonal_vegetation",
+                "strength": round(s, 3),
+                "evidence": f"change dominated by NDVI ({f['dNDVI']:+.2f}) with {gap} days of seasonal (day-of-year) gap",
+            }
+        )
     elif temporal and temporal.get("within_seasonal_envelope") is True:
-        alts.append({"code": "seasonal_variation", "strength": 0.8,
-                     "evidence": "after-date value lies within the historical seasonal envelope for this object"})
+        alts.append(
+            {
+                "code": "seasonal_variation",
+                "strength": 0.8,
+                "evidence": "after-date value lies within the historical seasonal envelope for this object",
+            }
+        )
     if f["abs_dMNDWI"] > 0.2 and abs(f["dNDBI"]) < 0.1:
-        alts.append({"code": "water_level_fluctuation", "strength": 0.5,
-                     "evidence": f"water index change {f['dMNDWI']:+.2f}; may be tidal/seasonal water level"})
-    if b["sun_elevation_difference_deg"] is not None and b["sun_elevation_difference_deg"] >= 15 and \
-            f["abs_dBRIGHT"] > 2 * max(f["abs_dNDVI"], f["abs_dNDBI"], 1e-3) * 0.05:
-        alts.append({"code": "illumination_difference", "strength": 0.4,
-                     "evidence": f"sun elevation differs by {b['sun_elevation_difference_deg']:.0f} deg"})
+        alts.append(
+            {
+                "code": "water_level_fluctuation",
+                "strength": 0.5,
+                "evidence": f"water index change {f['dMNDWI']:+.2f}; may be tidal/seasonal water level",
+            }
+        )
+    if (
+        b["sun_elevation_difference_deg"] is not None
+        and b["sun_elevation_difference_deg"] >= 15
+        and f["abs_dBRIGHT"] > 2 * max(f["abs_dNDVI"], f["abs_dNDBI"], 1e-3) * 0.05
+    ):
+        alts.append(
+            {
+                "code": "illumination_difference",
+                "strength": 0.4,
+                "evidence": f"sun elevation differs by {b['sun_elevation_difference_deg']:.0f} deg",
+            }
+        )
     if b["snow_fraction"] > 0.2:
-        alts.append({"code": "snow", "strength": round(min(1.0, b["snow_fraction"] * 1.5), 3),
-                     "evidence": f"{b['snow_fraction']:.0%} of object pixels snow-flagged"})
+        alts.append(
+            {
+                "code": "snow",
+                "strength": round(min(1.0, b["snow_fraction"] * 1.5), 3),
+                "evidence": f"{b['snow_fraction']:.0%} of object pixels snow-flagged",
+            }
+        )
     if platforms and len(set(platforms)) > 1:
-        alts.append({"code": "sensor_difference", "strength": 0.1,
-                     "evidence": f"different platforms ({', '.join(sorted(set(platforms)))}); radiometry harmonised"})
+        alts.append(
+            {
+                "code": "sensor_difference",
+                "strength": 0.1,
+                "evidence": f"different platforms ({', '.join(sorted(set(platforms)))}); radiometry harmonised",
+            }
+        )
     return sorted(alts, key=lambda x: -x["strength"])
 
 
-def assess(model_conf: float, eq: dict, alts: list[dict], temporal: dict | None, sar: dict | None,
-           cfg: PolicyConfig) -> tuple[str, list[str]]:
+def assess(
+    model_conf: float, eq: dict, alts: list[dict], temporal: dict | None, sar: dict | None, cfg: PolicyConfig
+) -> tuple[str, list[str]]:
     """Return (system_assessment, reasons). Never alters model_conf or evidence quality."""
     reasons: list[str] = []
     if LEVELS.index(eq["level"]) < LEVELS.index(cfg.min_evidence_for_conclusion):
@@ -146,8 +220,11 @@ def assess(model_conf: float, eq: dict, alts: list[dict], temporal: dict | None,
         reasons.append(f"calibrated probability {model_conf:.2f} below rejection threshold {cfg.tau_reject:.2f}")
         return "likely_false_positive", reasons
     if model_conf < cfg.tau_supported:
-        reasons += [ABSTAIN_TEXT, f"calibrated probability {model_conf:.2f} in the uncertain band "
-                                  f"[{cfg.tau_reject:.2f}, {cfg.tau_supported:.2f})"]
+        reasons += [
+            ABSTAIN_TEXT,
+            f"calibrated probability {model_conf:.2f} in the uncertain band "
+            f"[{cfg.tau_reject:.2f}, {cfg.tau_supported:.2f})",
+        ]
         return "insufficient_evidence", reasons
     sar_agree = (sar or {}).get("agreement")
     if sar_agree == "disagree":
@@ -158,7 +235,9 @@ def assess(model_conf: float, eq: dict, alts: list[dict], temporal: dict | None,
         corroborations.append("change persists in later independent acquisitions")
     if sar_agree == "agree":
         corroborations.append("independent SAR backscatter change is consistent")
-    reasons.append(f"calibrated probability {model_conf:.2f} >= {cfg.tau_supported:.2f} with {eq['level']} evidence quality")
+    reasons.append(
+        f"calibrated probability {model_conf:.2f} >= {cfg.tau_supported:.2f} with {eq['level']} evidence quality"
+    )
     if corroborations:
         return "corroborated", reasons + corroborations
     return "supported", reasons

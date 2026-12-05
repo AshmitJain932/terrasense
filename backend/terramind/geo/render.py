@@ -1,4 +1,5 @@
 """PNG renderings for map overlays and reports (true colour, probability heat maps)."""
+
 from __future__ import annotations
 
 import io
@@ -31,6 +32,7 @@ def sar_png(vv_db: np.ndarray, valid=None) -> bytes:
 
 def heat_png(p: np.ndarray, vmin=0.0, vmax=1.0, min_alpha_value=0.15, cmap="magma") -> bytes:
     import matplotlib
+
     cm = matplotlib.colormaps[cmap]
     z = np.clip((np.nan_to_num(p) - vmin) / max(vmax - vmin, 1e-9), 0, 1)
     rgba = cm(z)

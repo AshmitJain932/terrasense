@@ -3,6 +3,7 @@
 Suitable for a single API instance. Multi-instance deployments must put a shared limiter (e.g. Redis or the
 reverse proxy) in front; see docs/SECURITY.md.
 """
+
 from __future__ import annotations
 
 import threading

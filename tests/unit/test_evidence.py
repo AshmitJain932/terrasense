@@ -1,14 +1,20 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import numpy as np
 import pytest
 
-from terramind.ai.evidence import (ABSTAIN_TEXT, PolicyConfig, alternative_explanations, assess, evidence_quality,
-                                   spectral_category)
+from terramind.ai.evidence import (
+    ABSTAIN_TEXT,
+    PolicyConfig,
+    alternative_explanations,
+    assess,
+    evidence_quality,
+    spectral_category,
+)
 
-D1 = datetime(2020, 1, 10, tzinfo=timezone.utc)
-D2 = datetime(2020, 2, 1, tzinfo=timezone.utc)
-D_SUMMER = datetime(2020, 7, 1, tzinfo=timezone.utc)
+D1 = datetime(2020, 1, 10, tzinfo=UTC)
+D2 = datetime(2020, 2, 1, tzinfo=UTC)
+D_SUMMER = datetime(2020, 7, 1, tzinfo=UTC)
 
 
 def masks(shape=(20, 20), cloud=None):
@@ -19,10 +25,21 @@ def masks(shape=(20, 20), cloud=None):
     return m
 
 
-OBJ = np.zeros((20, 20), bool); OBJ[5:15, 5:15] = True
+OBJ = np.zeros((20, 20), bool)
+OBJ[5:15, 5:15] = True
 REG = {"reliable": True, "residual_px": 0.1}
-FEAT = {"dNDVI": -0.3, "dNDBI": 0.15, "dMNDWI": -0.02, "dBRIGHT": 0.05, "abs_dNDVI": 0.3, "abs_dNDBI": 0.15,
-        "abs_dMNDWI": 0.02, "abs_dBRIGHT": 0.05, "edge_frac": 0.05, "compactness": 0.7}
+FEAT = {
+    "dNDVI": -0.3,
+    "dNDBI": 0.15,
+    "dMNDWI": -0.02,
+    "dBRIGHT": 0.05,
+    "abs_dNDVI": 0.3,
+    "abs_dNDBI": 0.15,
+    "abs_dMNDWI": 0.02,
+    "abs_dBRIGHT": 0.05,
+    "edge_frac": 0.05,
+    "compactness": 0.7,
+}
 
 
 def test_quality_high_when_clear():
@@ -44,7 +61,9 @@ def test_category():
 def test_seasonal_alternative_requires_doy_gap():
     veg = {**FEAT, "dNDBI": 0.01, "abs_dNDBI": 0.01}
     eq = evidence_quality(OBJ, masks(), masks(), REG, 2.0)
-    assert not any(a["code"] == "seasonal_vegetation" for a in alternative_explanations(veg, eq, D1, D2, PolicyConfig()))
+    assert not any(
+        a["code"] == "seasonal_vegetation" for a in alternative_explanations(veg, eq, D1, D2, PolicyConfig())
+    )
     alts = alternative_explanations(veg, eq, D1, D_SUMMER, PolicyConfig())
     assert alts[0]["code"] == "seasonal_vegetation" and alts[0]["strength"] >= 0.7
 

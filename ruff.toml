@@ -1,0 +1,19 @@
+line-length = 120
+target-version = "py312"
+extend-exclude = ["frontend", "data_cache", "var", "backend/migrations"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "S110", "S112"]
+# B008: FastAPI's Depends()/Query() in defaults is the framework's documented pattern.
+# E702: compact `a; b` statements are used deliberately in a few data-wrangling lines.
+# UP042: (str, Enum) is intentional - SQLAlchemy/Pydantic serialise these as plain strings.
+# E741: `l` is used for "label" in short raster loops.  B905: zip() lengths are equal by construction.
+# E501: the formatter enforces 120 columns for code; the remaining long lines are user-facing strings.
+ignore = ["B008", "E702", "UP042", "E741", "B905", "E501"]
+
+[lint.per-file-ignores]
+"tests/**" = ["S110", "S112"]
+"research/**" = ["E402", "E401", "E702", "E701", "E731", "B023"]
+
+[lint.isort]
+known-first-party = ["terramind"]

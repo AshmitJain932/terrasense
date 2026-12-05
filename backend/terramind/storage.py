@@ -3,6 +3,7 @@
 Only a local-filesystem backend is implemented (works for single-node and on-premise / air-gapped deployments).
 URIs have the form ``local://<relative/key>``; keys are generated server-side, never taken from user input.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -33,7 +34,7 @@ class LocalStorage:
     def path_for(self, uri: str) -> pathlib.Path:
         if not uri.startswith(self.scheme):
             raise StorageError(f"unsupported storage uri {uri!r}")
-        p = (self.root / uri[len(self.scheme):]).resolve()
+        p = (self.root / uri[len(self.scheme) :]).resolve()
         if self.root not in p.parents:
             raise StorageError("path traversal attempt in storage uri")
         return p

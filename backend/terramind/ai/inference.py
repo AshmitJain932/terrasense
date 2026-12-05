@@ -1,4 +1,5 @@
 """Model loading and tiled inference. Used identically by the benchmark scripts and the production pipeline."""
+
 from __future__ import annotations
 
 import hashlib
@@ -12,7 +13,9 @@ import torch
 from .models import build_model
 
 
-def sliding_logits(model: torch.nn.Module, a: np.ndarray, b: np.ndarray, tile: int = 256, overlap: int = 32) -> np.ndarray:
+def sliding_logits(
+    model: torch.nn.Module, a: np.ndarray, b: np.ndarray, tile: int = 256, overlap: int = 32
+) -> np.ndarray:
     """Run a change model over a full image with overlapping tiles and cosine blending. Returns (H, W) logits."""
     model.eval()
     C, H, W = a.shape
@@ -30,11 +33,11 @@ def sliding_logits(model: torch.nn.Module, a: np.ndarray, b: np.ndarray, tile: i
     with torch.no_grad():
         for y in ys:
             for x in xs:
-                ta = torch.from_numpy(np.ascontiguousarray(a[:, y:y + th, x:x + tw]))[None]
-                tb = torch.from_numpy(np.ascontiguousarray(b[:, y:y + th, x:x + tw]))[None]
+                ta = torch.from_numpy(np.ascontiguousarray(a[:, y : y + th, x : x + tw]))[None]
+                tb = torch.from_numpy(np.ascontiguousarray(b[:, y : y + th, x : x + tw]))[None]
                 lg = model(ta, tb)[0, 0].numpy()
-                out[y:y + th, x:x + tw] += lg * win
-                wsum[y:y + th, x:x + tw] += win
+                out[y : y + th, x : x + tw] += lg * win
+                wsum[y : y + th, x : x + tw] += win
     return out / wsum
 
 
@@ -61,7 +64,9 @@ class ChangeEnsemble:
 
     @property
     def version_id(self) -> str:
-        return hashlib.sha256(("|".join(self.member_hashes) + f"|T={self.temperature:.6f}|b={self.bias:.6f}").encode()).hexdigest()[:16]
+        return hashlib.sha256(
+            ("|".join(self.member_hashes) + f"|T={self.temperature:.6f}|b={self.bias:.6f}").encode()
+        ).hexdigest()[:16]
 
     def predict(self, a_norm: np.ndarray, b_norm: np.ndarray) -> dict[str, np.ndarray]:
         """Return calibrated mean probability, raw member probabilities summary and uncertainty maps.
@@ -79,8 +84,12 @@ class ChangeEnsemble:
         p = P.mean(0)
         H = _binary_entropy(p)
         mi = H - _binary_entropy(P).mean(0)
-        return {"prob": p.astype(np.float32), "member_std": P.std(0).astype(np.float32),
-                "mutual_info": np.clip(mi, 0, None).astype(np.float32), "entropy": H.astype(np.float32)}
+        return {
+            "prob": p.astype(np.float32),
+            "member_std": P.std(0).astype(np.float32),
+            "mutual_info": np.clip(mi, 0, None).astype(np.float32),
+            "entropy": H.astype(np.float32),
+        }
 
 
 def _binary_entropy(p):
@@ -103,5 +112,13 @@ def load_ensemble(model_dir: str | pathlib.Path) -> ChangeEnsemble:
     exp = card.get("member_sha256")
     if exp and exp != hashes:
         raise RuntimeError(f"model weights in {model_dir} do not match card hashes (tampered or corrupted)")
-    return ChangeEnsemble(card["name"], card["arch"], card["bands"], members, float(card.get("temperature", 1.0)),
-                          float(card.get("bias", 0.0)), hashes, card)
+    return ChangeEnsemble(
+        card["name"],
+        card["arch"],
+        card["bands"],
+        members,
+        float(card.get("temperature", 1.0)),
+        float(card.get("bias", 0.0)),
+        hashes,
+        card,
+    )

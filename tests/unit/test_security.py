@@ -23,23 +23,29 @@ def test_password_policy(pw, ok):
 
 def test_token_roundtrip_and_tamper():
     import uuid
+
     uid = uuid.uuid4()
     tok = create_access_token(uid)
     assert decode_access_token(tok) == uid
     with pytest.raises(jwt.PyJWTError):
         decode_access_token(tok[:-2] + ("AA" if tok[-2:] != "AA" else "BB"))
-    forged = jwt.encode({"sub": str(uid), "exp": time.time() + 60, "aud": "terramind-api", "iss": "terramind"},
-                        "a-different-secret-key-that-is-long-enough", algorithm="HS256")
+    forged = jwt.encode(
+        {"sub": str(uid), "exp": time.time() + 60, "aud": "terramind-api", "iss": "terramind"},
+        "a-different-secret-key-that-is-long-enough",
+        algorithm="HS256",
+    )
     with pytest.raises(jwt.PyJWTError):
         decode_access_token(forged)
-    none_alg = jwt.encode({"sub": str(uid), "exp": time.time() + 60, "aud": "terramind-api", "iss": "terramind"},
-                          None, algorithm="none")
+    none_alg = jwt.encode(
+        {"sub": str(uid), "exp": time.time() + 60, "aud": "terramind-api", "iss": "terramind"}, None, algorithm="none"
+    )
     with pytest.raises(jwt.PyJWTError):
         decode_access_token(none_alg)
 
 
 def test_expired_token():
     import uuid
+
     tok = create_access_token(uuid.uuid4(), minutes=-1)
     with pytest.raises(jwt.ExpiredSignatureError):
         decode_access_token(tok)

@@ -30,17 +30,20 @@ UPLOAD_SENSORS = {"sentinel-2", "landsat", "sentinel-1", "other"}
 VALID_BAND = set("B01 B02 B03 B04 B05 B06 B07 B08 B8A B09 B10 B11 B12 VV VH RED GREEN BLUE NIR".split())
 
 
-ALLOWED_ASSET_HOSTS = frozenset({
-    "sentinel-cogs.s3.us-west-2.amazonaws.com",      # Earth Search Sentinel-2 L2A COGs
-    "sentinel1euwestrtc.blob.core.windows.net",      # Planetary Computer Sentinel-1 RTC
-    "landsateuwest.blob.core.windows.net",           # Planetary Computer Landsat C2 L2
-})
+ALLOWED_ASSET_HOSTS = frozenset(
+    {
+        "sentinel-cogs.s3.us-west-2.amazonaws.com",  # Earth Search Sentinel-2 L2A COGs
+        "sentinel1euwestrtc.blob.core.windows.net",  # Planetary Computer Sentinel-1 RTC
+        "landsateuwest.blob.core.windows.net",  # Planetary Computer Landsat C2 L2
+    }
+)
 
 
 def validate_scene_ref(sc: dict, collection: str) -> dict:
     """Strictly validate a client-echoed scene ref. Fails closed: every asset must be an https URL on a known
     provider host (no userinfo, no port), so the worker can never be pointed at arbitrary URLs (SSRF)."""
     from urllib.parse import urlsplit
+
     try:
         ref = SceneRef.from_json(sc)
     except (KeyError, TypeError, ValueError):
@@ -60,17 +63,20 @@ def validate_scene_ref(sc: dict, collection: str) -> dict:
 
 def enqueue(db: Session, ctx: OrgContext, kind: str, params: dict, project_id=None) -> ProcessingJob:
     j = ProcessingJob(org_id=ctx.org_id, project_id=project_id, kind=kind, params=params, created_by=ctx.user.id)
-    db.add(j); db.flush()
+    db.add(j)
+    db.flush()
     return j
 
 
 @router.post("/areas/{area_id}/scenes/search")
-def search_scenes(area_id: uuid.UUID, body: SceneSearchIn, ctx: OrgContext = Depends(require("read")),
-                  db: Session = Depends(get_db)):
+def search_scenes(
+    area_id: uuid.UUID, body: SceneSearchIn, ctx: OrgContext = Depends(require("read")), db: Session = Depends(get_db)
+):
     area = get_owned(db, Area, area_id, ctx)
     try:
-        scenes = get_provider(body.collection).search(mapping(to_shape(area.geom)), body.start, body.end,
-                                                      max_cloud=body.max_cloud, limit=body.limit)
+        scenes = get_provider(body.collection).search(
+            mapping(to_shape(area.geom)), body.start, body.end, max_cloud=body.max_cloud, limit=body.limit
+        )
     except ProviderUnavailable as e:
         raise HTTPException(503, f"provider unavailable: {e}. Previously ingested imagery remains usable.") from None
     have = set(db.execute(select(ImageryAsset.external_id).where(ImageryAsset.area_id == area.id)).scalars())
@@ -78,42 +84,89 @@ def search_scenes(area_id: uuid.UUID, body: SceneSearchIn, ctx: OrgContext = Dep
 
 
 @router.post("/areas/{area_id}/ingest", response_model=JobOut, status_code=202)
-def ingest(area_id: uuid.UUID, body: IngestIn, request: Request, ctx: OrgContext = Depends(require("analyse")),
-           db: Session = Depends(get_db)):
+def ingest(
+    area_id: uuid.UUID,
+    body: IngestIn,
+    request: Request,
+    ctx: OrgContext = Depends(require("analyse")),
+    db: Session = Depends(get_db),
+):
     area = get_owned(db, Area, area_id, ctx)
     params = {"area_id": str(area.id), "collection": body.collection, "item_ids": body.item_ids}
     if body.scenes:
-        params["scenes"] = [validate_scene_ref(sc, body.collection) for sc in body.scenes
-                            if isinstance(sc, dict) and sc.get("item_id") in set(body.item_ids)]
+        params["scenes"] = [
+            validate_scene_ref(sc, body.collection)
+            for sc in body.scenes
+            if isinstance(sc, dict) and sc.get("item_id") in set(body.item_ids)
+        ]
     if not params.get("scenes"):
         raise HTTPException(422, "pass the scene refs returned by /scenes/search")
     j = enqueue(db, ctx, "ingest", params, area.project_id)
-    audit(db, "imagery.ingest_requested", org_id=ctx.org_id, user_id=ctx.user.id, resource_type="job",
-          resource_id=str(j.id), details={"items": body.item_ids[:20]}, ip=client_ip(request))
+    audit(
+        db,
+        "imagery.ingest_requested",
+        org_id=ctx.org_id,
+        user_id=ctx.user.id,
+        resource_type="job",
+        resource_id=str(j.id),
+        details={"items": body.item_ids[:20]},
+        ip=client_ip(request),
+    )
     db.commit()
     return j
 
 
 @router.post("/areas/{area_id}/temporal-memory", response_model=JobOut, status_code=202)
-def build_memory(area_id: uuid.UUID, body: TemporalBuildIn, request: Request,
-                 ctx: OrgContext = Depends(require("analyse")), db: Session = Depends(get_db)):
+def build_memory(
+    area_id: uuid.UUID,
+    body: TemporalBuildIn,
+    request: Request,
+    ctx: OrgContext = Depends(require("analyse")),
+    db: Session = Depends(get_db),
+):
     area = get_owned(db, Area, area_id, ctx)
     if body.end <= body.start:
         raise HTTPException(422, "end must be after start")
-    j = enqueue(db, ctx, "temporal_memory", {"area_id": str(area.id), "collection": body.collection,
-                                             "start": body.start.isoformat(), "end": body.end.isoformat(),
-                                             "max_cloud": body.max_cloud, "max_scenes": body.max_scenes},
-                area.project_id)
-    audit(db, "temporal.build_requested", org_id=ctx.org_id, user_id=ctx.user.id, resource_type="job",
-          resource_id=str(j.id), ip=client_ip(request))
+    j = enqueue(
+        db,
+        ctx,
+        "temporal_memory",
+        {
+            "area_id": str(area.id),
+            "collection": body.collection,
+            "start": body.start.isoformat(),
+            "end": body.end.isoformat(),
+            "max_cloud": body.max_cloud,
+            "max_scenes": body.max_scenes,
+        },
+        area.project_id,
+    )
+    audit(
+        db,
+        "temporal.build_requested",
+        org_id=ctx.org_id,
+        user_id=ctx.user.id,
+        resource_type="job",
+        resource_id=str(j.id),
+        ip=client_ip(request),
+    )
     db.commit()
     return j
 
 
 @router.post("/areas/{area_id}/upload", response_model=AssetOut, status_code=201)
-async def upload(area_id: uuid.UUID, request: Request, file: UploadFile = File(...), band_names: str = Form(...),
-                 sensor: str = Form(...), acquired_at: datetime = Form(...), scale: float = Form(1.0),
-                 offset: float = Form(0.0), ctx: OrgContext = Depends(require("analyse")), db: Session = Depends(get_db)):
+async def upload(
+    area_id: uuid.UUID,
+    request: Request,
+    file: UploadFile = File(...),
+    band_names: str = Form(...),
+    sensor: str = Form(...),
+    acquired_at: datetime = Form(...),
+    scale: float = Form(1.0),
+    offset: float = Form(0.0),
+    ctx: OrgContext = Depends(require("analyse")),
+    db: Session = Depends(get_db),
+):
     s = get_settings()
     area = get_owned(db, Area, area_id, ctx)
     if sensor not in UPLOAD_SENSORS:
@@ -125,7 +178,9 @@ async def upload(area_id: uuid.UUID, request: Request, file: UploadFile = File(.
         raise HTTPException(422, "scale/offset out of range")
     limit = s.max_upload_mb * 1024 * 1024
     with tempfile.TemporaryDirectory() as td:
-        tmp = pathlib.Path(td) / f"upload-{uuid.uuid4().hex}.tif"   # server-chosen name; client filename never used as a path
+        tmp = (
+            pathlib.Path(td) / f"upload-{uuid.uuid4().hex}.tif"
+        )  # server-chosen name; client filename never used as a path
         size = 0
         with open(tmp, "wb") as fh:
             while chunk := await file.read(1 << 20):
@@ -134,24 +189,46 @@ async def upload(area_id: uuid.UUID, request: Request, file: UploadFile = File(.
                     raise HTTPException(413, f"upload exceeds {s.max_upload_mb} MB")
                 fh.write(chunk)
         try:
-            asset = ingest_upload(db, area, tmp, band_names=names, sensor=sensor, acquired_at=acquired_at, scale=scale,
-                                  offset=offset, max_pixels=s.max_raster_pixels, user_id=ctx.user.id,
-                                  original_filename=file.filename or "")
+            asset = ingest_upload(
+                db,
+                area,
+                tmp,
+                band_names=names,
+                sensor=sensor,
+                acquired_at=acquired_at,
+                scale=scale,
+                offset=offset,
+                max_pixels=s.max_raster_pixels,
+                user_id=ctx.user.id,
+                original_filename=file.filename or "",
+            )
         except DuplicateAssetError as e:
             db.rollback()
             raise HTTPException(409, str(e)) from None
         except (RasterValidationError, ValueError) as e:
             db.rollback()
             raise HTTPException(422, f"invalid raster: {e}") from None
-    audit(db, "imagery.upload", org_id=ctx.org_id, user_id=ctx.user.id, resource_type="asset", resource_id=str(asset.id),
-          details={"sha256": asset.sha256, "bytes": size}, ip=client_ip(request))
+    audit(
+        db,
+        "imagery.upload",
+        org_id=ctx.org_id,
+        user_id=ctx.user.id,
+        resource_type="asset",
+        resource_id=str(asset.id),
+        details={"sha256": asset.sha256, "bytes": size},
+        ip=client_ip(request),
+    )
     db.commit()
     return asset
 
 
 @router.get("/areas/{area_id}/assets", response_model=list[AssetOut])
-def list_assets(area_id: uuid.UUID, sensor: str | None = None, ctx: OrgContext = Depends(require("read")),
-                db: Session = Depends(get_db)):
+def list_assets(
+    area_id: uuid.UUID,
+    sensor: str | None = None,
+    ctx: OrgContext = Depends(require("read")),
+    db: Session = Depends(get_db),
+):
     area = get_owned(db, Area, area_id, ctx)
     q = select(ImageryAsset).where(ImageryAsset.area_id == area.id)
     if sensor:
@@ -190,13 +267,28 @@ def asset_bounds(asset_id: uuid.UUID, ctx: OrgContext = Depends(require("read"))
 def timeline(area_id: uuid.UUID, ctx: OrgContext = Depends(require("read")), db: Session = Depends(get_db)):
     """Temporal Earth Memory of an area: every acquisition with measured quality and index statistics."""
     area = get_owned(db, Area, area_id, ctx)
-    rows = db.execute(select(TemporalSample, ImageryAsset).join(ImageryAsset, ImageryAsset.id == TemporalSample.asset_id)
-                      .where(TemporalSample.area_id == area.id).order_by(TemporalSample.acquired_at)).all()
-    return [{"asset_id": str(a.id), "date": t.acquired_at.isoformat(), "sensor": t.sensor, "platform": a.platform,
-             "valid_fraction": round(t.valid_fraction, 4), "clear_fraction": round(t.clear_fraction, 4),
-             "usable": t.usable, "stats": {k: (round(v, 4) if isinstance(v, float) and np.isfinite(v) else None)
-                                           for k, v in t.stats.items()}, "external_id": a.external_id}
-            for t, a in rows]
+    rows = db.execute(
+        select(TemporalSample, ImageryAsset)
+        .join(ImageryAsset, ImageryAsset.id == TemporalSample.asset_id)
+        .where(TemporalSample.area_id == area.id)
+        .order_by(TemporalSample.acquired_at)
+    ).all()
+    return [
+        {
+            "asset_id": str(a.id),
+            "date": t.acquired_at.isoformat(),
+            "sensor": t.sensor,
+            "platform": a.platform,
+            "valid_fraction": round(t.valid_fraction, 4),
+            "clear_fraction": round(t.clear_fraction, 4),
+            "usable": t.usable,
+            "stats": {
+                k: (round(v, 4) if isinstance(v, float) and np.isfinite(v) else None) for k, v in t.stats.items()
+            },
+            "external_id": a.external_id,
+        }
+        for t, a in rows
+    ]
 
 
 jobs_router = APIRouter(prefix="/api/jobs", tags=["jobs"])
@@ -204,8 +296,16 @@ jobs_router = APIRouter(prefix="/api/jobs", tags=["jobs"])
 
 @jobs_router.get("", response_model=list[JobOut])
 def list_jobs(limit: int = 50, ctx: OrgContext = Depends(require("read")), db: Session = Depends(get_db)):
-    return db.execute(select(ProcessingJob).where(ProcessingJob.org_id == ctx.org_id)
-                      .order_by(ProcessingJob.created_at.desc()).limit(min(max(limit, 1), 200))).scalars().all()
+    return (
+        db.execute(
+            select(ProcessingJob)
+            .where(ProcessingJob.org_id == ctx.org_id)
+            .order_by(ProcessingJob.created_at.desc())
+            .limit(min(max(limit, 1), 200))
+        )
+        .scalars()
+        .all()
+    )
 
 
 @jobs_router.get("/{job_id}", response_model=JobOut)

@@ -1,6 +1,7 @@
 """Background job worker. Jobs are PostgreSQL rows claimed with SELECT ... FOR UPDATE SKIP LOCKED, so any number
 of workers can run safely without Redis. Run standalone with ``python -m terramind.worker`` or embedded in the
 API process (development default)."""
+
 from __future__ import annotations
 
 import logging
@@ -10,7 +11,7 @@ import threading
 import time
 import traceback
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
@@ -24,12 +25,17 @@ MAX_ATTEMPTS = 2
 
 
 def _now():
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def claim(db: Session) -> ProcessingJob | None:
-    job = db.execute(select(ProcessingJob).where(ProcessingJob.status == JobStatus.queued)
-                     .order_by(ProcessingJob.created_at).limit(1).with_for_update(skip_locked=True)).scalar()
+    job = db.execute(
+        select(ProcessingJob)
+        .where(ProcessingJob.status == JobStatus.queued)
+        .order_by(ProcessingJob.created_at)
+        .limit(1)
+        .with_for_update(skip_locked=True)
+    ).scalar()
     if job is None:
         db.rollback()
         return None
@@ -46,9 +52,13 @@ def _progress_cb(job_id):
 
     def cb(frac: float, msg: str = ""):
         with sm() as s:
-            s.execute(update(ProcessingJob).where(ProcessingJob.id == job_id)
-                      .values(progress=round(float(frac), 3), message=msg[:500]))
+            s.execute(
+                update(ProcessingJob)
+                .where(ProcessingJob.id == job_id)
+                .values(progress=round(float(frac), 3), message=msg[:500])
+            )
             s.commit()
+
     return cb
 
 
@@ -56,6 +66,7 @@ def handle(db: Session, job: ProcessingJob) -> dict:
     from .pipeline import ingest, verify
     from .providers.base import SceneRef
     from .providers.registry import get_provider
+
     p = job.params
     cb = _progress_cb(job.id)
     if job.kind == "ingest":
@@ -65,6 +76,7 @@ def handle(db: Session, job: ProcessingJob) -> dict:
         if not scenes:
             from geoalchemy2.shape import to_shape
             from shapely.geometry import mapping
+
             start, end = datetime.fromisoformat(p["start"]), datetime.fromisoformat(p["end"])
             found = prov.search(mapping(to_shape(area.geom)), start, end, limit=500)
             scenes = [s for s in found if s.item_id in set(p["item_ids"])]
@@ -75,15 +87,24 @@ def handle(db: Session, job: ProcessingJob) -> dict:
         for i, s in enumerate(scenes):
             a, created = ingest.ingest_scene(db, area, s, job.created_by)
             db.commit()
-            out.append({"item_id": s.item_id, "asset_id": str(a.id), "created": created,
-                        "clear_fraction": a.clear_fraction})
+            out.append(
+                {"item_id": s.item_id, "asset_id": str(a.id), "created": created, "clear_fraction": a.clear_fraction}
+            )
             cb((i + 1) / len(scenes), f"ingested {i + 1}/{len(scenes)}")
         return {"assets": out}
     if job.kind == "temporal_memory":
         area = db.get(Area, uuid.UUID(p["area_id"]))
-        return ingest.build_temporal_memory(db, area, p["collection"], datetime.fromisoformat(p["start"]),
-                                            datetime.fromisoformat(p["end"]), p["max_cloud"], p["max_scenes"],
-                                            progress=cb, user_id=job.created_by)
+        return ingest.build_temporal_memory(
+            db,
+            area,
+            p["collection"],
+            datetime.fromisoformat(p["start"]),
+            datetime.fromisoformat(p["end"]),
+            p["max_cloud"],
+            p["max_scenes"],
+            progress=cb,
+            user_id=job.created_by,
+        )
     if job.kind == "analysis":
         an = db.get(Analysis, uuid.UUID(p["analysis_id"]))
         an.status = JobStatus.running
@@ -102,6 +123,7 @@ def handle(db: Session, job: ProcessingJob) -> dict:
             raise
     if job.kind == "report":
         from .services.reports import generate_report
+
         rep = generate_report(db, uuid.UUID(p["analysis_id"]), job.created_by, p.get("title"))
         db.commit()
         return {"report_id": str(rep.id), "sha256": rep.sha256}
@@ -161,10 +183,12 @@ class EmbeddedWorker:
 def requeue_stale(minutes: int = 120):
     """Jobs left 'running' by a crashed worker are re-queued (or failed after MAX_ATTEMPTS)."""
     from datetime import timedelta
+
     with get_sessionmaker()() as db:
         cutoff = _now() - timedelta(minutes=minutes)
-        for j in db.execute(select(ProcessingJob).where(ProcessingJob.status == JobStatus.running,
-                                                        ProcessingJob.started_at < cutoff)).scalars():
+        for j in db.execute(
+            select(ProcessingJob).where(ProcessingJob.status == JobStatus.running, ProcessingJob.started_at < cutoff)
+        ).scalars():
             j.status = JobStatus.queued if j.attempts < MAX_ATTEMPTS else JobStatus.failed
             j.error = (j.error or "") + " [worker lost; re-queued]"
         db.commit()

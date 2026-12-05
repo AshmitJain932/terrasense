@@ -25,9 +25,11 @@ def test_summary_counts_and_share():
 
 
 def test_sensor_rules():
-    green = np.array([[0.1, 0.05]]); swir = np.array([[0.02, 0.2]])
+    green = np.array([[0.1, 0.05]])
+    swir = np.array([[0.02, 0.2]])
     w, ok = optical_water(green, swir)
     assert w.tolist() == [[True, False]] and ok.all()
-    vv = np.full((20, 20), -8.0); vv[:, :10] = -22.0
+    vv = np.full((20, 20), -8.0)
+    vv[:, :10] = -22.0
     w, ok = sar_water(vv)
     assert w[:, :5].all() and not w[:, 15:].any()

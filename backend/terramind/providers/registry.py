@@ -1,4 +1,5 @@
 """Provider registry. Adding a provider = implement ImageryProvider and add it here."""
+
 from __future__ import annotations
 
 from .base import ImageryProvider

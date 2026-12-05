@@ -8,6 +8,7 @@ Split protocol (no geographic leakage):
 Example:
   python research/experiments/train_change_models.py --arch fc_siam_diff --seeds 0 1 2 3 4 --out models/s2_fcsiamdiff_ens
 """
+
 from __future__ import annotations
 
 import argparse
@@ -24,8 +25,14 @@ from scipy.optimize import minimize
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
-from terramind.ai.data import (OSCD_VAL_CITIES, S2_MODEL_BANDS, load_oscd, normalise_pair,  # noqa: E402
-                               sample_patches, split_train_val)
+from terramind.ai.data import (  # noqa: E402
+    OSCD_VAL_CITIES,
+    S2_MODEL_BANDS,
+    load_oscd,
+    normalise_pair,
+    sample_patches,
+    split_train_val,
+)
 from terramind.ai.inference import sha256_file, sliding_logits  # noqa: E402
 from terramind.ai.metrics import confusion, prf, sum_confusions  # noqa: E402
 from terramind.ai.models import build_model, count_params  # noqa: E402
@@ -62,11 +69,16 @@ def train_one(arch, seed, train_pairs, train_norm, val_pairs, val_norm, iters, b
         a, b, m = torch.from_numpy(A), torch.from_numpy(B), torch.from_numpy(M)
         lg = model(a, b)
         loss = F.binary_cross_entropy_with_logits(lg, m) + 0.5 * dice_loss(lg, m)
-        opt.zero_grad(); loss.backward(); opt.step(); sched.step()
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+        sched.step()
         if it % eval_every == 0 or it == iters:
             met, _ = evaluate(model, val_norm, val_pairs)
-            log(f"  [{arch} seed={seed}] it={it} loss={loss.item():.4f} val_f1={met['f1']:.4f} "
-                f"({time.time() - t0:.0f}s)")
+            log(
+                f"  [{arch} seed={seed}] it={it} loss={loss.item():.4f} val_f1={met['f1']:.4f} "
+                f"({time.time() - t0:.0f}s)"
+            )
             if met["f1"] > best[0]:
                 best = (met["f1"], {k: v.clone() for k, v in model.state_dict().items()}, it)
     model.load_state_dict(best[1])
@@ -104,11 +116,14 @@ def main():
     ap.add_argument("--threads", type=int, default=4)
     a = ap.parse_args()
     torch.set_num_threads(a.threads)
-    out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    out = pathlib.Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
     logf = open(out / "train_log.txt", "w")
 
     def log(s):
-        print(s, flush=True); logf.write(s + "\n"); logf.flush()
+        print(s, flush=True)
+        logf.write(s + "\n")
+        logf.flush()
 
     pairs = load_oscd(a.data, "train")
     tr, va = split_train_val(pairs)
@@ -122,27 +137,48 @@ def main():
         torch.save(m.state_dict(), out / fn)
         _, lgs = evaluate(m, va_norm, va)
         member_logits.append(lgs)
-        members.append(fn); stats.append(st)
+        members.append(fn)
+        stats.append(st)
     T, bias, nll0, nll1 = fit_platt(member_logits, va)
     log(f"Platt calibration on validation cities: T={T:.4f} b={bias:.4f} NLL {nll0:.4f} -> {nll1:.4f}")
     card = {
-        "name": out.name, "arch": a.arch, "bands": S2_MODEL_BANDS, "members": members,
+        "name": out.name,
+        "arch": a.arch,
+        "bands": S2_MODEL_BANDS,
+        "members": members,
         "member_sha256": [sha256_file(out / f) for f in members],
-        "temperature": T, "bias": bias,
+        "temperature": T,
+        "bias": bias,
         "params_per_member": count_params(build_model(a.arch, len(S2_MODEL_BANDS))),
-        "training": {"dataset": "OSCD (Daudt et al. 2018), HF mirror blanchon/OSCD_MSI", "processing_level": "L1C",
-                     "train_cities": [p.name for p in tr], "val_cities": OSCD_VAL_CITIES,
-                     "test_cities": "OSCD official test split (10 cities), untouched during training",
-                     "iters": a.iters, "batch": a.batch, "patch": a.patch, "lr": a.lr, "optimizer": "AdamW+OneCycle",
-                     "loss": "BCE + 0.5*Dice", "augmentation": "rot90, flip, date swap, 50% change-centred crops",
-                     "normalisation": "joint per-pair per-band median/IQR (terramind.ai.data.normalise_pair)",
-                     "members": stats, "torch": torch.__version__, "python": platform.python_version()},
-        "calibration": {"method": "Platt (T, b) on ensemble mean, validation cities", "val_nll_before": nll0,
-                        "val_nll_after": nll1},
-        "limitations": ["Trained on 11 cities of urban change only (OSCD); not validated for floods, fires or crops.",
-                        "Trained on L1C top-of-atmosphere reflectance; L2A input is a domain shift.",
-                        "10 m resolution: changes narrower than ~20 m are often undetectable.",
-                        "OSCD licence restricts use to research; commercial use requires separate training data."],
+        "training": {
+            "dataset": "OSCD (Daudt et al. 2018), HF mirror blanchon/OSCD_MSI",
+            "processing_level": "L1C",
+            "train_cities": [p.name for p in tr],
+            "val_cities": OSCD_VAL_CITIES,
+            "test_cities": "OSCD official test split (10 cities), untouched during training",
+            "iters": a.iters,
+            "batch": a.batch,
+            "patch": a.patch,
+            "lr": a.lr,
+            "optimizer": "AdamW+OneCycle",
+            "loss": "BCE + 0.5*Dice",
+            "augmentation": "rot90, flip, date swap, 50% change-centred crops",
+            "normalisation": "joint per-pair per-band median/IQR (terramind.ai.data.normalise_pair)",
+            "members": stats,
+            "torch": torch.__version__,
+            "python": platform.python_version(),
+        },
+        "calibration": {
+            "method": "Platt (T, b) on ensemble mean, validation cities",
+            "val_nll_before": nll0,
+            "val_nll_after": nll1,
+        },
+        "limitations": [
+            "Trained on 11 cities of urban change only (OSCD); not validated for floods, fires or crops.",
+            "Trained on L1C top-of-atmosphere reflectance; L2A input is a domain shift.",
+            "10 m resolution: changes narrower than ~20 m are often undetectable.",
+            "OSCD licence restricts use to research; commercial use requires separate training data.",
+        ],
     }
     (out / "card.json").write_text(json.dumps(card, indent=2))
     log("done")

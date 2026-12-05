@@ -20,7 +20,13 @@ def ask(body: AssistantIn, request: Request, ctx: OrgContext = Depends(require("
     if body.area_id:
         get_owned(db, Area, body.area_id, ctx)
     out = answer(db, ctx.org_id, body.question, body.project_id, body.area_id)
-    audit(db, "assistant.ask", org_id=ctx.org_id, user_id=ctx.user.id, details={"mode": out["mode"],
-          "citations": [c["ref"] for c in out["citations"]][:50]}, ip=client_ip(request))
+    audit(
+        db,
+        "assistant.ask",
+        org_id=ctx.org_id,
+        user_id=ctx.user.id,
+        details={"mode": out["mode"], "citations": [c["ref"] for c in out["citations"]][:50]},
+        ip=client_ip(request),
+    )
     db.commit()
     return out
