@@ -12,7 +12,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
     TERRAMIND_STORAGE_DIR=/data/storage TERRAMIND_MODELS_DIR=/app/models TERRAMIND_FRONTEND_DIST=/app/frontend/dist
 WORKDIR /app
 # CPU-only PyTorch wheel; the remaining geospatial stack ships manylinux wheels with GDAL/PROJ bundled.
-RUN pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2"
+RUN pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2" "torchvision>=0.17"
 COPY backend/pyproject.toml backend/
 COPY backend/terramind backend/terramind
 RUN pip install "./backend[llm]"
