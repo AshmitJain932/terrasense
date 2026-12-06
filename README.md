@@ -114,9 +114,15 @@ python research/experiments/run_benchmarks.py
 **On a GPU (Google Colab):** `notebooks/colab_train_detector.ipynb` does all of the above in one run. It retrains the
 comparison models and trains a larger candidate (Siamese ResNet-50, SSL4EO-pretrained, ×5), with optional extra
 training data. It then re-runs the benchmark, where validation picks the detector, and offers the results and
-weights as downloads. Open it directly, with no token needed:
-[Open in Colab](https://colab.research.google.com/github/AshmitJain932/terrasense/blob/main/notebooks/colab_train_detector.ipynb). Both scripts use CUDA
-automatically when it is available (`--device`, mixed precision via `--amp`).
+weights as downloads. Both scripts use CUDA automatically when it is available (`--device`, mixed precision via
+`--amp`). No token is needed to open either notebook:
+
+- [Train and compare detectors](https://colab.research.google.com/github/AshmitJain932/terrasense/blob/main/notebooks/colab_train_detector.ipynb)
+  (`colab_train_detector.ipynb`).
+- [Cross-validated fitting on all 14 training cities](https://colab.research.google.com/github/AshmitJain932/terrasense/blob/main/notebooks/colab_cross_validation.ipynb)
+  (`colab_cross_validation.ipynb`, `docs/DECISIONS.md` D19). It trains 5 fold models and a final detector, fits
+  calibration, threshold, verifier and policy on out-of-fold predictions instead of 3 validation cities, and tests
+  once.
 
 `run_benchmarks.py` also selects the detector (best validation pixel F1), fits the object verifier, the policy
 thresholds and the candidate pool on the validation cities, and writes `models/s2_object_verifier/`.

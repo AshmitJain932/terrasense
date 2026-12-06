@@ -239,3 +239,42 @@ consequences, including what the decision costs.
   - Consequence: compare ensembles only. Single-seed ablations are not evidence.
   - Not pursued: tuning ResNet-50 until it wins. With 3 validation cities, that would overfit validation. A larger
     backbone should be revisited together with more training data and a larger validation set.
+
+
+## D19. Cross-validated fitting on all 14 training cities (recorded before any result)
+
+- **Context:**
+  - Three validation cities set the detection threshold, calibration, verifier and policy. The policy is degenerate:
+    `tau_supported` is 0.05, so the verifier changes no decision.
+  - The GPU re-run (D18) showed that 3 cities cannot reliably rank models.
+- **Decision:**
+  - The 14 OSCD training cities are split into 5 fixed folds (`research/cv_folds.json`, seed 0, written before any
+    fold model existed).
+  - Per fold, the current detector recipe is trained on the other cities: Siamese ResNet-18, SSL4EO-pretrained,
+    ×3. It runs a fixed 1600 iterations, the median best iteration of the 6 early-stopped members trained so far,
+    with no early stopping, so held-out cities influence nothing.
+  - Platt scaling, the detection threshold, the verifier (with the same training-only cloud augmentation) and the
+    policy are fitted on the out-of-fold predictions of all 14 cities. The verifier keeps its leave-one-city-out
+    cross-fitting.
+  - The final detector is trained the same way on all 14 cities and tested once (`run_benchmarks.py --cv-dir`,
+    `notebooks/colab_cross_validation.ipynb`).
+- **Adoption rule, fixed now:** this protocol replaces the 3-city one by design, because it fits on nearly 5 times
+  more cities. Its test results are reported next to the current protocol's whatever they are. A clear regression
+  in Verify's precision or false-positive rate would be reported and investigated before switching the product.
+- **Known limitation:** out-of-fold models see 11–12 cities, while the final model sees 14. Thresholds fitted on
+  the fold models may be slightly conservative for the final model.
+
+
+## D20. Heuristic cloud masks cannot reject; small objects are flagged
+
+- **Context:** on clean imagery, every rejected true change in the benchmark came from the `cloud_or_shadow`
+  alternative raised by the heuristic mask, which flags bright new surfaces as cloud. Precision is also lower for
+  objects under 20 pixels (error analysis).
+- **Decision:**
+  - A `cloud_or_shadow` explanation based only on the heuristic mask can lower confidence (masked pixels already
+    lower evidence quality, and heavy masking leads to abstention), but it can no longer reject a change on its
+    own. Provider masks (Sentinel-2 SCL) still can.
+  - Objects under 20 pixels (0.2 ha at 10 m) get the reason "near the resolution limit". This informs the analyst
+    and changes no decision.
+- **Caveat:** both rules were motivated by test-set error analysis, so their effect on the same test set is not
+  unbiased evidence. They are rules, not tuned thresholds, and are reported as such.

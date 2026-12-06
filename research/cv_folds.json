@@ -1,0 +1,46 @@
+{
+ "k": 5,
+ "seed": 0,
+ "cities": [
+  "train_00",
+  "train_01",
+  "train_02",
+  "train_03",
+  "train_04",
+  "train_05",
+  "train_06",
+  "train_07",
+  "train_08",
+  "train_09",
+  "train_10",
+  "train_11",
+  "train_12",
+  "train_13"
+ ],
+ "folds": [
+  [
+   "train_03",
+   "train_07",
+   "train_09"
+  ],
+  [
+   "train_02",
+   "train_12",
+   "train_13"
+  ],
+  [
+   "train_00",
+   "train_08",
+   "train_10"
+  ],
+  [
+   "train_01",
+   "train_05",
+   "train_11"
+  ],
+  [
+   "train_04",
+   "train_06"
+  ]
+ ]
+}

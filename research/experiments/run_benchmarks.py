@@ -169,23 +169,27 @@ def select_detector(models_dir: pathlib.Path, candidates: list[str], val) -> tup
 
 
 class Runner:
-    def __init__(self, models_dir: pathlib.Path, detector: str = "s2_fc_siam_diff_ens", compare=()):
+    def __init__(self, models_dir: pathlib.Path, detector: str = "s2_fc_siam_diff_ens", compare=(), baselines=True):
         self.ens = load_ensemble(models_dir / detector, DEVICE)
-        self.compare = {}
+        self.compare, self.singles, self.fcsd_member0 = {}, {}, None
+        if not baselines:  # cross-validation protocol: TerraMind methods only
+            return
         for d in compare:
             if d != detector and (models_dir / d / "card.json").exists():
                 self.compare[ens_key(d)] = load_ensemble(models_dir / d, DEVICE)
         fcsd = "s2_fc_siam_diff_ens"
         self.fcsd_member0 = (self.ens if detector == fcsd else load_ensemble(models_dir / fcsd, DEVICE)).members[0]
-        self.singles = {}
         for name, d in (("fc_ef", "s2_fc_ef"), ("bit_lite", "s2_bit_lite")):
             if (models_dir / d / "card.json").exists():
                 self.singles[name] = load_ensemble(models_dir / d, DEVICE).members[0]
             else:
                 print(f"WARNING: {d} missing - {name} will be skipped", flush=True)
 
-    def run(self, a_raw, b_raw, coregister: bool):
-        """Return per-method score maps for one pair (+ the TerraMind context needed for verification)."""
+    def run(self, a_raw, b_raw, coregister: bool, ens=None):
+        """Return per-method score maps for one pair (+ the TerraMind context needed for verification).
+
+        ``ens`` overrides the TerraMind ensemble (cross-validation: the fold model that never saw this city)."""
+        ens = ens or self.ens
         out = {}
         t0 = time.perf_counter()
         an, bn = normalise_pair(a_raw, b_raw)
@@ -197,7 +201,8 @@ class Runner:
         for name, e in self.compare.items():
             t0 = time.perf_counter()
             out[name] = {"prob": ens_prob(e, an, bn), "seconds": time.perf_counter() - t0}
-        out["fc_siam_diff_single"] = {"prob": sigmoid(sliding_logits(self.fcsd_member0, an, bn)), "seconds": None}
+        if self.fcsd_member0 is not None:
+            out["fc_siam_diff_single"] = {"prob": sigmoid(sliding_logits(self.fcsd_member0, an, bn)), "seconds": None}
         # TerraMind: optional co-registration exactly as the product pipeline does it
         t0 = time.perf_counter()
         ra, rb = refl_dict(a_raw), refl_dict(b_raw)
@@ -219,9 +224,9 @@ class Runner:
             else float(np.hypot(sh["dx"], sh["dy"])),
         }
         an2, bn2 = normalise_pair(a_raw, b2)
-        logits = [sliding_logits(m, an2, bn2) for m in self.ens.members]
+        logits = [sliding_logits(m, an2, bn2) for m in ens.members]
         L = np.stack(logits)
-        P_cal = sigmoid(L / self.ens.temperature + self.ens.bias)
+        P_cal = sigmoid(L / ens.temperature + ens.bias)
         p = P_cal.mean(0)
         ent = lambda q: (
             -(
@@ -239,6 +244,7 @@ class Runner:
             "ra": ra,
             "rb": rb,
             "reg": reg,
+            "logits": L,
             "seconds": time.perf_counter() - t0,
         }
         return out
@@ -383,27 +389,73 @@ def main():
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument(
+        "--cv-dir",
+        default=None,
+        help="cross-validation protocol: folds.json + fold_<k>/ ensembles; the detector is --detectors[0] "
+        "(trained on all 14 training cities) and calibration, thresholds, verifier and policy are fitted on "
+        "out-of-fold predictions for all 14 cities",
+    )
+    ap.add_argument(
+        "--verifier-dir", default=None, help="where to write the verifier (default models/s2_object_verifier)"
+    )
     a = ap.parse_args()
     torch.set_num_threads(a.threads)
     global DEVICE
     DEVICE = a.device
     models_dir, out_dir = pathlib.Path(a.models), pathlib.Path(a.out)
-    _, val = split_train_val(load_oscd(a.data, "train"))
     test = load_oscd(a.data, "test")
-    assert {p.name for p in val} == set(OSCD_VAL_CITIES)
-    print(f"val={[p.name for p in val]} test={[p.name for p in test]}", flush=True)
+    fold_of = {}
+    if a.cv_dir:
+        # ---------------- 1a. cross-validation: every training city is predicted by a model that never saw it
+        cv_dir = pathlib.Path(a.cv_dir)
+        folds = json.loads((cv_dir / "folds.json").read_text())["folds"]
+        val = load_oscd(a.data, "train")
+        assert sorted(c for f in folds for c in f) == sorted(p.name for p in val), "folds must cover all cities"
+        fold_ens = [load_ensemble(cv_dir / f"fold_{k}", DEVICE) for k in range(len(folds))]
+        for k, f in enumerate(folds):
+            for c in f:
+                fold_of[c] = fold_ens[k]
+                assert c in fold_ens[k].card["training"]["excluded_cities"], f"fold {k} model saw {c}"
+        detector = a.detectors[0]
+        assert not json.loads((models_dir / detector / "card.json").read_text())["training"]["early_stopping"]
+        R = Runner(models_dir, detector, (), baselines=False)
+        from train_change_models import fit_platt
 
-    # ---------------- 1. validation: detector, thresholds, verifier, policy, candidate pool
-    detector, det_scores = select_detector(models_dir, a.detectors, val)
-    print("detector selection (validation pixel F1):", det_scores, "->", detector, flush=True)
-    R = Runner(models_dir, detector, a.compare)
+        oof = [R.run(p.image1, p.image2, True, ens=fold_of[p.name])["terramind_ensemble"]["logits"] for p in val]
+        T, bias, nll0, nll1 = fit_platt([[lg[m] for lg in oof] for m in range(oof[0].shape[0])], val)
+        for e in [*fold_ens, R.ens]:
+            e.temperature, e.bias = T, bias
+        card_p = models_dir / detector / "card.json"
+        card = json.loads(card_p.read_text())
+        card.update(temperature=T, bias=bias)
+        card["calibration"] = {
+            "method": "Platt (T, b) on out-of-fold ensemble predictions, all 14 OSCD training cities",
+            "folds": folds,
+            "oof_nll_before": nll0,
+            "oof_nll_after": nll1,
+        }
+        card_p.write_text(json.dumps(card, indent=2))
+        det_scores = {"protocol": f"cv-{len(folds)}fold", "platt": [T, bias], "oof_nll": [nll0, nll1]}
+        print(f"cross-validation: {len(folds)} folds, Platt T={T:.3f} b={bias:.3f} NLL {nll0:.4f} -> {nll1:.4f}")
+    else:
+        _, val = split_train_val(load_oscd(a.data, "train"))
+        assert {p.name for p in val} == set(OSCD_VAL_CITIES)
+        # ---------------- 1. validation: detector, thresholds, verifier, policy, candidate pool
+        detector, det_scores = select_detector(models_dir, a.detectors, val)
+        print("detector selection (validation pixel F1):", det_scores, "->", detector, flush=True)
+        R = Runner(models_dir, detector, a.compare)
+    print(f"val={[p.name for p in val]} test={[p.name for p in test]}", flush=True)
     vruns = []
     for i, p in enumerate(val):
         for cond, seed in VAL_AUG:
-            vruns.append((i, cond, R.run(p.image1, degrade(p.image2, cond, seed=seed + 100 * i), True), p.mask))
+            img_b = degrade(p.image2, cond, seed=seed + 100 * i)
+            vruns.append((i, cond, R.run(p.image1, img_b, True, ens=fold_of.get(p.name)), p.mask))
     clean = [(o, gt) for _, c, o, gt in vruns if c == "none"]
     vmasks = [gt.astype(bool) for _, gt in clean]
-    prob_methods = list(R.singles) + list(R.compare) + ["fc_siam_diff_single", "terramind_ensemble"]
+    prob_methods = list(R.singles) + list(R.compare)
+    prob_methods += ["fc_siam_diff_single"] if R.fcsd_member0 is not None else []
+    prob_methods += ["terramind_ensemble"]
     thr = {name: best_threshold([o[name]["prob"] for o, _ in clean], vmasks) for name in prob_methods}
     print("val thresholds:", thr, flush=True)
     det_thr = thr["terramind_ensemble"][0]
@@ -423,14 +475,15 @@ def main():
         print("  coef:", dict(zip(v.features, np.round(v.coef, 3))), flush=True)
     chosen = max(fitted, key=lambda k: fitted[k][3]["best_f05"])
     print("product candidate pool (validation F0.5):", chosen, flush=True)
-    vdir = models_dir / "s2_object_verifier"
+    vdir = pathlib.Path(a.verifier_dir) if a.verifier_dir else models_dir / "s2_object_verifier"
     vdir.mkdir(parents=True, exist_ok=True)
     verifier, policy, sweep, diag = fitted[chosen]
     verifier.meta = {
         "detection_threshold": det_thr,
         "policy": policy,
         "candidate_pool": chosen,
-        "fit_on": OSCD_VAL_CITIES,
+        "fit_on": [p.name for p in val],
+        "protocol": "cross-validation (out-of-fold predictions)" if a.cv_dir else "3 validation cities",
         "fit_conditions": "clean + 3x clouds_train (training-only synthetic cloud/shadow generator) per city",
         **diag,
         "object_truth_overlap": OVERLAP,
@@ -438,7 +491,7 @@ def main():
         "policy_sweep_val": {str(k): v for k, v in sweep.items()},
         "pool_comparison_val": {k: v[3] for k, v in fitted.items()},
         "selection": "tau_supported maximises F0.5 of the full policy decision on leave-one-city-out cross-fitted "
-        "verifier probabilities (validation cities); tau_reject = 5th percentile of true objects; pool = higher F0.5",
+        "verifier probabilities (fit cities); tau_reject = 5th percentile of true objects; pool = higher F0.5",
         "change_model": R.ens.name,
         "change_model_version": R.ens.version_id,
         "detector_selection_val": det_scores,
@@ -614,7 +667,8 @@ def main():
         w.writerows(obj_rows)
     meta = {
         "created": datetime.now(UTC).isoformat(),
-        "val_cities": OSCD_VAL_CITIES,
+        "val_cities": [p.name for p in val],
+        "protocol": "cv" if a.cv_dir else "val3",
         "test_cities": [p.name for p in test],
         "val_thresholds": thr,
         "detection_threshold": det_thr,

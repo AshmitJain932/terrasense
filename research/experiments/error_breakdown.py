@@ -33,7 +33,7 @@ def main(path=ROOT / "research" / "benchmark_objects.csv"):
 
     rows = list(csv.DictReader(open(path)))
     # Only the product's candidate pool (chosen on validation); the file holds both pools.
-    meta = json.loads((ROOT / "research" / "benchmark_results.json").read_text())["meta"]
+    meta = json.loads((pathlib.Path(path).parent / "benchmark_results.json").read_text())["meta"]  # same run
     pool = meta.get("candidate_pool")
     if pool and rows and "pool" in rows[0]:
         rows = [r for r in rows if r["pool"] == pool]

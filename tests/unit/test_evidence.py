@@ -9,6 +9,7 @@ from terramind.ai.evidence import (
     alternative_explanations,
     assess,
     evidence_quality,
+    resolution_limit_reason,
     spectral_category,
 )
 
@@ -128,3 +129,34 @@ def test_abstention_names_the_limiting_factors():
     assert len(out) == 2
     assert "co-registration" in out[0] and "sun elevation differs by 16 deg" in out[1]
     assert quality_limiting_factors({"clear_in_both_dates": 1.0, "registration_factor": 1.0}) == []
+
+
+def _cloudy_object(heuristic: bool):
+    """An object 25% covered by mask-flagged cloud in the after image, with a provider or heuristic mask."""
+    ma = masks(cloud=(slice(5, 15), slice(5, 7)))
+    mb = masks()
+    if heuristic:
+        ma["_method"] = mb["_method"] = "heuristic"
+    reg = {"reliable": True, "residual_px": 0.1}
+    eq = evidence_quality(OBJ, mb, ma, reg, 2.0)
+    eq = {**eq, "level": "high"}  # isolate the alternative-explanation rule from the evidence-quality rule
+    return eq, alternative_explanations(FEAT, eq, D1, D2, PolicyConfig())
+
+
+def test_provider_cloud_mask_can_reject():
+    eq, alts = _cloudy_object(heuristic=False)
+    cloud = next(a for a in alts if a["code"] == "cloud_or_shadow")
+    assert cloud["can_reject"] and cloud["strength"] >= PolicyConfig().alt_explanation_strength
+    assert assess(0.8, eq, alts, None, None, PolicyConfig())[0] == "likely_false_positive"
+
+
+def test_heuristic_cloud_mask_cannot_reject_on_its_own():
+    eq, alts = _cloudy_object(heuristic=True)
+    cloud = next(a for a in alts if a["code"] == "cloud_or_shadow")
+    assert not cloud["can_reject"] and "heuristic mask" in cloud["evidence"]
+    assert assess(0.8, eq, alts, None, None, PolicyConfig())[0] == "supported"
+
+
+def test_resolution_limit_reason():
+    assert resolution_limit_reason(19, 10.0).startswith("small object (19 pixels, 0.19 ha at 10 m)")
+    assert resolution_limit_reason(20, 10.0) is None

@@ -30,7 +30,14 @@ from sqlalchemy.orm import Session
 from .. import __version__
 from ..ai.change import candidate_objects
 from ..ai.data import S2_MODEL_BANDS, normalise_pair
-from ..ai.evidence import PolicyConfig, alternative_explanations, assess, evidence_quality, spectral_category
+from ..ai.evidence import (
+    PolicyConfig,
+    alternative_explanations,
+    assess,
+    evidence_quality,
+    resolution_limit_reason,
+    spectral_category,
+)
 from ..ai.inference import ChangeEnsemble, load_ensemble, sha256_file
 from ..ai.sar import log_ratio_db, sar_object_evidence
 from ..ai.temporal import object_temporal_evidence
@@ -351,6 +358,9 @@ def run_analysis(db: Session, analysis: Analysis, progress=None) -> dict:
             )
         alts = alternative_explanations(f, eq, before.acquired_at, after.acquired_at, cfg, tev, platforms)
         status, reasons = assess(float(mc), eq, alts, tev, sev, cfg)
+        small = resolution_limit_reason(int(f["area_px"]), float(grid.res))
+        if small:
+            reasons = [*reasons, small]
         if f.get("cva_only"):
             reasons = [
                 *reasons,

@@ -41,14 +41,23 @@ def main(path=ROOT / "research" / "benchmark_results.json"):
     out = []
     p = out.append
     p(f"_Generated from `{pathlib.Path(path).name}` (created {meta['created'][:19]}Z)._\n")
-    if meta.get("detector"):
+    cv = meta.get("protocol") == "cv"
+    if meta.get("detector") and cv:
+        d = meta["detector_selection_val"]
+        p(
+            f"Detector: `{meta['detector']}`, fixed by the cross-validation protocol ({d['protocol']}; Platt T, b = "
+            f"{d['platt'][0]:.3f}, {d['platt'][1]:.3f} on out-of-fold predictions). Product candidate pool: "
+            f"`{meta.get('candidate_pool')}`.\n"
+        )
+    elif meta.get("detector"):
         sel = ", ".join(f"{k} {v['val_pixel_f1']:.3f}" for k, v in meta.get("detector_selection_val", {}).items())
         p(
             f"Detector: `{meta['detector']}` (validation pixel F1: {sel}). Product candidate pool: "
             f"`{meta.get('candidate_pool')}`.\n"
         )
+    fit = "Fitted on out-of-fold predictions for" if cv else "Validation cities:"
     p(
-        f"Validation cities: {', '.join(meta['val_cities'])}. Test cities: {len(meta['test_cities'])}. "
+        f"{fit} {', '.join(meta['val_cities'])}. Test cities: {len(meta['test_cities'])}. "
         f"Detection threshold {meta['detection_threshold']}; policy tau_supported {meta['policy']['tau_supported']}, "
         f"tau_reject {meta['policy']['tau_reject']}; object match IoU-overlap >= {meta['object_truth_overlap']}; "
         f"min object {meta['min_object_pixels']} px.\n"

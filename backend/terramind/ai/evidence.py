@@ -15,6 +15,8 @@ from datetime import datetime
 import numpy as np
 
 ABSTAIN_TEXT = "Insufficient evidence for a reliable conclusion."
+# Objects smaller than this (in analysis-grid pixels; 0.2 ha at 10 m) are near the sensor's resolution limit.
+RESOLUTION_LIMIT_PX = 20
 
 
 @dataclass
@@ -86,6 +88,7 @@ def evidence_quality(
             "sun_elevation_difference_deg": None if sun_elev_diff is None else round(sun_elev_diff, 2),
             "illumination_factor": illum_factor,
             "mask_method_factor": mask_factor,
+            "mask_heuristic": mask_factor < 1.0,
         },
     }
 
@@ -122,11 +125,16 @@ def alternative_explanations(
     b = eq["breakdown"]
     cont = max(b["cloud_before"] + b["shadow_before"], b["cloud_after"] + b["shadow_after"])
     if cont >= 0.05:
+        # A heuristic mask also flags bright new surfaces (concrete, bare soil) as cloud, so on its own it may lower
+        # confidence (via evidence quality) but not reject a change. Provider masks (e.g. Sentinel-2 SCL) can.
+        heuristic = bool(b.get("mask_heuristic", b.get("mask_method_factor", 1.0) < 1.0))
         alts.append(
             {
                 "code": "cloud_or_shadow",
                 "strength": round(min(1.0, cont / max(cfg.cloud_contamination, 1e-6) * 0.7), 3),
-                "evidence": f"{cont:.0%} of object pixels are cloud/shadow-masked in at least one date",
+                "evidence": f"{cont:.0%} of object pixels are cloud/shadow-masked in at least one date"
+                + (" (heuristic mask; bright new surfaces can be mis-flagged as cloud)" if heuristic else ""),
+                "can_reject": not heuristic,
             }
         )
     if f["edge_frac"] > 0.35 and (
@@ -200,6 +208,16 @@ def alternative_explanations(
     return sorted(alts, key=lambda x: -x["strength"])
 
 
+def resolution_limit_reason(area_px: int, res_m: float) -> str | None:
+    """A caution for objects near the resolution limit (it informs the analyst; it does not change the decision)."""
+    if area_px >= RESOLUTION_LIMIT_PX:
+        return None
+    return (
+        f"small object ({area_px} pixels, {area_px * res_m**2 / 10_000:.2f} ha at {res_m:g} m): near the resolution "
+        "limit, where detections are less reliable"
+    )
+
+
 def quality_limiting_factors(b: dict) -> list[str]:
     """Plain-language list of what lowered the evidence-quality score (the factors in evidence_quality())."""
     out = []
@@ -232,7 +250,13 @@ def assess(
         reasons += [ABSTAIN_TEXT, f"evidence quality is {eq['level']} ({eq['score']:.2f})"]
         reasons += quality_limiting_factors(eq.get("breakdown") or {})
         return "insufficient_evidence", reasons
-    strong = [a for a in alts if a["strength"] >= cfg.alt_explanation_strength and a["code"] != "sensor_difference"]
+    strong = [
+        a
+        for a in alts
+        if a["strength"] >= cfg.alt_explanation_strength
+        and a["code"] != "sensor_difference"
+        and a.get("can_reject", True)
+    ]
     t_status = (temporal or {}).get("status")
     if t_status == "transient":
         reasons.append("later observations show the area returned to its pre-change state (transient)")
