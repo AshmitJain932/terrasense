@@ -162,8 +162,10 @@ unreachable, the demo stops and says which data is missing. It never fabricates 
 POSTGRES_PASSWORD=$(python -c "import secrets;print(secrets.token_urlsafe(24))") TERRAMIND_SECRET_KEY=$(python -c "import secrets;print(secrets.token_urlsafe(48))") docker compose up --build
 ```
 
-The Docker files were written but **not built or run in the development sandbox**, which had no Docker daemon.
-Treat them as untested until CI builds them.
+CI (`.github/workflows/ci.yml`) builds the image on every push, starts it with PostGIS, checks `/api/health`
+and loads the change models. Its first run found two real problems, now fixed: the image could not start (a
+missing system library for rasterio), and two dependencies had known advisories. The compose file has not been
+used for a production deployment.
 
 ## Tests
 
