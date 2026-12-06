@@ -43,6 +43,7 @@ jobs:
       - name: Install (CPU PyTorch, then the backend)
         run: |
           pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2" "torchvision>=0.17"
+          pip install --upgrade "setuptools>=84.1.0"
           pip install -e "backend[dev]"
       - name: Lint and format
         run: |
@@ -66,6 +67,7 @@ jobs:
           python-version: "3.13"
       - run: |
           pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2" "torchvision>=0.17"
+          pip install --upgrade "setuptools>=84.1.0"
           pip install "./backend[dev]"
           pip-audit --skip-editable
       - run: cd frontend && npm audit --omit=dev --audit-level=high

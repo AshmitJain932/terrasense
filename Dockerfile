@@ -11,8 +11,12 @@ FROM python:3.13-slim AS app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
     TERRAMIND_STORAGE_DIR=/data/storage TERRAMIND_MODELS_DIR=/app/models TERRAMIND_FRONTEND_DIST=/app/frontend/dist
 WORKDIR /app
+# rasterio's bundled GDAL links against the system expat, which the slim image does not ship.
+RUN apt-get update && apt-get install -y --no-install-recommends libexpat1 && rm -rf /var/lib/apt/lists/*
 # CPU-only PyTorch wheel; the remaining geospatial stack ships manylinux wheels with GDAL/PROJ bundled.
 RUN pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2" "torchvision>=0.17"
+# Security floors (pip-audit): the PyTorch index and the base image ship older versions with known advisories.
+RUN pip install --upgrade "filelock>=4.3.0" "setuptools>=84.1.0"
 COPY backend/pyproject.toml backend/
 COPY backend/terramind backend/terramind
 RUN pip install "./backend[llm]"
