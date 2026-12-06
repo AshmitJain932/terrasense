@@ -1,0 +1,77 @@
+{
+ "commit": "923613d6dfd0a0f93d38cfa6dab9e921d4d3761c",
+ "smoke": false,
+ "detector": "s2_siam_resnet18_ssl4eo_ens",
+ "jobs": {
+  "s2_fc_ef": [
+   "--arch",
+   "fc_ef",
+   "--seeds",
+   "0",
+   "--iters",
+   "2500"
+  ],
+  "s2_bit_lite": [
+   "--arch",
+   "bit_lite",
+   "--seeds",
+   "0",
+   "--iters",
+   "2500"
+  ],
+  "s2_fc_siam_diff_ens": [
+   "--arch",
+   "fc_siam_diff",
+   "--seeds",
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "--iters",
+   "2500"
+  ],
+  "s2_siam_resnet18_scratch": [
+   "--arch",
+   "siam_resnet18",
+   "--seeds",
+   "0",
+   "--iters",
+   "2500",
+   "--lr",
+   "1e-3"
+  ],
+  "s2_siam_resnet18_ssl4eo_ens": [
+   "--arch",
+   "siam_resnet18",
+   "--seeds",
+   "0",
+   "1",
+   "2",
+   "--iters",
+   "2500",
+   "--lr",
+   "1e-3",
+   "--pretrained",
+   "/content/terrasense/data_cache/pretrained/resnet18_sentinel2_all_moco.pth"
+  ],
+  "s2_siam_resnet50_ssl4eo_ens": [
+   "--arch",
+   "siam_resnet50",
+   "--seeds",
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "--iters",
+   "5000",
+   "--lr",
+   "1e-3",
+   "--batch",
+   "16",
+   "--pretrained",
+   "/content/terrasense/data_cache/pretrained/resnet50_sentinel2_all_moco.pth"
+  ]
+ }
+}

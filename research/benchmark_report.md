@@ -1,4 +1,4 @@
-# Benchmark report: TerraMind Verify on OSCD (Experiments 1, 4, 5, 6)
+# Benchmark report: TerraMind Verify on OSCD (Experiments 1, 4, 5, 6, 7)
 
 **Bottom line.**
 - **What improved.** On the 10 OSCD test cities, TerraMind Verify now claims changes with **object precision
@@ -13,8 +13,11 @@
   0.364). Claim precision is 0.743 (previously 0.586).
 - **Classical candidates.** Adding classical CVA candidates to recover missed cities was tested. It **lowered**
   precision and was not adopted, as the validation rule predicted.
+- **GPU re-run (Experiment 7).** A larger ResNet-50 detector lost to ResNet-18 on validation and test. Retraining
+  everything reproduced Verify's precision (0.854) and false-positive rate (0.17 per km²) closely. Single-model scores
+  did not reproduce, so one earlier ablation claim is withdrawn.
 
-All numbers come from one run of `research/experiments/run_benchmarks.py`:
+Except for Experiment 7, all numbers come from one run of `research/experiments/run_benchmarks.py`:
 - created 2026-12-06 17:53 UTC, on top of commit `0a18bba` plus the changes described in `docs/DECISIONS.md` D16–D17;
 - data manifest sha256 `ee482cc8…`;
 - detector version `334be14e05fa167c`;
@@ -71,10 +74,10 @@ How to read this:
 - **The detector change is the main improvement.**
   - The pretrained ensemble beats the previous detector on every measure except GT objects found: pixel F1 0.330
     vs 0.227, precision 0.599 vs 0.425, FP per km² 0.67 vs 1.35.
-  - Most of that gain comes from the **architecture**. The same network without pretraining (1 seed) already
-    reaches F1 0.301 and precision 0.538.
-  - Pretraining adds a further, smaller step, which this experiment cannot cleanly separate from ensembling (1
-    control member vs 3). On validation, the control scored 0.345 against 0.430 for the pretrained ensemble.
+  - *Corrected after the GPU re-run (Experiment 7):* this run's no-pretraining control (1 seed) reached F1 0.301,
+    which suggested that most of the gain came from the architecture. Retrained with the same recipe, the same
+    control reached only 0.172 on test. Single-seed test results vary too much to split the gain between
+    architecture, pretraining and ensembling.
 - **Verify vs its own detector.** Verify claims 328 of 514 candidates: precision rises from 0.599 to 0.838 and FP
   per km² falls from 0.67 to 0.17. This is the most robust result in the table: the FP interval [0.09, 0.25] does
   not overlap the previous release's [0.31, 1.03].
@@ -220,8 +223,52 @@ The other generalisation result is in `exp3_cross_sensor.md` (Bolivia, out of di
 - the pipeline disables a verifier that was fitted for a different change model.
 
 **Not tested:**
-- bit-exact reproducibility of training across machines;
-- re-running the benchmark on another machine.
+- bit-exact reproducibility of training across machines. An independent retraining on a GPU is reported in
+  Experiment 7: ensembles and Verify reproduced closely, single models did not.
+
+### Experiment 7: independent GPU re-run and a ResNet-50 candidate (Colab)
+
+**What was run:** `notebooks/colab_train_detector.ipynb` at commit `923613d`, on a Colab GPU (CUDA, mixed precision).
+- It retrained every model from scratch with the committed recipes.
+- It added a candidate: a Siamese ResNet-50 with SSL4EO-S12 weights, ×5 seeds, 5000 iterations.
+- It re-ran the unchanged benchmark.
+
+Outputs are in `research/runs/colab_r50/`, with cards, training logs, tables and `RUN_INFO.json`. The weights are not
+committed. **The product is unchanged:** it keeps the CPU-trained ResNet-18 ensemble and the results above.
+
+**1. The ResNet-50 candidate lost, on validation and on test.**
+
+| Detector candidate | Validation pixel F1 | Test pixel F1 [95% CI] | Object precision | FP / km² |
+|---|---|---|---|---|
+| FC-Siam-diff ×5 | 0.272 | 0.226 [0.081, 0.401] | 0.432 | 1.33 |
+| **Siam-ResNet18, SSL4EO ×3 (selected)** | **0.413** | **0.304** [0.173, 0.448] | **0.593** | 0.75 |
+| Siam-ResNet50, SSL4EO ×5 | 0.334 | 0.219 [0.148, 0.326] | 0.544 | 0.74 |
+
+- The pre-registered rule picked ResNet-18, and test agrees.
+- ResNet-50's members peaked late (best iteration 4500–5000 for 4 of 5) and varied widely (validation F1
+  0.233–0.329). It may still have been under-trained, or poorly tuned at an encoder learning rate of 0.1 × 1e-3. We
+  did not tune it further: with 3 validation cities, tuning until a model wins would overfit validation.
+
+**2. Ensembles and Verify reproduced; single models did not.**
+
+| Clean test | CPU run (main tables) | GPU re-run |
+|---|---|---|
+| Selected detector, pixel F1 / object precision | 0.330 / 0.599 | 0.304 / 0.593 |
+| **Verify**: object precision / FP per km² / GT objects found | 0.838 / 0.17 / 0.335 | 0.854 / 0.17 / 0.350 |
+| FC-Siam-diff ×5, pixel F1 | 0.227 | 0.226 |
+| *Single models*, pixel F1: Siam-ResNet18 no pretraining / BIT-lite / FC-Siam-diff ×1 | 0.301 / 0.161 / 0.208 | 0.172 / 0.353 / 0.302 |
+
+- Verify's precision gain is the most stable result in this report: it reproduced within 0.02 under retraining.
+- Single-model test scores moved by up to 0.19 although their validation scores barely moved (the no-pretraining
+  control: 0.345 and 0.352).
+- In this run, a single BIT-lite member beat the selected detector on test pixel F1 (0.353 vs 0.304), with lower
+  object precision (0.506) and its validation F1 was lower (0.322). The intervals overlap heavily. This shows
+  validation's limited power to rank models on 3 cities, not a better model.
+- **Correction:** Experiment 1 originally credited most of the detector gain to the architecture, based on a single
+  no-pretraining seed (0.301). That seed is not reproducible (0.172 here), so the claim is withdrawn.
+
+**Cost:** about 9 minutes per ResNet-50 member and 2.7 per ResNet-18 member on the Colab GPU; 74 minutes of
+training in all, from the cards. The benchmark's own run time was not logged.
 
 ## 3. Limitations of this benchmark
 
@@ -233,8 +280,8 @@ The other generalisation result is in `exp3_cross_sensor.md` (Bolivia, out of di
 4. **OSCD has no dates or provider cloud masks, and is L1C.** The pretrained encoder also saw L1C. The product runs
    on L2A, a domain shift this benchmark does not measure.
 5. **The degradations are synthetic.** Both cloud generators are simple, even though they differ from each other.
-6. **The pretraining ablation is a single seed** without a matching single pretrained member, so the share of the
-   gain owed to pretraining is indicative only.
+6. **Single models are not reproducible enough to compare.** In the GPU re-run (Experiment 7), single-member test
+   pixel F1 moved by up to 0.19 under the same recipe. Only ensemble-level comparisons should be read as evidence.
 7. **Licences.** The pretrained encoder weights are CC-BY-4.0 (attribution in the model card and README). The
    fine-tuned weights are also derived from OSCD, whose licence restricts them to research use; they are not
    committed.

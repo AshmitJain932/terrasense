@@ -1,0 +1,81 @@
+{
+  "name": "s2_bit_lite",
+  "arch": "bit_lite",
+  "bands": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B8A",
+    "B11",
+    "B12"
+  ],
+  "members": [
+    "member_0.pt"
+  ],
+  "member_sha256": [
+    "bd3270f244d35a54c6c1b40a563271927b4fc047e483eb5f0beb390d9f1dae26"
+  ],
+  "temperature": 2.5878455957899256,
+  "bias": -2.0478672409790777,
+  "params_per_member": 199845,
+  "training": {
+    "dataset": "OSCD (Daudt et al. 2018), HF mirror blanchon/OSCD_MSI",
+    "processing_level": "L1C",
+    "train_cities": [
+      "train_00",
+      "train_01",
+      "train_03",
+      "train_04",
+      "train_05",
+      "train_06",
+      "train_08",
+      "train_09",
+      "train_10",
+      "train_12",
+      "train_13"
+    ],
+    "extra_training_pairs": [],
+    "device": "cuda",
+    "mixed_precision": true,
+    "val_cities": [
+      "train_02",
+      "train_07",
+      "train_11"
+    ],
+    "test_cities": "OSCD official test split (10 cities), untouched during training",
+    "iters": 2500,
+    "batch": 12,
+    "patch": 96,
+    "lr": 0.002,
+    "optimizer": "AdamW+OneCycle",
+    "loss": "BCE + 0.5*Dice",
+    "augmentation": "rot90, flip, date swap, 50% change-centred crops",
+    "normalisation": "joint per-pair per-band median/IQR (terramind.ai.data.normalise_pair)",
+    "pretrained_encoder": null,
+    "members": [
+      {
+        "seed": 0,
+        "best_val_f1": 0.3035604004193776,
+        "best_iter": 1000,
+        "train_seconds": 172.17002272605896
+      }
+    ],
+    "torch": "2.14.1+cu130",
+    "python": "3.13.16"
+  },
+  "calibration": {
+    "method": "Platt (T, b) on ensemble mean, validation cities",
+    "val_nll_before": 0.13893067629842767,
+    "val_nll_after": 0.07755065769993982
+  },
+  "limitations": [
+    "Trained on 11 OSCD cities of urban change; not validated for floods, fires or crops.",
+    "Trained on L1C top-of-atmosphere reflectance; L2A input is a domain shift.",
+    "10 m resolution: changes narrower than ~20 m are often undetectable.",
+    "OSCD licence restricts use to research; commercial use requires separate training data."
+  ]
+}

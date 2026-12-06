@@ -184,7 +184,7 @@ run without weights. The double is declared as such in the test code.
 | Document | Content |
 |---|---|
 | `docs/COMPETITIVE_ANALYSIS.md`, `RESEARCH_GAP_ANALYSIS.md`, `PRODUCT_DIFFERENTIATION.md`, `TECHNICAL_FEASIBILITY.md` | Phase 0 research |
-| `research/benchmark_report.md`, `research/benchmark_results.csv`, `research/error_analysis.md` | Experiments 1, 4, 5 and 6 on OSCD: classical baseline vs FC-EF vs BIT-lite vs ensemble vs TerraMind Verify, clean and degraded |
+| `research/benchmark_report.md`, `research/benchmark_results.csv`, `research/error_analysis.md` | Experiments 1, 4, 5, 6 and 7 on OSCD: classical baseline vs FC-EF vs BIT-lite vs ensemble vs TerraMind Verify, clean and degraded; GPU re-run in `research/runs/colab_r50/` |
 | `research/exp2_temporal_persistence.md` | Experiment 2: persistence checks on real S2 time series (semi-synthetic perturbations) |
 | `research/exp3_cross_sensor.md` | Experiment 3: S1 vs S2 water corroboration on Sen1Floods11 (test + Bolivia OOD) |
 | `research/cloud_mask_eval.json` | Heuristic cloud mask vs Sen2Cor SCL on 18 real scenes |
@@ -211,6 +211,8 @@ run without weights. The double is declared as such in the test code.
   - the redesigned verifier no longer inverts under cloud (AUC 0.79), but it is poorly calibrated on clean imagery
     and changes no decision, because policy thresholds still cannot be learned from 3 validation cities;
   - adding classical CVA candidates for missed cities lowered precision overall and was not adopted;
+  - a larger ResNet-50 detector, trained on a Colab GPU, lost to the ResNet-18 one on validation and test. The same
+    GPU run reproduced Verify's results closely, but single-model scores varied by up to 0.19 between runs;
   - Platt calibration again worsened pixel ECE;
   - one bright, arid test city is still largely missed (F1 0.11).
 

@@ -209,8 +209,9 @@ consequences, including what the decision costs.
   - Pixel F1 0.330 (previously 0.259 in the earlier run), object precision 0.599, FP 0.67 per km²; test_07 F1
     0.111 (previously 0.014).
   - Verify on top: precision 0.838, FP 0.17 per km².
-  - A no-pretraining control of the same architecture reached 0.301, so most of the gain is the architecture.
-    Pretraining adds a smaller step that the single-seed control cannot cleanly separate from ensembling.
+  - A no-pretraining control of the same architecture reached 0.301, which first suggested that most of the gain
+    came from the architecture. *Withdrawn after D18:* retrained on a GPU, the same control reached 0.172, so
+    single-seed results cannot split the gain.
 - **Not done (needs a GPU):** larger-scale training on more diverse labelled data, and self-supervised pretraining on
   the product's own L2A domain.
 
@@ -230,4 +231,11 @@ consequences, including what the decision costs.
     check.
   - Downloads are pinned by SHA-256. The public repository is cloned without credentials. Results and weights are
     offered as downloads (Drive and a `colab/<run>` results branch are opt-in). Weights are never pushed to git.
-- **Result:** none yet. The notebook was smoke-tested end to end on CPU (tiny runs); no GPU numbers exist.
+- **Result (Colab GPU run, `research/runs/colab_r50/`):**
+  - ResNet-50 ×5 lost: validation pixel F1 0.334 vs 0.413 for ResNet-18 ×3; test 0.219 vs 0.304. The product
+    detector is unchanged.
+  - Retrained with the same recipes, ensembles and Verify reproduced closely: Verify precision 0.854, FP 0.17 per
+    km². Single models did not reproduce: test pixel F1 moved by up to 0.19.
+  - Consequence: compare ensembles only. Single-seed ablations are not evidence.
+  - Not pursued: tuning ResNet-50 until it wins. With 3 validation cities, that would overfit validation. A larger
+    backbone should be revisited together with more training data and a larger validation set.

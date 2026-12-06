@@ -1,0 +1,14 @@
+train cities=['train_00', 'train_01', 'train_03', 'train_04', 'train_05', 'train_06', 'train_08', 'train_09', 'train_10', 'train_12', 'train_13'] (+0 extra pairs) val cities=['train_02', 'train_07', 'train_11']
+device=cuda amp=True
+  [fc_ef seed=0] it=250 loss=0.6604 val_f1=0.2241 (17s)
+  [fc_ef seed=0] it=500 loss=0.5232 val_f1=0.1934 (31s)
+  [fc_ef seed=0] it=750 loss=0.7120 val_f1=0.2084 (47s)
+  [fc_ef seed=0] it=1000 loss=0.5629 val_f1=0.2328 (61s)
+  [fc_ef seed=0] it=1250 loss=0.5903 val_f1=0.2243 (75s)
+  [fc_ef seed=0] it=1500 loss=0.5413 val_f1=0.1906 (90s)
+  [fc_ef seed=0] it=1750 loss=0.5461 val_f1=0.2543 (104s)
+  [fc_ef seed=0] it=2000 loss=0.5440 val_f1=0.2003 (119s)
+  [fc_ef seed=0] it=2250 loss=0.6038 val_f1=0.2136 (133s)
+  [fc_ef seed=0] it=2500 loss=0.6053 val_f1=0.2080 (148s)
+Platt calibration on validation cities: T=1.6746 b=-2.2306 NLL 0.1451 -> 0.0831
+done

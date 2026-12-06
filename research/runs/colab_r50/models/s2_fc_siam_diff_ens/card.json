@@ -1,0 +1,113 @@
+{
+  "name": "s2_fc_siam_diff_ens",
+  "arch": "fc_siam_diff",
+  "bands": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B8A",
+    "B11",
+    "B12"
+  ],
+  "members": [
+    "member_0.pt",
+    "member_1.pt",
+    "member_2.pt",
+    "member_3.pt",
+    "member_4.pt"
+  ],
+  "member_sha256": [
+    "400ddd4d87f044ab1759e49db588c41c8ed26f3cc4ee7e407d581885ba326fd9",
+    "92ec1c8b8ba681ae2c78c2cd3b1fcc8d88e4044ff84a966506469b9d5171d265",
+    "d733e612f62f0bc5c564f9555c5a6b8bb51f170c985a36555616f16425e25a9b",
+    "5338264daf4828efa40a17d8e13cf82b2efeae44d8f093b2993842be411d39d7",
+    "478fa7eb8bef2ec7cebfaa02f4bbc4c344657b07cc79f47b2540426b002ea97b"
+  ],
+  "temperature": 1.3286929630766742,
+  "bias": -1.8036860474958138,
+  "params_per_member": 972449,
+  "training": {
+    "dataset": "OSCD (Daudt et al. 2018), HF mirror blanchon/OSCD_MSI",
+    "processing_level": "L1C",
+    "train_cities": [
+      "train_00",
+      "train_01",
+      "train_03",
+      "train_04",
+      "train_05",
+      "train_06",
+      "train_08",
+      "train_09",
+      "train_10",
+      "train_12",
+      "train_13"
+    ],
+    "extra_training_pairs": [],
+    "device": "cuda",
+    "mixed_precision": true,
+    "val_cities": [
+      "train_02",
+      "train_07",
+      "train_11"
+    ],
+    "test_cities": "OSCD official test split (10 cities), untouched during training",
+    "iters": 2500,
+    "batch": 12,
+    "patch": 96,
+    "lr": 0.002,
+    "optimizer": "AdamW+OneCycle",
+    "loss": "BCE + 0.5*Dice",
+    "augmentation": "rot90, flip, date swap, 50% change-centred crops",
+    "normalisation": "joint per-pair per-band median/IQR (terramind.ai.data.normalise_pair)",
+    "pretrained_encoder": null,
+    "members": [
+      {
+        "seed": 0,
+        "best_val_f1": 0.2395853066285498,
+        "best_iter": 1250,
+        "train_seconds": 157.16845417022705
+      },
+      {
+        "seed": 1,
+        "best_val_f1": 0.26592171339253057,
+        "best_iter": 1000,
+        "train_seconds": 155.54304146766663
+      },
+      {
+        "seed": 2,
+        "best_val_f1": 0.24854230296299237,
+        "best_iter": 1000,
+        "train_seconds": 154.91938948631287
+      },
+      {
+        "seed": 3,
+        "best_val_f1": 0.2650918157497224,
+        "best_iter": 500,
+        "train_seconds": 153.1608293056488
+      },
+      {
+        "seed": 4,
+        "best_val_f1": 0.21497433329159882,
+        "best_iter": 250,
+        "train_seconds": 156.93716526031494
+      }
+    ],
+    "torch": "2.14.1+cu130",
+    "python": "3.13.16"
+  },
+  "calibration": {
+    "method": "Platt (T, b) on ensemble mean, validation cities",
+    "val_nll_before": 0.11324959167078942,
+    "val_nll_after": 0.08410571389491758
+  },
+  "limitations": [
+    "Trained on 11 OSCD cities of urban change; not validated for floods, fires or crops.",
+    "Trained on L1C top-of-atmosphere reflectance; L2A input is a domain shift.",
+    "10 m resolution: changes narrower than ~20 m are often undetectable.",
+    "OSCD licence restricts use to research; commercial use requires separate training data."
+  ]
+}
