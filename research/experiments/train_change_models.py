@@ -54,12 +54,23 @@ def evaluate(model, val_norm, val_pairs):
     return prf(sum_confusions(cs)), logits
 
 
-def train_one(arch, seed, train_pairs, train_norm, val_pairs, val_norm, iters, batch, patch, lr, log):
+def train_one(arch, seed, train_pairs, train_norm, val_pairs, val_norm, iters, batch, patch, lr, log, pretrained=None):
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     model = build_model(arch, len(S2_MODEL_BANDS))
-    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
-    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=lr, total_steps=iters, pct_start=0.1)
+    if pretrained:
+        # Pretrained encoder: 10x lower learning rate than the randomly initialised decoder.
+        model.load_ssl4eo(pretrained, S2_MODEL_BANDS)
+        enc = {id(q) for q in model.encoder_parameters()}
+        groups = [
+            {"params": [q for q in model.parameters() if id(q) in enc], "lr": lr * 0.1},
+            {"params": [q for q in model.parameters() if id(q) not in enc], "lr": lr},
+        ]
+        max_lr = [lr * 0.1, lr]
+    else:
+        groups, max_lr = model.parameters(), lr
+    opt = torch.optim.AdamW(groups, lr=lr, weight_decay=1e-4)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=max_lr, total_steps=iters, pct_start=0.1)
     best = (-1.0, None, 0)
     t0 = time.time()
     eval_every = max(iters // 10, 50)
@@ -114,6 +125,7 @@ def main():
     ap.add_argument("--data", default=str(ROOT / "data_cache/oscd/npz"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--pretrained", default=None, help="SSL4EO-S12 ResNet-18 checkpoint (siam_resnet18 only)")
     a = ap.parse_args()
     torch.set_num_threads(a.threads)
     out = pathlib.Path(a.out)
@@ -132,7 +144,7 @@ def main():
     va_norm = [normalise_pair(p.image1, p.image2) for p in va]
     members, stats, member_logits = [], [], []
     for s in a.seeds:
-        m, st = train_one(a.arch, s, tr, tr_norm, va, va_norm, a.iters, a.batch, a.patch, a.lr, log)
+        m, st = train_one(a.arch, s, tr, tr_norm, va, va_norm, a.iters, a.batch, a.patch, a.lr, log, a.pretrained)
         fn = f"member_{s}.pt"
         torch.save(m.state_dict(), out / fn)
         _, lgs = evaluate(m, va_norm, va)
@@ -164,6 +176,16 @@ def main():
             "loss": "BCE + 0.5*Dice",
             "augmentation": "rot90, flip, date swap, 50% change-centred crops",
             "normalisation": "joint per-pair per-band median/IQR (terramind.ai.data.normalise_pair)",
+            "pretrained_encoder": None
+            if not a.pretrained
+            else {
+                "weights": "SSL4EO-S12 ResNet-18 MoCo, Sentinel-2 L1C 13 bands (Wang et al. 2022), via torchgeo",
+                "source": "https://huggingface.co/torchgeo/resnet18_sentinel2_all_moco",
+                "licence": "CC-BY-4.0",
+                "sha256": sha256_file(pathlib.Path(a.pretrained)),
+                "bands_kept": S2_MODEL_BANDS,
+                "encoder_lr_factor": 0.1,
+            },
             "members": stats,
             "torch": torch.__version__,
             "python": platform.python_version(),

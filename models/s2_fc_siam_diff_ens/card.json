@@ -108,7 +108,7 @@
   ],
   "test_metrics": {
     "dataset": "OSCD test split (10 cities)",
-    "source": "research/benchmark_results.csv",
+    "source": "research/benchmark_results.csv at git commit 0a18bba",
     "terramind_ensemble": {
       "pixel_f1": 0.25894636413298555,
       "pixel_f1_ci95": [
@@ -129,6 +129,7 @@
       "object_precision": 0.6276150627615062,
       "fp_objects_per_km2": 0.5783096204729402,
       "gt_object_recall": 0.3610271903323263
-    }
+    },
+    "note": "From the 2026-12-05 benchmark run (git commit 0a18bba), when this model was the TerraMind detector. Since 2026-12-06 it is a comparison method (fc_siam_diff_ens, no co-registration) in research/benchmark_results.csv; the detector is s2_siam_resnet18_ssl4eo_ens."
   }
 }

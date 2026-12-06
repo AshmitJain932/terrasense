@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     access_token_minutes: int = 60
     storage_dir: pathlib.Path = REPO_ROOT / "var" / "storage"
     models_dir: pathlib.Path = REPO_ROOT / "models"
-    change_model: str = "s2_fc_siam_diff_ens"
+    change_model: str = "s2_siam_resnet18_ssl4eo_ens"  # chosen by validation pixel F1 (run_benchmarks.py)
     verifier_model: str = "s2_object_verifier"
     max_upload_mb: int = 512
     max_raster_pixels: int = 12_000 * 12_000

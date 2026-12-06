@@ -152,3 +152,64 @@ consequences, including what the decision costs.
   - The 6 demo scenes were re-ingested and Experiment 2 was re-fetched and re-run.
   - Unaffected: the cloud-mask evaluation (all 18 scenes flagged `true`, checked against the live catalogue), OSCD
     and Sen1Floods11 (which are not read from Earth Search), and the demo's before/after pair.
+
+
+## D16. A smaller, constrained verifier and a classical second opinion for candidates
+
+- **Context.**
+  - **Cloud failure:** the 14-feature object verifier inverted under synthetic cloud (test AUC 0.36).
+  - **No transfer between cities:** before any cloud work, a leave-one-city-out check on the 3 validation cities
+    showed it does not transfer between cities at all (cross-fitted AUC 0.24 on clean imagery). The cities'
+    true-change rates differ about 15× (83%, 29% and 5% of candidates), and with 3 cities a many-feature regression
+    learns city quirks.
+  - **Missed cities:** the detector misses whole cities such as test_07, and verification cannot recover changes
+    that were never proposed.
+- **What we checked on the validation cities only:**
+  - The change model's mean probability alone ranks objects better than chance in every validation city on clean
+    imagery (AUC 0.63–0.68). Under cloud it inverts, while cloud fraction carries the opposite signal.
+  - Fitting on everything at once flips the sign of the confidence coefficient.
+  - With classical CVA candidates added, a 4-feature, sign-constrained verifier beats chance in all six
+    city/condition cells.
+- **Decision:**
+  - **Candidates:** the change-model objects, plus CVA+Otsu components that touch no model object
+    (`ai/change.candidate_objects`). These are flagged `cva_only` and their reason text says where they came from.
+  - **Verifier:** logistic regression on `p_mean`, `log_area`, `cloud_frac` and `p_mean × cloud_frac`.
+    - Coefficients are sign-constrained: confidence ≥ 0, cloud ≤ 0.
+    - Every (city, condition) cell gets equal weight.
+    - Fitted on clean validation imagery plus 3 copies with a training-only cloud-and-shadow generator, which
+      differs from the test cloud generator.
+  - **Product pool:** the pool with the higher cross-fitted validation F0.5. Both pools are reported on test.
+  - **Safety check:** the pipeline disables a verifier fitted for a different change model.
+- **Rejected:**
+  - Adding the CVA magnitude and the `cva_only` flag as features: no consistent gain on validation.
+  - Further tuning on 3 cities, to avoid overfitting the design to them.
+- **Result (test, evaluated once):**
+  - Under held-out synthetic cloud, verifier AUC rose from 0.364 to 0.789 (per-city 0.830).
+  - On clean imagery it is only slightly better than raw confidence (per-city 0.657 vs 0.627) and poorly calibrated
+    (ECE 0.256; equal weighting compresses its probabilities).
+  - The validation rule chose the model-only pool. On test the CVA pool had lower precision (0.488 vs 0.838),
+    though it raised test_07 F1 from 0.096 to 0.230.
+  - Policy thresholds are still degenerate (`tau_supported` 0.05): the verifier changes no decision. It provides the
+    confidence shown to analysts.
+
+
+## D17. Pretrained Siamese ResNet-18 detector
+
+- **Context:** the FC-Siam-diff ensemble reached pixel F1 0.26 and missed a whole test city.
+- **Decision:**
+  - Add a Siamese U-Net on ResNet-18 layers 1–3, initialised from the SSL4EO-S12 MoCo weights (13-band Sentinel-2
+    L1C, CC-BY-4.0, torchgeo checkpoint `59bfdff9…`).
+  - Keep the first-layer filters of the 10 bands the product uses.
+  - Train the encoder at 0.1× the learning rate, with a full-resolution branch for small objects; 3 seeds and Platt
+    scaling.
+  - The benchmark selects the detector by validation pixel F1, a rule fixed before testing: 0.407 vs 0.262. The
+    product default (`config.change_model`) follows the selection, and the pipeline disables a verifier fitted for a
+    different detector.
+- **Result (test):**
+  - Pixel F1 0.330 (previously 0.259 in the earlier run), object precision 0.599, FP 0.67 per km²; test_07 F1
+    0.111 (previously 0.014).
+  - Verify on top: precision 0.838, FP 0.17 per km².
+  - A no-pretraining control of the same architecture reached 0.301, so most of the gain is the architecture.
+    Pretraining adds a smaller step that the single-seed control cannot cleanly separate from ensembling.
+- **Not done (needs a GPU):** larger-scale training on more diverse labelled data, and self-supervised pretraining on
+  the product's own L2A domain.

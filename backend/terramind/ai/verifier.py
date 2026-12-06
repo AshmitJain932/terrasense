@@ -1,9 +1,14 @@
 """Object-level verification: per-object features and a calibrated object verifier.
 
-The verifier answers: "given what the change model produced for this object and its measured spectral
-character, what is the probability that this object is a real change?". It is a small L2-regularised logistic
-regression (few parameters, interpretable coefficients) trained on objects from *validation* cities only, so the
-probabilities it emits have been fit on data the change model never trained on.
+The verifier answers: "given what the change model produced for this object and its context, what is the
+probability that this object is a real change?". It is a small logistic regression trained on objects from
+*validation* cities only, so its probabilities are fit on data the change model never trained on.
+
+Design (DECISIONS.md D16): an 18-feature verifier did not transfer between the 3 validation cities (leave-one-city-
+out AUC below 0.5) and inverted under cloud. The current verifier uses 4 interpretable features
+(VERIFIER_FEATURES), sign constraints from physical prior knowledge (more model confidence never lowers the
+probability; more cloud never raises it), and sample weights that give every city and imaging condition equal
+influence. All 18 features are still computed and stored with each observation for analysis.
 """
 
 from __future__ import annotations
@@ -30,7 +35,17 @@ FEATURES = [
     "abs_dMNDWI",
     "abs_dBRIGHT",
     "spec_mag",
+    # context features (added with the cloud-augmented verifier, DECISIONS.md D16)
+    "cloud_frac",  # share of the object flagged cloud or shadow in either date
+    "p_mean_x_cloud",  # lets the model learn that confidence means less under cloud
+    "cva_rel",  # mean CVA magnitude / CVA Otsu threshold
+    "cva_only",  # 1 = proposed by the classical detector only, not by the change model
 ]
+
+
+# Features used by the verifier, and the sign each coefficient is constrained to (+1 >= 0, -1 <= 0, 0 free).
+VERIFIER_FEATURES = ["p_mean", "log_area", "cloud_frac", "p_mean_x_cloud"]
+SIGNS = {"p_mean": 1, "cloud_frac": -1, "p_mean_x_cloud": -1, "cva_rel": 1}
 
 
 def _edges(img_bright: np.ndarray) -> np.ndarray:
@@ -48,8 +63,15 @@ def object_features(
     idx_after: dict[str, np.ndarray],
     a_norm: np.ndarray,
     b_norm: np.ndarray,
+    cloud: np.ndarray | None = None,
+    cva_rel: np.ndarray | None = None,
+    cva_only: np.ndarray | None = None,
 ) -> list[dict]:
-    """Compute FEATURES (+ a few descriptive values) for objects 1..n."""
+    """Compute FEATURES (+ a few descriptive values) for objects 1..n.
+
+    ``cloud``: bool map of cloud/shadow in either date; ``cva_rel``: CVA magnitude / Otsu threshold;
+    ``cva_only``: per-object flag from :func:`terramind.ai.change.candidate_objects`. Missing inputs give 0.
+    """
     if n == 0:
         return []
     ids = np.arange(1, n + 1)
@@ -73,6 +95,9 @@ def object_features(
     dm = {k: ndimage.mean(v, labels, ids) for k, v in d.items()}
     spec = np.sqrt(((a_norm - b_norm) ** 2).sum(0))
     spec_mag = ndimage.mean(spec, labels, ids)
+    cloud_frac = ndimage.mean(cloud.astype(float), labels, ids) if cloud is not None else np.zeros(n)
+    cva_m = ndimage.mean(cva_rel, labels, ids) if cva_rel is not None else np.zeros(n)
+    only = np.asarray(cva_only, bool) if cva_only is not None else np.zeros(n, bool)
     out = []
     for i in range(n):
         lab_i = i + 1
@@ -99,15 +124,20 @@ def object_features(
                 "abs_dMNDWI": abs(float(dm["MNDWI"][i])),
                 "abs_dBRIGHT": abs(float(dm["BRIGHT"][i])),
                 "spec_mag": float(spec_mag[i]),
+                "cloud_frac": float(cloud_frac[i]),
+                "p_mean_x_cloud": float(p_mean[i] * cloud_frac[i]),
+                "cva_rel": float(cva_m[i]),
+                "cva_only": float(only[i]),
             }
         )
     return out
 
 
 class ObjectVerifier:
-    """Standardised logistic regression over FEATURES. Parameters are stored as plain JSON (auditable)."""
+    """Standardised, sign-constrained logistic regression. Parameters are stored as plain JSON (auditable)."""
 
-    def __init__(self, mean, scale, coef, intercept, meta=None):
+    def __init__(self, mean, scale, coef, intercept, meta=None, features=None):
+        self.features = list(features or VERIFIER_FEATURES)
         self.mean = np.asarray(mean, float)
         self.scale = np.asarray(scale, float)
         self.coef = np.asarray(coef, float)
@@ -117,22 +147,45 @@ class ObjectVerifier:
     def predict_proba(self, feats: list[dict]) -> np.ndarray:
         if not feats:
             return np.zeros(0)
-        X = np.array([[f[k] for k in FEATURES] for f in feats], float)
+        X = np.array([[f[k] for k in self.features] for f in feats], float)
         z = ((X - self.mean) / self.scale) @ self.coef + self.intercept
         return 1 / (1 + np.exp(-z))
 
     @classmethod
-    def fit(cls, feats: list[dict], y: np.ndarray, C: float = 0.5, meta=None) -> ObjectVerifier:
-        from sklearn.linear_model import LogisticRegression
+    def fit(
+        cls,
+        feats: list[dict],
+        y: np.ndarray,
+        sample_weight: np.ndarray | None = None,
+        features: list[str] | None = None,
+        l2: float = 0.01,
+        meta=None,
+    ) -> ObjectVerifier:
+        """Weighted L2-regularised logistic regression with the coefficient signs in SIGNS (L-BFGS-B)."""
+        from scipy.optimize import minimize
 
-        X = np.array([[f[k] for k in FEATURES] for f in feats], float)
+        features = list(features or VERIFIER_FEATURES)
+        X = np.array([[f[k] for k in features] for f in feats], float)
+        y = np.asarray(y, float)
+        w = np.ones(len(y)) if sample_weight is None else np.asarray(sample_weight, float)
+        w = w / w.sum()
         mu, sc = X.mean(0), X.std(0) + 1e-9
-        lr = LogisticRegression(C=C, max_iter=2000).fit((X - mu) / sc, y)
-        return cls(mu, sc, lr.coef_[0], lr.intercept_[0], meta)
+        Z = (X - mu) / sc
+
+        def obj(t):
+            z = Z @ t[:-1] + t[-1]
+            r = w * (1 / (1 + np.exp(-z)) - y)
+            loss = (w * (np.logaddexp(0, z) - y * z)).sum() + 0.5 * l2 * (t[:-1] ** 2).sum()
+            return loss, np.r_[Z.T @ r + l2 * t[:-1], r.sum()]
+
+        sign = [SIGNS.get(k, 0) for k in features]
+        bounds = [(0, None) if s > 0 else (None, 0) if s < 0 else (None, None) for s in sign] + [(None, None)]
+        t = minimize(obj, np.zeros(len(features) + 1), jac=True, method="L-BFGS-B", bounds=bounds).x
+        return cls(mu, sc, t[:-1], t[-1], meta, features)
 
     def to_json(self) -> dict:
         return {
-            "features": FEATURES,
+            "features": self.features,
             "mean": self.mean.tolist(),
             "scale": self.scale.tolist(),
             "coef": self.coef.tolist(),
@@ -146,6 +199,7 @@ class ObjectVerifier:
     @classmethod
     def load(cls, path: pathlib.Path) -> ObjectVerifier:
         d = json.loads(path.read_text())
-        if d["features"] != FEATURES:
-            raise ValueError("verifier feature list does not match this code version")
-        return cls(d["mean"], d["scale"], d["coef"], d["intercept"], d.get("meta"))
+        unknown = set(d["features"]) - set(FEATURES)
+        if unknown:
+            raise ValueError(f"verifier uses features this code version does not compute: {sorted(unknown)}")
+        return cls(d["mean"], d["scale"], d["coef"], d["intercept"], d.get("meta"), d["features"])

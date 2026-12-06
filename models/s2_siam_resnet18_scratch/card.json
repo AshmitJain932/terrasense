@@ -1,0 +1,78 @@
+{
+  "name": "s2_siam_resnet18_scratch",
+  "arch": "siam_resnet18",
+  "bands": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B8A",
+    "B11",
+    "B12"
+  ],
+  "members": [
+    "member_0.pt"
+  ],
+  "member_sha256": [
+    "bd8230318b56944ae6732bb9270161551fd95c1a28e45ce808add0dbfe7b228b"
+  ],
+  "temperature": 2.2907944571198797,
+  "bias": -2.5372989570410636,
+  "params_per_member": 4018033,
+  "training": {
+    "dataset": "OSCD (Daudt et al. 2018), HF mirror blanchon/OSCD_MSI",
+    "processing_level": "L1C",
+    "train_cities": [
+      "train_00",
+      "train_01",
+      "train_03",
+      "train_04",
+      "train_05",
+      "train_06",
+      "train_08",
+      "train_09",
+      "train_10",
+      "train_12",
+      "train_13"
+    ],
+    "val_cities": [
+      "train_02",
+      "train_07",
+      "train_11"
+    ],
+    "test_cities": "OSCD official test split (10 cities), untouched during training",
+    "iters": 2500,
+    "batch": 12,
+    "patch": 96,
+    "lr": 0.001,
+    "optimizer": "AdamW+OneCycle",
+    "loss": "BCE + 0.5*Dice",
+    "augmentation": "rot90, flip, date swap, 50% change-centred crops",
+    "normalisation": "joint per-pair per-band median/IQR (terramind.ai.data.normalise_pair)",
+    "pretrained_encoder": null,
+    "members": [
+      {
+        "seed": 0,
+        "best_val_f1": 0.26584065244667504,
+        "best_iter": 1000,
+        "train_seconds": 1573.7447199821472
+      }
+    ],
+    "torch": "2.15.0+cpu",
+    "python": "3.13.18"
+  },
+  "calibration": {
+    "method": "Platt (T, b) on ensemble mean, validation cities",
+    "val_nll_before": 0.18701877896278984,
+    "val_nll_after": 0.07796296330795251
+  },
+  "limitations": [
+    "Trained on 11 cities of urban change only (OSCD); not validated for floods, fires or crops.",
+    "Trained on L1C top-of-atmosphere reflectance; L2A input is a domain shift.",
+    "10 m resolution: changes narrower than ~20 m are often undetectable.",
+    "OSCD licence restricts use to research; commercial use requires separate training data."
+  ]
+}

@@ -4,6 +4,10 @@ All models map a pair of co-registered images (B, C, H, W) x2 to change logits (
 
 * FCEF        - Fully-Convolutional Early Fusion (Daudt, Le Saux, Boulch, ICIP 2018).
 * FCSiamDiff  - Fully-Convolutional Siamese with difference skip connections (same paper).
+* SiamResNet18 - Siamese U-Net on a ResNet-18 encoder (layers 1-3), optionally initialised from the SSL4EO-S12
+                MoCo weights pretrained on 13-band Sentinel-2 L1C (Wang et al. 2022, CC-BY-4.0). Feature
+                differences at every scale are decoded back to full resolution; a small full-resolution branch keeps
+                detail that the stride-2 ResNet stem discards.
 * BITLite     - a reduced Bitemporal Image Transformer (Chen, Qi, Shi, TGRS 2021): shared CNN backbone,
                 semantic tokenizer, transformer encoder over tokens of both dates, transformer decoder
                 back to pixels, absolute feature difference + prediction head. Scaled down for CPU training.
@@ -173,7 +177,63 @@ class BITLite(nn.Module):
         return self.head(torch.cat([d, torch.abs(sa - sb)], 1))
 
 
-ARCHITECTURES = {"fc_ef": FCEF, "fc_siam_diff": FCSiamDiff, "bit_lite": BITLite}
+# Band order of the SSL4EO-S12 13-band checkpoints (all Sentinel-2 L1C bands).
+SSL4EO_S2_BANDS = ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B8A", "B09", "B10", "B11", "B12"]
+
+
+class SiamResNet18(nn.Module):
+    def __init__(self, in_ch: int, p_drop: float = 0.2):
+        super().__init__()
+        from torchvision.models import resnet18
+
+        r = resnet18(weights=None)
+        r.conv1 = nn.Conv2d(in_ch, 64, 7, 2, 3, bias=False)
+        self.stem = nn.Sequential(r.conv1, r.bn1, r.relu)  # /2, 64
+        self.pool = r.maxpool
+        self.layer1, self.layer2, self.layer3 = r.layer1, r.layer2, r.layer3  # /4 64, /8 128, /16 256
+        self.full = _conv_block(in_ch, 32, 2, 0.0)  # full-resolution branch (not pretrained)
+
+        def up(cin, cskip, cout):
+            return nn.ModuleDict(
+                {"up": nn.ConvTranspose2d(cin, cin, 2, stride=2), "blk": _conv_block(cin + cskip, cout, 2, p_drop)}
+            )
+
+        self.dec = nn.ModuleList([up(256, 128, 128), up(128, 64, 64), up(64, 64, 48), up(48, 32, 32)])
+        self.head = nn.Conv2d(32, 1, 1)
+
+    def encoder_parameters(self):
+        for m in (self.stem, self.layer1, self.layer2, self.layer3):
+            yield from m.parameters()
+
+    def load_ssl4eo(self, path: str, bands: list[str]) -> None:
+        """Load SSL4EO-S12 ResNet-18 weights, keeping the first-layer filters of ``bands`` only."""
+        sd = torch.load(path, map_location="cpu", weights_only=True)
+        idx = [SSL4EO_S2_BANDS.index(b) for b in bands]
+        sd["conv1.weight"] = sd["conv1.weight"][:, idx]
+        own = {"conv1.": self.stem[0], "bn1.": self.stem[1], "layer1.": self.layer1, "layer2.": self.layer2}
+        own["layer3."] = self.layer3
+        for prefix, mod in own.items():
+            sub = {k[len(prefix) :]: v for k, v in sd.items() if k.startswith(prefix)}
+            mod.load_state_dict(sub, strict=True)
+
+    def _enc(self, x):
+        f1 = self.stem(x)
+        f2 = self.layer1(self.pool(f1))
+        f3 = self.layer2(f2)
+        f4 = self.layer3(f3)
+        return [self.full(x), f1, f2, f3, f4]
+
+    def forward(self, a, b):
+        fa, fb = self._enc(a), self._enc(b)
+        d = [torch.abs(x - y) for x, y in zip(fa, fb)]
+        x = d[4]
+        for stage, skip in zip(self.dec, (d[3], d[2], d[1], d[0])):
+            x = _pad_to(stage["up"](x), skip)[..., : skip.shape[-2], : skip.shape[-1]]
+            x = stage["blk"](torch.cat([x, skip], 1))
+        return self.head(x)
+
+
+ARCHITECTURES = {"fc_ef": FCEF, "fc_siam_diff": FCSiamDiff, "bit_lite": BITLite, "siam_resnet18": SiamResNet18}
 
 
 def build_model(arch: str, in_ch: int) -> nn.Module:

@@ -20,7 +20,7 @@ rather than guessing.
 |---|---|---|
 | A. Temporal Earth Memory | Per-area archive of S2 acquisitions; seasonal harmonic baselines; k-of-n persistence check on later acquisitions | `ai/temporal.py`, `pipeline/ingest.py` |
 | B. Multi-sensor fusion | S1 SAR evidence with geometry/interval comparability checks; S1/S2 water fusion that preserves disagreement; quality indicators per sensor | `ai/sar.py`, `ai/water.py`, `ai/evidence.py` |
-| C. Trust & verification | Calibrated ensemble (FC-Siam-diff ×5, Platt), object verifier, alternative-explanation checks (cloud, shadow, misregistration, phenology, illumination, sensor), abstaining policy, human review workflow | `ai/inference.py`, `ai/verifier.py`, `ai/evidence.py` |
+| C. Trust & verification | Change detector (Siamese ResNet-18 ×3, SSL4EO-pretrained encoder, Platt), object verifier (sign-constrained, cloud-aware), alternative-explanation checks (cloud, shadow, misregistration, phenology, illumination, sensor), abstaining policy, human review workflow | `ai/inference.py`, `ai/verifier.py`, `ai/evidence.py` |
 | D. Grounded assistant | Answers only from org-scoped database tools; every cited observation is checked; optional Claude mode with the same check | `services/assistant.py` |
 
 **Product:**
@@ -81,25 +81,40 @@ The UI runs at http://localhost:5173 and proxies `/api` to port 8000.
 
 The trained weights are **not committed**. OSCD, the dataset they are trained on, is licensed for non-commercial
 research, and weights derived from it may carry those terms. The model cards, with hashes, training logs and
-validation metrics, are in `models/*/card.json`. The object verifier's 14 logistic-regression coefficients
+validation metrics, are in `models/*/card.json`. The object verifier's 4 logistic-regression coefficients
 (`models/s2_object_verifier/verifier.json`) are committed so the benchmark tables can be checked; they are also
-derived from OSCD, so the same terms apply to them. To reproduce the weights on CPU (about 1.5 h on 4 cores):
+derived from OSCD, so the same terms apply to them.
+
+The detector's encoder starts from the **SSL4EO-S12** self-supervised ResNet-18 weights for 13-band Sentinel-2
+(Wang et al., 2022; CC-BY-4.0; [torchgeo/resnet18_sentinel2_all_moco](https://huggingface.co/torchgeo/resnet18_sentinel2_all_moco)).
+Download them once into `data_cache/pretrained/`; the training script records their SHA-256 in the model card.
+
+To reproduce the detector on CPU (about 1.5 h on 4 cores):
 
 ```bash
 python research/experiments/prepare_oscd.py --src data_cache/oscd/data --dst data_cache/oscd/npz
 ```
 
 ```bash
-python research/experiments/train_change_models.py --arch fc_siam_diff --seeds 0 1 2 3 4 --iters 2500 --out models/s2_fc_siam_diff_ens
+mkdir -p data_cache/pretrained && curl -L -o data_cache/pretrained/resnet18_sentinel2_all_moco.pth https://huggingface.co/torchgeo/resnet18_sentinel2_all_moco/resolve/main/resnet18_sentinel2_all_moco-59bfdff9.pth
 ```
+
+```bash
+python research/experiments/train_change_models.py --arch siam_resnet18 --seeds 0 1 2 --iters 2500 --lr 1e-3 --pretrained data_cache/pretrained/resnet18_sentinel2_all_moco.pth --out models/s2_siam_resnet18_ssl4eo_ens
+```
+
+The previous detector (`--arch fc_siam_diff --seeds 0 1 2 3 4 --out models/s2_fc_siam_diff_ens`) and the
+no-pretraining control (`--arch siam_resnet18 --seeds 0 --out models/s2_siam_resnet18_scratch`) are trained the
+same way; the benchmark uses them as comparison methods.
 
 ```bash
 python research/experiments/run_benchmarks.py
 ```
 
-`run_benchmarks.py` also fits the object verifier and the policy thresholds on the validation cities and writes
-`models/s2_object_verifier/`. Without weights, the API and UI still run, but analyses fail with a clear
-"model missing" error. The app does not substitute fake results.
+`run_benchmarks.py` also selects the detector (best validation pixel F1), fits the object verifier, the policy
+thresholds and the candidate pool on the validation cities, and writes `models/s2_object_verifier/`.
+
+Without weights, the API and UI still run, but analyses fail with a clear "model missing" error. The app does not substitute fake results.
 
 ### Demo mode (open data, no paid credentials)
 
@@ -175,19 +190,22 @@ run without weights. The double is declared as such in the test code.
     on Bolivia.
   - Water claims from SAR alone were right only 58–62% of the time.
   - The abstaining policy makes a claim on about 91–92% of pixels.
-- **OSCD, 10 test cities, same detector with and without verification** (`research/benchmark_report.md`):
-  - object precision 0.415 → **0.628**;
-  - false-positive objects 1.62 → **0.58 per km²**;
-  - ground-truth objects found 41.4% → 36.1%.
-
-  Under synthetic clouds, precision is 0.275 → 0.586 and false positives 2.26 → 0.40 per km², but recall halves.
-- **Absolute detection is weak:** pixel F1 is 0.26 (ensemble) and 0.30 (verified), well below published OSCD
-  results. We do not claim state-of-the-art detection.
-- **What did not work** (all in the benchmark report):
-  - Platt calibration made test calibration worse;
-  - the object verifier inverts under synthetic cloud;
-  - policy thresholds could not be learned from 3 validation cities;
-  - the detector fails on one bright arid test city.
+- **OSCD, 10 test cities** (`research/benchmark_report.md`):
+  - TerraMind Verify claims changes with **object precision 0.838** and **0.17 false-positive objects per km²**,
+    and finds 33.5% of ground-truth objects. The previous release had 0.628, 0.58 per km² and 36.1%.
+  - Most of the gain comes from the new pretrained detector: pixel F1 0.330 vs 0.259, object precision 0.599 vs
+    0.415.
+  - Under synthetic clouds, Verify keeps precision at 0.743 (detector alone: 0.285), at the cost of recall.
+- **Absolute detection is still weak:** pixel F1 is 0.33, below published OSCD results. We do not claim
+  state-of-the-art detection.
+- **What did not work, or only partly** (all in the benchmark report):
+  - on clean imagery, Verify's gain over its own detector comes almost entirely from abstaining on one
+    misregistered city;
+  - the redesigned verifier no longer inverts under cloud (AUC 0.79), but it is poorly calibrated on clean imagery
+    and changes no decision, because policy thresholds still cannot be learned from 3 validation cities;
+  - adding classical CVA candidates for missed cities lowered precision overall and was not adopted;
+  - Platt calibration again worsened pixel ECE;
+  - one bright, arid test city is still largely missed (F1 0.11).
 
 ## Limitations (read before use)
 
@@ -208,6 +226,7 @@ run without weights. The double is declared as such in the test code.
 - Landsat (USGS).
 - NASA POWER.
 - Basemap: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0).
+- Pretrained encoder: SSL4EO-S12 (Wang et al., 2022; CC-BY-4.0), via torchgeo.
 - Research datasets:
   - OSCD (Daudt et al., 2018);
   - Sen1Floods11 (Bonafilia et al., 2020; CC BY 4.0).

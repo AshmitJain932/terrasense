@@ -15,8 +15,12 @@ NAMES = {
     "fc_ef": "FC-EF (open-source baseline arch.)",
     "bit_lite": "BIT-lite (transformer, research)",
     "fc_siam_diff_single": "FC-Siam-diff, 1 member",
-    "terramind_ensemble": "FC-Siam-diff ensemble ×5 (calibrated)",
-    "terramind_verify": "**TerraMind Verify** (ensemble + evidence + policy)",
+    "fc_siam_diff_ens": "FC-Siam-diff ensemble ×5 (previous detector)",
+    "siam_resnet18_ssl4eo_ens": "Siam-ResNet18, SSL4EO-pretrained, ensemble ×3",
+    "siam_resnet18_scratch": "Siam-ResNet18, no pretraining, 1 member (ablation)",
+    "terramind_ensemble": "TerraMind detector ensemble (calibrated; see detector line)",
+    "terramind_verify": "**TerraMind Verify**, model candidates",
+    "terramind_verify_cva": "**TerraMind Verify**, model + CVA candidates",
 }
 
 
@@ -35,6 +39,12 @@ def main(path=ROOT / "research" / "benchmark_results.json"):
     out = []
     p = out.append
     p(f"_Generated from `{pathlib.Path(path).name}` (created {meta['created'][:19]}Z)._\n")
+    if meta.get("detector"):
+        sel = ", ".join(f"{k} {v['val_pixel_f1']:.3f}" for k, v in meta.get("detector_selection_val", {}).items())
+        p(
+            f"Detector: `{meta['detector']}` (validation pixel F1: {sel}). Product candidate pool: "
+            f"`{meta.get('candidate_pool')}`.\n"
+        )
     p(
         f"Validation cities: {', '.join(meta['val_cities'])}. Test cities: {len(meta['test_cities'])}. "
         f"Detection threshold {meta['detection_threshold']}; policy tau_supported {meta['policy']['tau_supported']}, "
@@ -92,30 +102,40 @@ def main(path=ROOT / "research" / "benchmark_results.json"):
         )
     p("\nObject-level confidence (TerraMind Verify candidates): verifier vs mean pixel probability.\n")
     p(
-        "| Condition | ECE verifier | ECE p_mean | Brier verifier | Brier p_mean | AURC verifier | AURC p_mean | AUC verifier | AUC p_mean |"
+        "| Method | Condition | ECE verifier | ECE p_mean | Brier verifier | Brier p_mean | AUC verifier | AUC p_mean "
+        "| per-city AUC verifier | per-city AUC p_mean |"
     )
-    p("|---|---|---|---|---|---|---|---|---|")
+    p("|---|---|---|---|---|---|---|---|---|---|")
     for r in rows:
-        if r["method"] == "terramind_verify" and "object_ece_verifier" in r:
+        if r["method"].startswith("terramind_verify") and "object_ece_verifier" in r:
             p(
-                f"| `{r['condition']}` | {f(r['object_ece_verifier'])} | {f(r['object_ece_pmean'])} | "
-                f"{f(r['object_brier_verifier'])} | {f(r['object_brier_pmean'])} | {f(r['object_aurc_verifier'])} | "
-                f"{f(r['object_aurc_pmean'])} | {f(r['object_auc_verifier'])} | {f(r['object_auc_pmean'])} |"
+                f"| {r['method']} | `{r['condition']}` | {f(r['object_ece_verifier'])} | {f(r['object_ece_pmean'])} | "
+                f"{f(r['object_brier_verifier'])} | {f(r['object_brier_pmean'])} | {f(r['object_auc_verifier'])} | "
+                f"{f(r['object_auc_pmean'])} | {f(r.get('object_auc_verifier_city_mean'))} | "
+                f"{f(r.get('object_auc_pmean_city_mean'))} |"
             )
 
     p("\n### Table 4 - what the policy did with the candidates\n")
-    p("| Condition | Candidates | Claimed | Abstained | of which true | Rejected | of which true |")
-    p("|---|---|---|---|---|---|---|")
+    p(
+        "| Method | Condition | Candidates (CVA-only) | Claimed (CVA-only) | Abstained | of which true | Rejected | "
+        "of which true |"
+    )
+    p("|---|---|---|---|---|---|---|---|")
     for r in rows:
-        if r["method"] == "terramind_verify" and "candidates" in r:
+        if r["method"].startswith("terramind_verify") and "candidates" in r:
             claimed = r["candidates"] - r["abstained"] - r["rejected"]
             p(
-                f"| `{r['condition']}` | {r['candidates']} | {claimed} | {r['abstained']} | {r['abstained_true']} | "
+                f"| {r['method']} | `{r['condition']}` | {r['candidates']} ({r.get('candidates_cva_only', 0)}) | "
+                f"{claimed} ({r.get('claimed_cva_only', 0)}) | {r['abstained']} | {r['abstained_true']} | "
                 f"{r['rejected']} | {r['rejected_true']} |"
             )
 
     p("\n### Table 5 - per test city (condition `none`): pixel F1 / FP objects per km²\n")
-    show = [m for m in ("cva_otsu", "terramind_ensemble", "terramind_verify") if f"none/{m}" in per_city]
+    show = [
+        m
+        for m in ("cva_otsu", "fc_siam_diff_ens", "terramind_ensemble", "terramind_verify", "terramind_verify_cva")
+        if f"none/{m}" in per_city
+    ]
     p("| City | km² | GT objects | " + " | ".join(NAMES[m].replace("**", "") for m in show) + " |")
     p("|---|---|---|" + "---|" * len(show))
     cities = [u["city"] for u in per_city[f"none/{show[0]}"]]

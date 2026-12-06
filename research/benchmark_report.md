@@ -1,58 +1,55 @@
 # Benchmark report: TerraMind Verify on OSCD (Experiments 1, 4, 5, 6)
 
-**Bottom line.** On the 10 OSCD test cities, the verification layer roughly **triples the precision of what is
-claimed**, compared with the detector it wraps:
-
-- object precision 0.628 vs 0.415;
-- false-positive objects 0.58 vs 1.62 per km²;
-- pixel precision 0.733 vs 0.334.
-
-The cost is recall: it finds 36.1% of ground-truth objects, against 41.4% for the raw ensemble and 85.5% for the
-classical CVA baseline. The underlying detector is **weak in absolute terms**: pixel F1 is 0.26 for the ensemble
-and 0.30 after verification, well below published OSCD results.
-
-Several things did **not** work as designed:
-- the policy-threshold selection;
-- Platt calibration;
-- the object verifier under clouds.
-
-They are reported below.
+**Bottom line.**
+- **What improved.** On the 10 OSCD test cities, TerraMind Verify now claims changes with **object precision
+  0.838** and **0.17 false-positive objects per km²**. The previous release, with the same protocol, had 0.628 and
+  0.58. It finds 33.5% of ground-truth objects (previously 36.1%).
+- **Where the improvement comes from.** Mostly from a new detector: a Siamese ResNet-18 U-Net whose encoder starts
+  from self-supervised Sentinel-2 weights (SSL4EO-S12). Its pixel F1 is **0.330** (previous detector 0.259).
+  Absolute detection is still weak (see the limitations).
+- **What the verification layer adds.** On clean imagery, almost all of its gain over the detector comes from
+  abstaining on one misregistered city (test_01). The object verifier itself changes no decisions.
+- **Clouds.** Under synthetic cloud, the redesigned verifier now ranks objects correctly (AUC 0.789; previously
+  0.364). Claim precision is 0.743 (previously 0.586).
+- **Classical candidates.** Adding classical CVA candidates to recover missed cities was tested. It **lowered**
+  precision and was not adopted, as the validation rule predicted.
 
 All numbers come from one run of `research/experiments/run_benchmarks.py`:
-- created 2026-12-05 17:08 UTC, code at commit `8e30d58`;
+- created 2026-12-06 17:53 UTC, on top of commit `0a18bba` plus the changes described in `docs/DECISIONS.md` D16–D17;
 - data manifest sha256 `ee482cc8…`;
-- ensemble version `21808029e914f4a7`;
-- verifier sha256 `ef12581f…`.
+- detector version `334be14e05fa167c`;
+- verifier sha256 `a2a524c4…`.
 
-They are rendered by `make_report_tables.py` into `benchmark_tables.md` (tables 1–5, reproduced below) and by
-`error_breakdown.py` into `error_tables.md`. No number in this report was typed in by hand from memory; each one
-can be traced to those files.
+They are rendered by `make_report_tables.py` into `benchmark_tables.md` (tables 1–5) and by `error_breakdown.py`
+into `error_tables.md`; every number here can be traced to those files. The previous run's report is in the git
+history (commit `0a18bba`).
 
 ## 1. Protocol
 
 | Item | Setting |
 |---|---|
 | Data | OSCD (Daudt et al., 2018), 13-band Sentinel-2 **L1C**, 24 cities. 10 bands used (B02–B08, B8A, B11, B12). |
-| Split | 11 training cities; 3 validation cities (train_02, train_07, train_11), used for early stopping, Platt calibration, detection threshold, verifier fit and policy thresholds; the **10 official test cities, used once**. |
+| Split | 11 training cities; 3 validation cities (train_02, train_07, train_11); the **10 official test cities, evaluated once**. |
+| Validation use | Early stopping, Platt calibration, all detection thresholds, **detector selection**, verifier fit, policy thresholds, **candidate-pool selection**. |
+| Selection rules (fixed before testing) | Detector: the ensemble with the best validation pixel F1. Candidate pool: the higher cross-fitted validation F0.5 of the full policy decision. `tau_supported`: maximises that F0.5. `tau_reject`: 5th percentile of true validation objects. |
 | Pixel metrics | P/R/F1/IoU pooled over test cities. 95% CIs from 2,000 city-level bootstrap resamples. |
-| Object metrics | Connected components ≥ 6 px. An object is *true* if ≥ 25% of its pixels are labelled change. A ground-truth object counts as *found* if any detected pixel touches it. FP objects per km² with a bootstrap CI. |
-| Conditions | `none`; `clouds` (synthetic opaque cloud blobs on date 2); `shift1.5` (date 2 shifted 1.5 px); `noise` (Gaussian noise on date 2). All are synthetic degradations of real imagery and are labelled as such. |
-| Thresholds | Each learned method's detection threshold maximises validation F1. CVA uses Otsu per image. Policy: `tau_supported` maximises F0.5 of the full policy decision on leave-one-city-out **cross-fitted** validation verifier probabilities; `tau_reject` is the 5th percentile of true validation objects. |
-| Hardware | CPU only, 3 torch threads. |
+| Object metrics | Connected components ≥ 6 px. An object is *true* if ≥ 25% of its pixels are labelled change. A ground-truth object counts as *found* if any detected pixel touches it. |
+| Conditions | `none`; `clouds` (synthetic opaque cloud blobs on date 2); `shift1.5`; `noise`. All synthetic, labelled as such. The verifier's training clouds use a **different** generator (`clouds_train`: random scale, coverage, opacity, spectrum, plus shadows), so `clouds` remains a held-out cloud model. |
+| Hardware | CPU only (4 cores), no GPU. |
 
 **Methods:**
 
 | Method | What it is |
 |---|---|
 | CVA + Otsu | Classical change-vector analysis on the jointly normalised pair. |
-| FC-EF | Early-fusion U-Net (Daudt et al., 2018 architecture), 0.97 M parameters, trained here; validation F1 0.241. |
-| BIT-lite | Small CNN + transformer bitemporal model in the style of BIT (Chen et al., 2021), 0.20 M parameters, trained here; validation F1 0.266. A reduced re-implementation, not the published model. |
-| FC-Siam-diff, 1 member | Seed 0 of the ensemble. |
-| Ensemble ×5 | Five FC-Siam-diff seeds; validation F1 0.237–0.262; Platt-scaled mean. |
-| **TerraMind Verify** | Ensemble → objects → evidence quality, alternative explanations, object verifier → abstaining policy. Exactly the product code path (`ai/evidence.py`, `ai/verifier.py`). |
+| FC-EF, BIT-lite | Early-fusion U-Net (0.97 M parameters) and a reduced BIT-style transformer (0.20 M parameters), trained here. |
+| FC-Siam-diff ensemble ×5 | The **previous** TerraMind detector. Here it runs without co-registration and with its own validation threshold (0.125), so its numbers differ slightly from the previous report (F1 0.227 here vs 0.259 there). |
+| Siam-ResNet18, no pretraining ×1 | **Ablation:** the new architecture trained from random initialisation, 1 seed. |
+| **TerraMind detector** | **Siam-ResNet18, SSL4EO-pretrained, ×3 seeds** (4.0 M parameters each). The encoder is ResNet-18 layers 1–3, initialised from SSL4EO-S12 MoCo weights (13-band S2 L1C, CC-BY-4.0, via torchgeo) and trained at 0.1× the learning rate. Feature differences at every scale; a full-resolution branch; Platt-scaled mean. Selected on validation (pixel F1 0.407 vs 0.262 for the previous detector). |
+| **TerraMind Verify** (model candidates) | The product path: detector → objects → evidence quality, alternative explanations, verifier → abstaining policy. |
+| **TerraMind Verify** (model + CVA candidates) | The same, plus CVA objects that the detector missed. Reported for comparison; not selected. |
 
-Every model was trained for 2,500 iterations on CPU. The best validation F1 came at iteration 250–1,500, so the
-models stop improving early on this tiny dataset.
+All learned models trained for 2,500 iterations on CPU.
 
 ## 2. Results
 
@@ -63,23 +60,34 @@ models stop improving early on this tiny dataset.
 | CVA + Otsu | 0.174 | 0.596 | 0.270 [0.108, 0.450] | 4424 | 0.152 | 12.19 [7.80, 17.18] | **0.855** |
 | FC-EF | 0.355 | 0.108 | 0.165 [0.031, 0.315] | 378 | 0.500 | 0.61 [0.08, 1.56] | 0.224 |
 | BIT-lite | 0.390 | 0.102 | 0.161 [0.119, 0.213] | 526 | 0.527 | 0.81 [0.12, 2.08] | 0.239 |
-| FC-Siam-diff ×1 | 0.331 | 0.182 | 0.235 [0.086, 0.422] | 790 | 0.448 | 1.42 [0.47, 2.99] | 0.391 |
-| Ensemble ×5 | 0.334 | 0.212 | 0.259 [0.098, 0.460] | 851 | 0.415 | 1.62 [0.57, 3.38] | 0.414 |
-| **TerraMind Verify** | **0.733** | 0.192 | **0.304** [0.123, 0.477] | 478 | **0.628** | **0.58** [0.31, 1.03] | 0.361 |
+| FC-Siam-diff ×5 (previous detector) | 0.329 | 0.173 | 0.227 [0.085, 0.408] | 720 | 0.425 | 1.35 [0.43, 2.91] | 0.355 |
+| Siam-ResNet18, no pretraining ×1 | 0.533 | 0.210 | 0.301 [0.157, 0.447] | 574 | 0.538 | 0.86 [0.25, 1.97] | 0.338 |
+| **TerraMind detector** (pretrained ×3) | 0.651 | 0.221 | **0.330** [0.175, 0.489] | 514 | 0.599 | 0.67 [0.15, 1.61] | 0.379 |
+| **TerraMind Verify** | **0.841** | 0.200 | 0.323 [0.161, 0.490] | 328 | **0.838** | **0.17** [0.09, 0.25] | 0.335 |
+| Verify + CVA candidates | 0.221 | 0.279 | 0.247 [0.096, 0.408] | 402 | 0.488 | 0.67 [0.30, 1.32] | 0.363 |
 
 How to read this:
 
-- **Same detector, more reliable claims.** TerraMind Verify claims 478 of the ensemble's 851 objects. Precision
-  rises from 0.415 to 0.628, and false positives fall by about 64% (1.62 → 0.58 per km²). GT objects found fall by
-  5.3 points.
-- **FC-EF and BIT-lite** reach similar FP rates (0.61, 0.81) but find far fewer true objects (22–24%). Their
-  validation-selected thresholds are very high (0.675, 0.925), so they are conservative detectors rather than better
-  verifiers.
-- **Overlapping intervals.** The pixel F1 confidence intervals of all learned methods overlap widely, because there
-  are only 10 test cities. Differences in pixel F1 between them are not statistically resolved. The FP-per-km² gap
-  between the ensemble and TerraMind Verify is the most robust result, and even that interval overlaps
-  ([0.31, 1.03] vs [0.57, 3.38]).
-- **CVA** finds 85% of objects but produces 12 false objects per km², about 21 times more than TerraMind Verify.
+- **The detector change is the main improvement.**
+  - The pretrained ensemble beats the previous detector on every measure except GT objects found: pixel F1 0.330
+    vs 0.227, precision 0.599 vs 0.425, FP per km² 0.67 vs 1.35.
+  - Most of that gain comes from the **architecture**. The same network without pretraining (1 seed) already
+    reaches F1 0.301 and precision 0.538.
+  - Pretraining adds a further, smaller step, which this experiment cannot cleanly separate from ensembling (1
+    control member vs 3). On validation, the control scored 0.345 against 0.430 for the pretrained ensemble.
+- **Verify vs its own detector.** Verify claims 328 of 514 candidates: precision rises from 0.599 to 0.838 and FP
+  per km² falls from 0.67 to 0.17. This is the most robust result in the table: the FP interval [0.09, 0.25] does
+  not overlap the previous release's [0.31, 1.03].
+  - *Caveat:* 170 of the 184 abstentions come from a single misregistered city (test_01; see Experiment 5).
+    Elsewhere Verify claims nearly everything the detector proposes. Two objects were rejected, both real, by the
+    cloud/shadow rule: the heuristic mask flagged bright new surfaces as cloud.
+- **Pixel F1 intervals still overlap widely** across all learned methods (10 test cities). Differences in pixel F1
+  are not statistically resolved.
+- **Classical candidates (CVA pool) do not pay off overall.**
+  - Adding 3,727 CVA-only candidates led to 262 CVA-only claims, mostly false. Precision falls to 0.488.
+  - Recall barely rises (0.335 → 0.363). The validation rule rejected this pool (F0.5 0.22 vs 0.28) before the
+    test set was seen.
+  - It does help in the city the detector misses (test_07; see Experiment 5).
 
 ### Robustness to degraded inputs
 
@@ -88,156 +96,145 @@ Pixel F1 / object precision / FP objects per km² / GT objects found:
 | Method | `none` | `clouds` | `shift1.5` | `noise` |
 |---|---|---|---|---|
 | CVA + Otsu | 0.270 / 0.152 / 12.19 / 0.855 | 0.141 / 0.372 / 1.75 / 0.444 | 0.241 / 0.108 / 16.69 / 0.867 | 0.281 / 0.165 / 11.53 / 0.844 |
-| FC-EF | 0.165 / 0.500 / 0.61 / 0.224 | 0.111 / 0.253 / 1.54 / 0.375 | 0.178 / 0.487 / 0.69 / 0.236 | 0.161 / 0.532 / 0.53 / 0.211 |
-| BIT-lite | 0.161 / 0.527 / 0.81 / 0.239 | 0.112 / 0.258 / 1.71 / 0.369 | 0.168 / 0.522 / 0.85 / 0.258 | 0.153 / 0.560 / 0.66 / 0.222 |
-| FC-Siam-diff ×1 | 0.235 / 0.448 / 1.42 / 0.391 | 0.131 / 0.283 / 2.24 / 0.479 | 0.236 / 0.451 / 1.39 / 0.388 | 0.235 / 0.462 / 1.37 / 0.384 |
-| Ensemble ×5 | 0.259 / 0.415 / 1.62 / 0.414 | 0.140 / 0.275 / 2.26 / 0.489 | 0.261 / 0.419 / 1.60 / 0.421 | 0.259 / 0.421 / 1.59 / 0.403 |
-| **TerraMind Verify** | 0.304 / 0.628 / 0.58 / 0.361 | 0.154 / **0.586 / 0.40** / 0.225 | 0.307 / 0.616 / 0.61 / 0.367 | 0.301 / 0.612 / 0.62 / 0.352 |
+| FC-Siam-diff ×5 (previous) | 0.227 / 0.425 / 1.35 / 0.355 | 0.126 / 0.267 / 2.18 / 0.452 | 0.235 / 0.414 / 1.55 / 0.379 | 0.225 / 0.424 / 1.33 / 0.341 |
+| Siam-ResNet18, no pretraining | 0.301 / 0.538 / 0.86 / 0.338 | 0.176 / 0.296 / 1.86 / 0.465 | 0.314 / 0.510 / 0.99 / 0.366 | 0.313 / 0.575 / 0.75 / 0.332 |
+| **TerraMind detector** | 0.330 / 0.599 / 0.67 / 0.379 | 0.215 / 0.285 / 2.23 / 0.455 | 0.336 / 0.603 / 0.67 / 0.390 | 0.337 / 0.625 / 0.62 / 0.376 |
+| **TerraMind Verify** | 0.323 / 0.838 / 0.17 / 0.335 | 0.157 / **0.743 / 0.21** / 0.236 | 0.330 / 0.849 / 0.17 / 0.349 | 0.326 / 0.839 / 0.18 / 0.340 |
+| Verify + CVA candidates | 0.247 / 0.488 / 0.67 / 0.363 | 0.144 / 0.808 / 0.06 / 0.127 | 0.237 / 0.481 / 0.67 / 0.335 | 0.251 / 0.492 / 0.65 / 0.343 |
 
-- **Clouds.** Every learned detector fires on the clouds: ensemble FP rises 1.62 → 2.26 per km² and precision
-  falls to 0.275. TerraMind Verify keeps precision at 0.586 and FP at 0.40 per km². The cost is recall, which drops
-  to 22.5%: 643 of 958 candidates abstain, most of them on cloud.
-  - *Caveat:* the clouds are synthetic, opaque and bright. That is close to the best case for a brightness-based
-    cloud mask. Real thin cloud and haze are largely missed by the heuristic mask (`cloud_mask_eval.json`), so
-    expect a smaller benefit on real cloudy imagery.
-  - The CVA result under clouds is an artefact: the cloud dominates the magnitude histogram, so the Otsu threshold
-    rises and CVA reports fewer objects.
-- **Shift.** At 1.5 px, CVA's FP rate rises to 16.7 per km². The learned models barely change. Co-registration is
-  applied only on the ensemble path (which also feeds FC-Siam-diff ×1), and FC-EF/BIT-lite are just as stable
-  without it. **This experiment therefore does not isolate any benefit of co-registration**; it shows that learned
-  models tolerate small shifts. Separately, the product pipeline refuses to co-register shifts above 3 px and
-  abstains instead; see test_01 below.
-- **Noise.** No method is materially affected at this noise level.
+FC-EF, BIT-lite and FC-Siam-diff ×1 are in `benchmark_tables.md`.
 
-### Experiment 4: uncertainty and calibration (condition `none`)
+- **Clouds.**
+  - Every detector fires on synthetic cloud: precision falls to 0.27–0.30 and FP rises above 1.8 per km².
+  - Verify keeps precision at 0.743 and FP at 0.21 per km² (previous release: 0.586 and 0.40). The cost is recall
+    (23.6%): 702 of 959 candidates abstain, nearly all on cloud.
+  - *Caveat:* the clouds are synthetic, opaque and bright, close to the best case for a brightness-based mask. Real
+    thin cloud and haze are largely missed (`cloud_mask_eval.json`).
+- **Shift and noise.** No learned method is materially affected. As before, this does not isolate any benefit of
+  co-registration.
+
+### Experiment 4: uncertainty and calibration
+
+**Pixel level (condition `none`):**
 
 | Method | Pixel ECE | Pixel Brier | Pixel NLL | Pixel AURC |
 |---|---|---|---|---|
-| FC-EF | 0.0340 | 0.0506 | 0.1896 | 0.0173 |
-| BIT-lite | 0.0447 | 0.0508 | 0.2467 | 0.0092 |
-| FC-Siam-diff ×1 | 0.0428 | 0.0498 | 0.2156 | 0.0118 |
-| Ensemble ×5 (Platt-calibrated) | 0.0333 | **0.0471** | 0.1985 | 0.0191 |
-| Ensemble ×5 before Platt | **0.0276** | – | **0.1816** | – |
+| FC-Siam-diff ×5 (previous) | 0.0335 | 0.0473 | 0.1993 | 0.0192 |
+| Siam-ResNet18, no pretraining | 0.0332 | 0.0433 | 0.1629 | 0.0069 |
+| **TerraMind detector** (Platt-scaled) | 0.0365 | **0.0421** | **0.1600** | **0.0047** |
+| TerraMind detector before Platt | **0.0292** | – | 0.1628 | – |
 
-**Platt calibration made test calibration worse.** Pixel ECE went 0.0276 → 0.0333 and NLL 0.182 → 0.199, although
-validation NLL improved (0.129 → 0.087). The calibration fitted on 3 cities did not transfer to the 10 test cities.
-The ensemble is still the best-calibrated learned model by Brier score, but the "calibrated" label in the product is
-not supported by this test. Recommendation: fit calibration on a larger and more diverse held-out set, or ship the
-uncalibrated mean with a stated reliability curve. Pixel AURC ranks BIT-lite best (0.0092) and the ensemble worst
-(0.0191).
+- **Better scores overall.** The new detector has the best Brier score, NLL and AURC of all methods; its confidence
+  ranks pixels best.
+- **Platt scaling again worsens ECE** (0.029 → 0.037), although it slightly improves NLL (0.163 → 0.160). As in the
+  previous run, the 3-city calibration fit does not transfer cleanly; the "calibrated" label is not supported for
+  ECE.
 
-Object-level confidence for the candidates TerraMind Verify assesses:
+**Object level** (candidates TerraMind Verify assesses). The pooled AUC mixes cities whose true-change rates differ;
+the per-city AUC is ranking quality within one scene.
 
-| Condition | ECE verifier | ECE p_mean | Brier verifier | Brier p_mean | AURC verifier | AURC p_mean | AUC verifier | AUC p_mean |
-|---|---|---|---|---|---|---|---|---|
-| `none` | **0.096** | 0.255 | **0.196** | 0.303 | **0.369** | 0.515 | **0.756** | 0.594 |
-| `clouds` | 0.487 | **0.229** | 0.529 | **0.251** | 0.832 | 0.839 | 0.364 | 0.348 |
-| `shift1.5` | 0.093 | 0.258 | 0.193 | 0.305 | 0.362 | 0.506 | 0.763 | 0.605 |
-| `noise` | 0.109 | 0.262 | 0.210 | 0.308 | 0.381 | 0.507 | 0.730 | 0.592 |
+| Condition | ECE verifier | ECE p_mean | AUC verifier | AUC p_mean | Per-city AUC verifier | Per-city AUC p_mean |
+|---|---|---|---|---|---|---|
+| `none` | 0.256 | 0.317 | 0.580 | 0.541 | 0.657 | 0.627 |
+| `clouds` | **0.115** | 0.176 | **0.789** | 0.361 | **0.830** | 0.363 |
+| `shift1.5` | 0.259 | 0.319 | 0.582 | 0.529 | 0.623 | 0.610 |
+| `noise` | 0.283 | 0.344 | 0.604 | 0.566 | 0.656 | 0.630 |
 
-- **On clean, shifted and noisy imagery**, the object verifier is clearly better than the mean pixel probability
-  on every measure: ECE 0.10 vs 0.26, AUC 0.76 vs 0.59.
-- **Under clouds, the verifier fails.** AUC is 0.364, below chance, and ECE 0.487. Cloud-induced objects have the
-  bright, compact, high-contrast features the verifier learned to associate with real construction. The policy still
-  holds precision only because evidence quality and the cloud alternative explanation intercept most of these
-  objects before the verifier's probability matters. The product must not rely on verifier confidence when evidence
-  quality is low, and the policy already enforces this ordering.
+- **The cloud inversion is fixed.** Under held-out synthetic cloud, the verifier ranks objects well (AUC 0.789,
+  per-city 0.830), while the raw model confidence still inverts (0.361). The previous verifier scored 0.364.
+- **On clean imagery, the verifier is only slightly better than raw confidence** (per-city AUC 0.657 vs 0.627). It
+  is also **worse calibrated** than the previous verifier (ECE 0.256 vs 0.096): equal weighting of cities and
+  conditions compresses its probabilities, so almost none exceed 0.5 although 60% of candidates are real. Treat its
+  output as a ranking score, not a probability. Recalibrating it on a larger validation pool is open work.
+- The previous verifier's clean-image AUC (0.756) was measured on a different detector's candidates, so the two are
+  not directly comparable. Its leave-one-city-out validation AUC was 0.24, so the earlier test result was not
+  predictable from validation.
 
-### Policy-threshold selection did not work as intended
+### The policy still barely uses the verifier
 
-- **What was selected.** The pre-declared procedure chose `tau_supported` = 0.05 and `tau_reject` = 0.01, so the
-  confidence-based abstention band is almost empty.
-- **Why.** On the validation cities, the cross-fitted verifier probabilities had **AUC 0.366**: training on two
-  cities and predicting the third did not generalise. Precision in the sweep stayed between 0.45 and 0.52 at every
-  threshold, so F0.5 favoured the lowest one.
-- **Where the gain actually comes from.** The verifier is not used to abstain. The precision gains in Experiment 1
-  come from:
-  - evidence quality (350 abstentions on `none`; see the error analysis);
-  - alternative-explanation rules;
-  - the verifier's ranking influencing nothing but the reported confidence.
+- **Thresholds.** The selection procedure again chose `tau_supported` = 0.05 and `tau_reject` = 0.01. With 3
+  validation cities, F0.5 favoured the lowest threshold.
+- **Effect.** No object falls below `tau_reject`, so the verifier changes no decision. The 2 clean-imagery
+  rejections come from the cloud/shadow rule, and claims are decided by evidence quality and alternative
+  explanations.
 
-**Post-hoc sensitivity, test set; NOT used for any choice.** These rows approximate the policy by keeping
-candidates with evidence ≥ medium and no alternative explanation, then thresholding the verifier probability. They
-are computed from `benchmark_objects.csv`.
+**Post-hoc sensitivity, test set; NOT used for any choice.** The table applies a further confidence threshold to the
+328 clean-imagery claims (computed from `benchmark_objects.csv`):
 
-| Verifier threshold | Claims | Claim precision | Share of true candidates claimed |
-|---|---|---|---|
-| 0.05 (the selected value) | 449 | 0.617 | 0.785 |
-| 0.30 | 289 | 0.734 | 0.601 |
-| 0.50 | 216 | 0.815 | 0.499 |
-| 0.70 | 151 | 0.861 | 0.368 |
-| 0.90 | 62 | 0.903 | 0.159 |
+| Extra threshold | Score | Claims | Claim precision | Share of true candidates claimed |
+|---|---|---|---|---|
+| none (the selected policy) | – | 328 | 0.838 | 0.893 |
+| 0.30 | verifier | 280 | 0.854 | 0.776 |
+| 0.30 | p_mean | 91 | 0.945 | 0.279 |
+| 0.50 | verifier | 1 | – | 0.003 |
 
-On test, the verifier does support a useful precision/coverage trade-off. The three-city validation set was too
-small, with 85 true objects, and too unrepresentative to find it: one of its cities, train_11, is misregistered by
-about 5 px. Choosing τ from this table would be test-set tuning, so we do **not** do it. The fix is a larger
-validation pool, for example leave-one-city-out over all 14 training cities with nested training.
+Because the verifier's probabilities are compressed, no useful high-precision operating point exists at the usual
+thresholds. A larger validation pool is still the fix (nested leave-one-city-out over all 14 training cities).
 
 ### Experiment 5: geographic generalisation (per test city, condition `none`)
 
 Pixel F1 / FP objects per km²:
 
-| City | km² | GT objects | CVA + Otsu | Ensemble ×5 | TerraMind Verify |
-|---|---|---|---|---|---|
-| test_00 | 15.0 | 34 | 0.328 / 20.81 | 0.175 / 0.66 | 0.168 / 0.66 |
-| test_01 | 44.0 | 30 | 0.030 / 17.67 | 0.034 / 6.48 | **0.000 / 0.00** (abstained on all) |
-| test_02 | 21.8 | 33 | 0.011 / 24.59 | 0.071 / 2.57 | 0.073 / 2.11 |
-| test_03 | 39.7 | 94 | 0.449 / 11.10 | 0.311 / 0.71 | 0.249 / 0.43 |
-| test_04 | 19.2 | 42 | 0.621 / 6.40 | 0.673 / 1.04 | 0.671 / 0.88 |
-| test_05 | 20.3 | 44 | 0.066 / 7.39 | 0.573 / 1.08 | 0.568 / 1.08 |
-| test_06 | 9.3 | 32 | 0.036 / 14.33 | 0.231 / 3.02 | 0.237 / 2.59 |
-| test_07 | 49.1 | 127 | **0.491** / 11.82 | **0.021** / 0.20 | 0.020 / 0.20 |
-| test_08 | 30.4 | 26 | 0.116 / 19.34 | 0.368 / 0.56 | 0.380 / 0.33 |
-| test_09 | 59.0 | 200 | 0.690 / 1.90 | 0.465 / 0.37 | 0.451 / 0.37 |
+| City | km² | GT objects | CVA + Otsu | FC-Siam-diff ×5 (previous) | TerraMind detector | TerraMind Verify | Verify + CVA |
+|---|---|---|---|---|---|---|---|
+| test_00 | 15.0 | 34 | 0.328 / 20.81 | 0.139 / 0.53 | 0.199 / 0.20 | 0.192 / 0.20 | 0.219 / 0.80 |
+| test_01 | 44.0 | 30 | 0.030 / 17.67 | 0.031 / 5.66 | 0.139 / 3.46 | **0.000 / 0.00** | 0.000 / 0.00 |
+| test_02 | 21.8 | 33 | 0.011 / 24.59 | 0.051 / 1.83 | 0.122 / 0.09 | 0.117 / 0.05 | 0.008 / 3.17 |
+| test_03 | 39.7 | 94 | 0.449 / 11.10 | 0.243 / 0.58 | 0.242 / 0.18 | 0.233 / 0.18 | 0.238 / 0.53 |
+| test_04 | 19.2 | 42 | 0.621 / 6.40 | 0.615 / 0.78 | 0.656 / 0.36 | 0.655 / 0.36 | 0.621 / 0.16 |
+| test_05 | 20.3 | 44 | 0.066 / 7.39 | 0.574 / 0.59 | 0.576 / 0.15 | 0.575 / 0.15 | 0.115 / 0.94 |
+| test_06 | 9.3 | 32 | 0.036 / 14.33 | 0.249 / 3.23 | 0.346 / 0.54 | 0.346 / 0.54 | 0.038 / 3.23 |
+| test_07 | 49.1 | 127 | **0.491** / 11.82 | 0.014 / 0.14 | 0.111 / 0.26 | 0.096 / 0.26 | **0.230** / 0.67 |
+| test_08 | 30.4 | 26 | 0.116 / 19.34 | 0.327 / 0.33 | 0.478 / 0.00 | 0.443 / 0.00 | 0.086 / 0.39 |
+| test_09 | 59.0 | 200 | 0.690 / 1.90 | 0.407 / 0.34 | 0.496 / 0.24 | 0.463 / 0.24 | 0.577 / 0.12 |
 
-Performance varies more **between cities** than between methods.
+- **The new detector reduces false positives in almost every city.** FP per km² is ≤ 0.54 everywhere except test_01.
+- **test_07 (bright, arid city): partly recovered.**
+  - The pretrained detector raises F1 from 0.014 to 0.111, and Verify claims 48 objects there, 35 of them real.
+  - Adding CVA candidates raises it further to 0.230, still below CVA alone (0.491).
+  - In the other cities, CVA candidates cost precision (e.g. test_02, test_05, test_06), which is why the pool was
+    not adopted.
+  - A city-level switch ("use CVA candidates when the detector proposes almost nothing") is a plausible next step.
+    It would need validation data that contains such a city.
+- **test_01: correct abstention, with a recall cost.** This city has a ~5.7 px misregistration, more than the
+  product corrects (3 px). Verify abstains on all 170 candidates, removing 3.46 FP per km² and also 18 real changes.
+  This is where nearly all of Verify's clean-imagery gain over its detector comes from.
 
-- **test_07: detector failure.** The learned detector finds almost nothing (F1 0.021; 31 candidates for 127
-  ground-truth objects), while CVA scores 0.491. This is a bright, arid city (median blue reflectance 0.24, about
-  twice the other cities). No training city resembles it, and the verification layer cannot recover changes the
-  detector never proposes.
-- **test_01: correct abstention, with a recall cost.** Phase correlation estimates a 5.7 px misregistration
-  between the dates, with a weak peak (0.16). After shifting, edge correlation between dates rises only from 0.19 to
-  0.24, against 0.63 for a well-registered city. This is more than the product will correct (3 px), so every object
-  gets "low" evidence quality and TerraMind Verify **abstains on all 306 candidates**. That removes all 6.48 FP per km²
-  but also 21 true changes.
-- **test_02 and test_06** have high FP rates for every method (2–25 per km²).
-- **No single model wins everywhere.** CVA beats the ensemble on F1 in 4 of 10 cities (test_00, test_03, test_07, test_09). A detector ensemble that includes a
-  classical method is a candidate improvement.
-
-The other generalisation result is in `exp3_cross_sensor.md` (Bolivia, out of distribution): corroborated water
-precision 0.959 vs 0.983 in distribution.
+The other generalisation result is in `exp3_cross_sensor.md` (Bolivia, out of distribution).
 
 ### Experiment 6: traceability and reproducibility
 
 **What is tested:**
 - `tests/integration/test_analysis_e2e.py` runs the same analysis twice and checks that the config hash and the
   output fingerprint (a SHA-256 over the outputs) are identical. It uses the spectral-difference test double, not
-  the trained ensemble;
+  the trained detector;
 - every observation's provenance names its imagery assets, model version and verifier;
-- the audit-log hash chain detects tampering (test edits a row).
+- the audit-log hash chain detects tampering.
 
-**What is recorded for this benchmark:**
-- data manifest, ensemble member and verifier SHA-256 hashes, and thread count, in `benchmark_results.json`;
-- the model cards record seeds, iterations, best iteration, torch and Python versions, and member hashes;
-- the loader refuses weights whose hash does not match the card (`tests/ml`).
+**What is recorded:**
+- data manifest, detector and verifier hashes, the detector-selection scores and both pools' policies, in
+  `benchmark_results.json`;
+- the model cards record seeds, iterations, best iteration, member hashes, and the pretrained checkpoint's source,
+  licence and SHA-256 (`59bfdff9…`);
+- the loader refuses weights whose hash does not match the card;
+- the pipeline disables a verifier that was fitted for a different change model.
 
 **Not tested:**
-- bit-exact reproducibility of *training* across machines (CPU thread scheduling makes float sums
-  non-deterministic);
+- bit-exact reproducibility of training across machines;
 - re-running the benchmark on another machine.
 
 ## 3. Limitations of this benchmark
 
-1. **The detector is weak.** Absolute F1 is 0.26 (ensemble) and 0.30 (verified), against roughly 0.4–0.6 reported
-   for OSCD in the literature (protocols differ). TerraMind's claim is about **verification relative to the same
-   detector**, not state-of-the-art detection.
-2. **OSCD is small:** 10 test cities, wide CIs, and labels that cover urban change only. "False positives" include
-   real non-urban change. For example, `vegetation_gain` candidates have claim precision 0.35; many are probably real
-   vegetation change that OSCD does not label.
-3. **OSCD has no acquisition dates, no provider cloud masks, and is L1C.** So this benchmark does not test the
-   temporal-persistence and SAR evidence; Experiments 2 and 3 cover those. Every object is capped at "medium"
-   evidence quality because the masks are heuristic. The product runs on L2A, a radiometric domain shift that is not
-   measured here.
-4. **The degradations are synthetic** and the cloud model is simple (see above).
-5. **Hyperparameters were not tuned.** Every model got the same short CPU training budget.
+1. **Detection is still weak in absolute terms.** Pixel F1 is 0.33, against roughly 0.4–0.6 reported for OSCD in
+   the literature (protocols differ). We do not claim state-of-the-art detection.
+2. **Three validation cities decide too much:** detector selection, thresholds, verifier fit and policy. The policy
+   thresholds remain degenerate, and the verifier is poorly calibrated on clean imagery.
+3. **OSCD is small** (10 test cities, wide intervals) and labels urban change only.
+4. **OSCD has no dates or provider cloud masks, and is L1C.** The pretrained encoder also saw L1C. The product runs
+   on L2A, a domain shift this benchmark does not measure.
+5. **The degradations are synthetic.** Both cloud generators are simple, even though they differ from each other.
+6. **The pretraining ablation is a single seed** without a matching single pretrained member, so the share of the
+   gain owed to pretraining is indicative only.
+7. **Licences.** The pretrained encoder weights are CC-BY-4.0 (attribution in the model card and README). The
+   fine-tuned weights are also derived from OSCD, whose licence restricts them to research use; they are not
+   committed.

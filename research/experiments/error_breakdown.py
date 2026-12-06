@@ -29,7 +29,14 @@ def size_bin(px: float) -> str:
 
 
 def main(path=ROOT / "research" / "benchmark_objects.csv"):
+    import json
+
     rows = list(csv.DictReader(open(path)))
+    # Only the product's candidate pool (chosen on validation); the file holds both pools.
+    meta = json.loads((ROOT / "research" / "benchmark_results.json").read_text())["meta"]
+    pool = meta.get("candidate_pool")
+    if pool and rows and "pool" in rows[0]:
+        rows = [r for r in rows if r["pool"] == pool]
     for r in rows:
         r["truth"] = int(r["truth"])
         r["area_px"] = float(r["area_px"])
@@ -37,7 +44,7 @@ def main(path=ROOT / "research" / "benchmark_objects.csv"):
     out = []
     p = out.append
     conds = list(dict.fromkeys(r["condition"] for r in rows))
-    p(f"_Generated from `{pathlib.Path(path).name}` ({len(rows)} candidate objects)._\n")
+    p(f"_Generated from `{pathlib.Path(path).name}` ({len(rows)} candidate objects, product pool `{pool}`)._\n")
 
     p("### E1 - decision vs truth, per condition\n")
     p(

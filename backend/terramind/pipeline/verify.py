@@ -28,7 +28,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .. import __version__
-from ..ai.change import objects_from_probability
+from ..ai.change import candidate_objects
 from ..ai.data import S2_MODEL_BANDS, normalise_pair
 from ..ai.evidence import PolicyConfig, alternative_explanations, assess, evidence_quality, spectral_category
 from ..ai.inference import ChangeEnsemble, load_ensemble, sha256_file
@@ -67,6 +67,14 @@ def _load_models(change_dir: str, verifier_path: str) -> tuple[ChangeEnsemble, O
     ens = load_ensemble(change_dir)
     vp = pathlib.Path(verifier_path)
     ver = ObjectVerifier.load(vp) if vp.exists() else None
+    if ver is not None and ver.meta.get("change_model") not in (None, ens.name):
+        # A verifier is fitted to one change model's outputs; using it with another would be miscalibrated.
+        log.warning(
+            "verifier was fitted for change model %r but %r is loaded; verifier disabled",
+            ver.meta.get("change_model"),
+            ens.name,
+        )
+        ver = None
     vmeta = {
         "path": str(vp.relative_to(REPO_ROOT)) if vp.exists() and REPO_ROOT in vp.parents else str(vp),
         "sha256": sha256_file(vp) if vp.exists() else None,
@@ -244,11 +252,22 @@ def run_analysis(db: Session, analysis: Analysis, progress=None) -> dict:
 
     det_thr = float((ver.meta.get("detection_threshold") if ver else None) or 0.5)
     min_px = int(analysis.config.get("min_object_pixels", 6))
-    labels, n = objects_from_probability(pred["prob"], det_thr, valid & aoi, min_px)
-    step("objects", detection_threshold=det_thr, min_pixels=min_px, n_objects=int(n))
+    pool = (ver.meta.get("candidate_pool") if ver else None) or "model"
+    labels, n, cva_only, cva_rel = candidate_objects(
+        pred["prob"], det_thr, an, bn, valid & aoi, min_px, use_cva=pool == "model+cva"
+    )
+    step(
+        "objects",
+        detection_threshold=det_thr,
+        min_pixels=min_px,
+        n_objects=int(n),
+        candidate_pool=pool,
+        n_classical_only=int(cva_only.sum()),
+    )
 
     idx_b, idx_a = spectral_indices(bb), spectral_indices(ba)
-    feats = object_features(labels, n, pred, idx_b, idx_a, an, bn)
+    cloud = mb["cloud"] | mb["shadow"] | ma["cloud"] | ma["shadow"]
+    feats = object_features(labels, n, pred, idx_b, idx_a, an, bn, cloud, cva_rel, cva_only)
     if ver is not None:
         conf = ver.predict_proba(feats)
         conf_method = "object verifier (logistic regression, fit on held-out validation cities)"
@@ -332,6 +351,12 @@ def run_analysis(db: Session, analysis: Analysis, progress=None) -> dict:
             )
         alts = alternative_explanations(f, eq, before.acquired_at, after.acquired_at, cfg, tev, platforms)
         status, reasons = assess(float(mc), eq, alts, tev, sev, cfg)
+        if f.get("cva_only"):
+            reasons = [
+                *reasons,
+                "proposed by the classical change-vector detector, not by the change model (model mean "
+                f"probability {f['p_mean']:.2f}); confidence comes from the object verifier",
+            ]
         counts[status] = counts.get(status, 0) + 1
         poly = to_lonlat(polys[k], grid.crs)
         evidence_assets = (
