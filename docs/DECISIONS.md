@@ -228,6 +228,6 @@ consequences, including what the decision costs.
   - Optional extra training data (`--extra-data`) is added to training only, in a validated format. It must not
     overlap the OSCD test cities, which the files cannot prove (no coordinates), so the notebook asks the user to
     check.
-  - Downloads are pinned by SHA-256. Weights stay in the user's Drive; only cards and tables may be pushed, to a
-    `colab/<run>` branch.
+  - Downloads are pinned by SHA-256. The public repository is cloned without credentials. Results and weights are
+    offered as downloads (Drive and a `colab/<run>` results branch are opt-in). Weights are never pushed to git.
 - **Result:** none yet. The notebook was smoke-tested end to end on CPU (tiny runs); no GPU numbers exist.
