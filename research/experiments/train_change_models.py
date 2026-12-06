@@ -5,6 +5,12 @@ Split protocol (no geographic leakage):
   * 3 OSCD training cities   -> validation (early stopping, calibration fitting)  [terramind.ai.data.OSCD_VAL_CITIES]
   * 10 OSCD test cities      -> never used here; evaluated only by run_benchmarks.py
 
+Optional extra training data (--extra-data DIR ...): .npz files with image1, image2 (13 Sentinel-2 L1C bands in
+OSCD order, uint16, same H x W) and mask (H x W, {0,1}). They are added to the training cities only; validation and
+test stay OSCD, so benchmark numbers remain comparable.
+
+Runs on CUDA when available (--device), with mixed precision there (--amp).
+
 Example:
   python research/experiments/train_change_models.py --arch fc_siam_diff --seeds 0 1 2 3 4 --out models/s2_fcsiamdiff_ens
 """
@@ -26,8 +32,10 @@ from scipy.optimize import minimize
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 from terramind.ai.data import (  # noqa: E402
+    OSCD_INDEX,
     OSCD_VAL_CITIES,
     S2_MODEL_BANDS,
+    ChangePair,
     load_oscd,
     normalise_pair,
     sample_patches,
@@ -36,6 +44,33 @@ from terramind.ai.data import (  # noqa: E402
 from terramind.ai.inference import sha256_file, sliding_logits  # noqa: E402
 from terramind.ai.metrics import confusion, prf, sum_confusions  # noqa: E402
 from terramind.ai.models import build_model, count_params  # noqa: E402
+
+PRETRAINED_SOURCES = {
+    "siam_resnet18": ("SSL4EO-S12 ResNet-18 MoCo", "https://huggingface.co/torchgeo/resnet18_sentinel2_all_moco"),
+    "siam_resnet50": ("SSL4EO-S12 ResNet-50 MoCo", "https://huggingface.co/torchgeo/resnet50_sentinel2_all_moco"),
+}
+
+
+def load_extra(dirs: list[str]) -> list[ChangePair]:
+    """Load extra training pairs; reject anything that does not match the documented format."""
+    pairs = []
+    for d in dirs:
+        files = sorted(pathlib.Path(d).glob("*.npz"))
+        if not files:
+            raise SystemExit(f"--extra-data {d}: no .npz files")
+        for f in files:
+            with np.load(f, allow_pickle=False) as z:
+                if not {"image1", "image2", "mask"} <= set(z.files):
+                    raise SystemExit(f"{f}: needs image1, image2, mask")
+                a, b, m = z["image1"], z["image2"], z["mask"]
+            if a.ndim != 3 or a.shape[0] != 13 or a.shape != b.shape or m.shape != a.shape[1:]:
+                raise SystemExit(
+                    f"{f}: expected image1/image2 (13,H,W) and mask (H,W); got {a.shape} {b.shape} {m.shape}"
+                )
+            if min(m.shape) < 32 or not np.isin(m, (0, 1)).all():
+                raise SystemExit(f"{f}: mask must be binary and at least 32 x 32")
+            pairs.append(ChangePair(f"extra:{f.stem}", a[OSCD_INDEX], b[OSCD_INDEX], m.astype(np.uint8)))
+    return pairs
 
 
 def dice_loss(logits, y, eps=1.0):
@@ -54,35 +89,57 @@ def evaluate(model, val_norm, val_pairs):
     return prf(sum_confusions(cs)), logits
 
 
-def train_one(arch, seed, train_pairs, train_norm, val_pairs, val_norm, iters, batch, patch, lr, log, pretrained=None):
+def train_one(
+    arch,
+    seed,
+    train_pairs,
+    train_norm,
+    val_pairs,
+    val_norm,
+    iters,
+    batch,
+    patch,
+    lr,
+    log,
+    pretrained=None,
+    device="cpu",
+    amp=False,
+    enc_lr=0.1,
+):
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     model = build_model(arch, len(S2_MODEL_BANDS))
     if pretrained:
-        # Pretrained encoder: 10x lower learning rate than the randomly initialised decoder.
+        # Pretrained encoder: lower learning rate (enc_lr x) than the randomly initialised decoder.
         model.load_ssl4eo(pretrained, S2_MODEL_BANDS)
+    model.to(device)
+    if pretrained:
         enc = {id(q) for q in model.encoder_parameters()}
         groups = [
-            {"params": [q for q in model.parameters() if id(q) in enc], "lr": lr * 0.1},
+            {"params": [q for q in model.parameters() if id(q) in enc], "lr": lr * enc_lr},
             {"params": [q for q in model.parameters() if id(q) not in enc], "lr": lr},
         ]
-        max_lr = [lr * 0.1, lr]
+        max_lr = [lr * enc_lr, lr]
     else:
         groups, max_lr = model.parameters(), lr
     opt = torch.optim.AdamW(groups, lr=lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=max_lr, total_steps=iters, pct_start=0.1)
+    scaler = torch.amp.GradScaler("cuda", enabled=amp)
     best = (-1.0, None, 0)
     t0 = time.time()
     eval_every = max(iters // 10, 50)
     for it in range(1, iters + 1):
         model.train()
         A, B, M = sample_patches(train_pairs, batch, patch, rng, normed=train_norm)
-        a, b, m = torch.from_numpy(A), torch.from_numpy(B), torch.from_numpy(M)
-        lg = model(a, b)
+        a, b, m = (torch.from_numpy(x).to(device, non_blocking=True) for x in (A, B, M))
+        with torch.autocast("cuda", dtype=torch.float16, enabled=amp):
+            lg = model(a, b)
+        lg = lg.float()
         loss = F.binary_cross_entropy_with_logits(lg, m) + 0.5 * dice_loss(lg, m)
-        opt.zero_grad()
-        loss.backward()
-        opt.step()
+        opt.zero_grad(set_to_none=True)
+        scaler.scale(loss).backward()
+        scaler.step(opt)
+        scaler.update()
         sched.step()
         if it % eval_every == 0 or it == iters:
             met, _ = evaluate(model, val_norm, val_pairs)
@@ -91,8 +148,9 @@ def train_one(arch, seed, train_pairs, train_norm, val_pairs, val_norm, iters, b
                 f"({time.time() - t0:.0f}s)"
             )
             if met["f1"] > best[0]:
-                best = (met["f1"], {k: v.clone() for k, v in model.state_dict().items()}, it)
+                best = (met["f1"], {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}, it)
     model.load_state_dict(best[1])
+    model.cpu()
     return model, {"seed": seed, "best_val_f1": best[0], "best_iter": best[2], "train_seconds": time.time() - t0}
 
 
@@ -125,8 +183,15 @@ def main():
     ap.add_argument("--data", default=str(ROOT / "data_cache/oscd/npz"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--threads", type=int, default=4)
-    ap.add_argument("--pretrained", default=None, help="SSL4EO-S12 ResNet-18 checkpoint (siam_resnet18 only)")
+    ap.add_argument("--pretrained", default=None, help="SSL4EO-S12 checkpoint matching --arch (siam_resnet18/50)")
+    ap.add_argument("--encoder-lr", type=float, default=0.1, help="encoder learning-rate factor when --pretrained")
+    ap.add_argument("--extra-data", nargs="*", default=[], help="directories of extra training .npz pairs")
+    ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--amp", action=argparse.BooleanOptionalAction, default=None, help="mixed precision (CUDA only)")
     a = ap.parse_args()
+    amp = (a.device.startswith("cuda")) if a.amp is None else (a.amp and a.device.startswith("cuda"))
+    if a.pretrained and a.arch not in PRETRAINED_SOURCES:
+        raise SystemExit(f"--pretrained is only supported for {sorted(PRETRAINED_SOURCES)}")
     torch.set_num_threads(a.threads)
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -139,15 +204,36 @@ def main():
 
     pairs = load_oscd(a.data, "train")
     tr, va = split_train_val(pairs)
-    log(f"train cities={[p.name for p in tr]} val cities={[p.name for p in va]}")
+    extra = load_extra(a.extra_data)
+    tr_cities = [p.name for p in tr]
+    tr = tr + extra
+    log(f"train cities={tr_cities} (+{len(extra)} extra pairs) val cities={[p.name for p in va]}")
+    log(f"device={a.device} amp={amp}")
     tr_norm = [normalise_pair(p.image1, p.image2) for p in tr]
     va_norm = [normalise_pair(p.image1, p.image2) for p in va]
     members, stats, member_logits = [], [], []
     for s in a.seeds:
-        m, st = train_one(a.arch, s, tr, tr_norm, va, va_norm, a.iters, a.batch, a.patch, a.lr, log, a.pretrained)
+        m, st = train_one(
+            a.arch,
+            s,
+            tr,
+            tr_norm,
+            va,
+            va_norm,
+            a.iters,
+            a.batch,
+            a.patch,
+            a.lr,
+            log,
+            a.pretrained,
+            a.device,
+            amp,
+            a.encoder_lr,
+        )
         fn = f"member_{s}.pt"
         torch.save(m.state_dict(), out / fn)
-        _, lgs = evaluate(m, va_norm, va)
+        _, lgs = evaluate(m.to(a.device), va_norm, va)
+        m.cpu()
         member_logits.append(lgs)
         members.append(fn)
         stats.append(st)
@@ -165,7 +251,12 @@ def main():
         "training": {
             "dataset": "OSCD (Daudt et al. 2018), HF mirror blanchon/OSCD_MSI",
             "processing_level": "L1C",
-            "train_cities": [p.name for p in tr],
+            "train_cities": tr_cities,
+            "extra_training_pairs": [
+                {"name": p.name, "shape": list(p.mask.shape), "change_fraction": float(p.mask.mean())} for p in extra
+            ],
+            "device": a.device,
+            "mixed_precision": amp,
             "val_cities": OSCD_VAL_CITIES,
             "test_cities": "OSCD official test split (10 cities), untouched during training",
             "iters": a.iters,
@@ -179,12 +270,12 @@ def main():
             "pretrained_encoder": None
             if not a.pretrained
             else {
-                "weights": "SSL4EO-S12 ResNet-18 MoCo, Sentinel-2 L1C 13 bands (Wang et al. 2022), via torchgeo",
-                "source": "https://huggingface.co/torchgeo/resnet18_sentinel2_all_moco",
+                "weights": f"{PRETRAINED_SOURCES[a.arch][0]}, Sentinel-2 L1C 13 bands (Wang et al. 2022), via torchgeo",
+                "source": PRETRAINED_SOURCES[a.arch][1],
                 "licence": "CC-BY-4.0",
                 "sha256": sha256_file(pathlib.Path(a.pretrained)),
                 "bands_kept": S2_MODEL_BANDS,
-                "encoder_lr_factor": 0.1,
+                "encoder_lr_factor": a.encoder_lr,
             },
             "members": stats,
             "torch": torch.__version__,
@@ -196,7 +287,9 @@ def main():
             "val_nll_after": nll1,
         },
         "limitations": [
-            "Trained on 11 cities of urban change only (OSCD); not validated for floods, fires or crops.",
+            "Trained on 11 OSCD cities of urban change"
+            + (f" plus {len(extra)} extra pairs" if extra else "")
+            + "; not validated for floods, fires or crops.",
             "Trained on L1C top-of-atmosphere reflectance; L2A input is a domain shift.",
             "10 m resolution: changes narrower than ~20 m are often undetectable.",
             "OSCD licence restricts use to research; commercial use requires separate training data.",

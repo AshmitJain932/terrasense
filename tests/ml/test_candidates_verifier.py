@@ -73,3 +73,38 @@ def test_siam_resnet18_shapes_any_size():
     for s in (32, 77):
         x = torch.zeros(1, 10, s, s)
         assert m(x, x).shape == (1, 1, s, s)
+
+
+def test_siam_resnet50_shapes_and_resnet18_keys_unchanged():
+    m = build_model("siam_resnet50", 10).eval()
+    x = torch.zeros(1, 10, 45, 45)
+    assert m(x, x).shape == (1, 1, 45, 45)
+    # The ResNet-18 variant must keep the state-dict keys of the committed checkpoints.
+    keys = set(build_model("siam_resnet18", 10).state_dict())
+    assert not any(k.startswith("reduce.") for k in keys) and "dec.0.up.weight" in keys
+
+
+def test_extra_training_data_is_validated(tmp_path):
+    import importlib.util
+    import pathlib
+
+    import pytest
+
+    path = pathlib.Path(__file__).resolve().parents[2] / "research/experiments/train_change_models.py"
+    spec = importlib.util.spec_from_file_location("train_change_models", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    ok, bad = tmp_path / "ok", tmp_path / "bad"
+    ok.mkdir()
+    bad.mkdir()
+    img = np.ones((13, 40, 40), np.uint16)
+    mask = np.zeros((40, 40), np.uint8)
+    np.savez(ok / "p.npz", image1=img, image2=img, mask=mask)
+    pairs = mod.load_extra([str(ok)])
+    assert len(pairs) == 1 and pairs[0].image1.shape == (10, 40, 40)
+    np.savez(bad / "p.npz", image1=img[:10], image2=img[:10], mask=mask)
+    with pytest.raises(SystemExit):
+        mod.load_extra([str(bad)])
+    np.savez(bad / "p.npz", image1=img, image2=img, mask=mask + 2)
+    with pytest.raises(SystemExit):
+        mod.load_extra([str(bad)])

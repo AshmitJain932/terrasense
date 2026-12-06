@@ -18,6 +18,8 @@ NAMES = {
     "fc_siam_diff_ens": "FC-Siam-diff ensemble ×5 (previous detector)",
     "siam_resnet18_ssl4eo_ens": "Siam-ResNet18, SSL4EO-pretrained, ensemble ×3",
     "siam_resnet18_scratch": "Siam-ResNet18, no pretraining, 1 member (ablation)",
+    "siam_resnet50_ssl4eo_ens": "Siam-ResNet50, SSL4EO-pretrained, ensemble",
+    "siam_resnet50_ssl4eo_extra": "Siam-ResNet50, SSL4EO-pretrained, + extra training data",
     "terramind_ensemble": "TerraMind detector ensemble (calibrated; see detector line)",
     "terramind_verify": "**TerraMind Verify**, model candidates",
     "terramind_verify_cva": "**TerraMind Verify**, model + CVA candidates",
@@ -71,6 +73,7 @@ def main(path=ROOT / "research" / "benchmark_results.json"):
     p("\n### Table 2 - robustness to degraded inputs\n")
     p("Pixel F1 / object precision / FP objects per km² / GT objects found.\n")
     methods = [m for m in NAMES if any(r["method"] == m for r in rows)]
+    methods += sorted({r["method"] for r in rows} - set(methods))
     p("| Method | " + " | ".join(f"`{c}`" for c in conds) + " |")
     p("|---|" + "---|" * len(conds))
     for m in methods:

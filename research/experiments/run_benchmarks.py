@@ -142,6 +142,9 @@ def refl_dict(img: np.ndarray) -> dict[str, np.ndarray]:
 
 
 # ------------------------------------------------------------------------------------------------ inference
+DEVICE = "cpu"  # set from --device in main()
+
+
 def ens_key(d: str) -> str:
     return d.removeprefix("s2_")
 
@@ -158,7 +161,7 @@ def select_detector(models_dir: pathlib.Path, candidates: list[str], val) -> tup
         if not (models_dir / d / "card.json").exists():
             print(f"WARNING: detector candidate {d} missing", flush=True)
             continue
-        ens = load_ensemble(models_dir / d)
+        ens = load_ensemble(models_dir / d, DEVICE)
         probs = [ens_prob(ens, *normalise_pair(p.image1, p.image2)) for p in val]
         scores[d] = best_threshold(probs, [p.mask.astype(bool) for p in val])
     best = max(scores, key=lambda k: scores[k][1])
@@ -167,17 +170,17 @@ def select_detector(models_dir: pathlib.Path, candidates: list[str], val) -> tup
 
 class Runner:
     def __init__(self, models_dir: pathlib.Path, detector: str = "s2_fc_siam_diff_ens", compare=()):
-        self.ens = load_ensemble(models_dir / detector)
+        self.ens = load_ensemble(models_dir / detector, DEVICE)
         self.compare = {}
         for d in compare:
             if d != detector and (models_dir / d / "card.json").exists():
-                self.compare[ens_key(d)] = load_ensemble(models_dir / d)
+                self.compare[ens_key(d)] = load_ensemble(models_dir / d, DEVICE)
         fcsd = "s2_fc_siam_diff_ens"
-        self.fcsd_member0 = (self.ens if detector == fcsd else load_ensemble(models_dir / fcsd)).members[0]
+        self.fcsd_member0 = (self.ens if detector == fcsd else load_ensemble(models_dir / fcsd, DEVICE)).members[0]
         self.singles = {}
         for name, d in (("fc_ef", "s2_fc_ef"), ("bit_lite", "s2_bit_lite")):
             if (models_dir / d / "card.json").exists():
-                self.singles[name] = load_ensemble(models_dir / d).members[0]
+                self.singles[name] = load_ensemble(models_dir / d, DEVICE).members[0]
             else:
                 print(f"WARNING: {d} missing - {name} will be skipped", flush=True)
 
@@ -379,8 +382,11 @@ def main():
     ap.add_argument("--val-only", action="store_true", help="stop after validation fitting (development)")
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = ap.parse_args()
     torch.set_num_threads(a.threads)
+    global DEVICE
+    DEVICE = a.device
     models_dir, out_dir = pathlib.Path(a.models), pathlib.Path(a.out)
     _, val = split_train_val(load_oscd(a.data, "train"))
     test = load_oscd(a.data, "test")

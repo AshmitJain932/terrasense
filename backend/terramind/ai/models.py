@@ -181,16 +181,24 @@ class BITLite(nn.Module):
 SSL4EO_S2_BANDS = ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B8A", "B09", "B10", "B11", "B12"]
 
 
-class SiamResNet18(nn.Module):
-    def __init__(self, in_ch: int, p_drop: float = 0.2):
-        super().__init__()
-        from torchvision.models import resnet18
+class SiamResNet(nn.Module):
+    """Siamese ResNet (layers 1-3) with |fa - fb| at every scale, a full-resolution branch and a U-Net decoder.
 
-        r = resnet18(weights=None)
+    ``variant`` is "resnet18" or "resnet50"; both accept SSL4EO-S12 Sentinel-2 weights via :meth:`load_ssl4eo`.
+    """
+
+    CHANNELS = {"resnet18": (64, 128, 256), "resnet50": (256, 512, 1024)}
+
+    def __init__(self, in_ch: int, variant: str = "resnet18", p_drop: float = 0.2):
+        super().__init__()
+        import torchvision.models as tvm
+
+        r = getattr(tvm, variant)(weights=None)
+        c1, c2, c3 = self.CHANNELS[variant]
         r.conv1 = nn.Conv2d(in_ch, 64, 7, 2, 3, bias=False)
         self.stem = nn.Sequential(r.conv1, r.bn1, r.relu)  # /2, 64
         self.pool = r.maxpool
-        self.layer1, self.layer2, self.layer3 = r.layer1, r.layer2, r.layer3  # /4 64, /8 128, /16 256
+        self.layer1, self.layer2, self.layer3 = r.layer1, r.layer2, r.layer3  # /4 c1, /8 c2, /16 c3
         self.full = _conv_block(in_ch, 32, 2, 0.0)  # full-resolution branch (not pretrained)
 
         def up(cin, cskip, cout):
@@ -198,7 +206,13 @@ class SiamResNet18(nn.Module):
                 {"up": nn.ConvTranspose2d(cin, cin, 2, stride=2), "blk": _conv_block(cin + cskip, cout, 2, p_drop)}
             )
 
-        self.dec = nn.ModuleList([up(256, 128, 128), up(128, 64, 64), up(64, 64, 48), up(48, 32, 32)])
+        if variant == "resnet18":
+            self.reduce = None
+            d3, d2, d1 = c3, c2, c1
+        else:  # 1x1 projections keep the decoder the same size as the ResNet-18 one
+            d3, d2, d1 = 256, 128, 64
+            self.reduce = nn.ModuleList([nn.Conv2d(c, d, 1) for c, d in ((c1, d1), (c2, d2), (c3, d3))])
+        self.dec = nn.ModuleList([up(d3, d2, 128), up(128, d1, 64), up(64, 64, 48), up(48, 32, 32)])
         self.head = nn.Conv2d(32, 1, 1)
 
     def encoder_parameters(self):
@@ -206,7 +220,7 @@ class SiamResNet18(nn.Module):
             yield from m.parameters()
 
     def load_ssl4eo(self, path: str, bands: list[str]) -> None:
-        """Load SSL4EO-S12 ResNet-18 weights, keeping the first-layer filters of ``bands`` only."""
+        """Load SSL4EO-S12 ResNet weights, keeping the first-layer filters of ``bands`` only."""
         sd = torch.load(path, map_location="cpu", weights_only=True)
         idx = [SSL4EO_S2_BANDS.index(b) for b in bands]
         sd["conv1.weight"] = sd["conv1.weight"][:, idx]
@@ -221,6 +235,8 @@ class SiamResNet18(nn.Module):
         f2 = self.layer1(self.pool(f1))
         f3 = self.layer2(f2)
         f4 = self.layer3(f3)
+        if self.reduce is not None:
+            f2, f3, f4 = (r(f) for r, f in zip(self.reduce, (f2, f3, f4)))
         return [self.full(x), f1, f2, f3, f4]
 
     def forward(self, a, b):
@@ -233,7 +249,23 @@ class SiamResNet18(nn.Module):
         return self.head(x)
 
 
-ARCHITECTURES = {"fc_ef": FCEF, "fc_siam_diff": FCSiamDiff, "bit_lite": BITLite, "siam_resnet18": SiamResNet18}
+class SiamResNet18(SiamResNet):
+    def __init__(self, in_ch: int, p_drop: float = 0.2):
+        super().__init__(in_ch, "resnet18", p_drop)
+
+
+class SiamResNet50(SiamResNet):
+    def __init__(self, in_ch: int, p_drop: float = 0.2):
+        super().__init__(in_ch, "resnet50", p_drop)
+
+
+ARCHITECTURES = {
+    "fc_ef": FCEF,
+    "fc_siam_diff": FCSiamDiff,
+    "bit_lite": BITLite,
+    "siam_resnet18": SiamResNet18,
+    "siam_resnet50": SiamResNet50,
+}
 
 
 def build_model(arch: str, in_ch: int) -> nn.Module:

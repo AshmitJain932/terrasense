@@ -213,3 +213,21 @@ consequences, including what the decision costs.
     Pretraining adds a smaller step that the single-seed control cannot cleanly separate from ensembling.
 - **Not done (needs a GPU):** larger-scale training on more diverse labelled data, and self-supervised pretraining on
   the product's own L2A domain.
+
+
+## D18. GPU training notebook and a ResNet-50 candidate
+
+- **Context:** the next accuracy steps (a larger backbone, longer training, more training data) are too slow on the
+  development machine's CPU.
+- **Decision:**
+  - `notebooks/colab_train_detector.ipynb` reproduces the comparison models on a Colab GPU and trains a Siamese
+    ResNet-50 (SSL4EO-S12 MoCo encoder, torchgeo checkpoint `df8b932e…`, CC-BY-4.0, 1×1 projections to keep the
+    decoder size; ×5, 5000 iterations). It then runs the unchanged benchmark.
+  - Selection keeps the fixed validation rule. A new model that is not better on the 3 validation cities is not
+    selected, however it does on test.
+  - Optional extra training data (`--extra-data`) is added to training only, in a validated format. It must not
+    overlap the OSCD test cities, which the files cannot prove (no coordinates), so the notebook asks the user to
+    check.
+  - Downloads are pinned by SHA-256. Weights stay in the user's Drive; only cards and tables may be pushed, to a
+    `colab/<run>` branch.
+- **Result:** none yet. The notebook was smoke-tested end to end on CPU (tiny runs); no GPU numbers exist.

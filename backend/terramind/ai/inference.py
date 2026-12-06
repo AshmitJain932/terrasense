@@ -18,6 +18,7 @@ def sliding_logits(
 ) -> np.ndarray:
     """Run a change model over a full image with overlapping tiles and cosine blending. Returns (H, W) logits."""
     model.eval()
+    dev = next(model.parameters()).device
     C, H, W = a.shape
     out = np.zeros((H, W), np.float32)
     wsum = np.zeros((H, W), np.float32)
@@ -33,9 +34,9 @@ def sliding_logits(
     with torch.no_grad():
         for y in ys:
             for x in xs:
-                ta = torch.from_numpy(np.ascontiguousarray(a[:, y : y + th, x : x + tw]))[None]
-                tb = torch.from_numpy(np.ascontiguousarray(b[:, y : y + th, x : x + tw]))[None]
-                lg = model(ta, tb)[0, 0].numpy()
+                ta = torch.from_numpy(np.ascontiguousarray(a[:, y : y + th, x : x + tw]))[None].to(dev)
+                tb = torch.from_numpy(np.ascontiguousarray(b[:, y : y + th, x : x + tw]))[None].to(dev)
+                lg = model(ta, tb)[0, 0].float().cpu().numpy()
                 out[y : y + th, x : x + tw] += lg * win
                 wsum[y : y + th, x : x + tw] += win
     return out / wsum
@@ -97,8 +98,8 @@ def _binary_entropy(p):
     return -(p * np.log(p) + (1 - p) * np.log(1 - p))
 
 
-def load_ensemble(model_dir: str | pathlib.Path) -> ChangeEnsemble:
-    """Load an ensemble from a directory containing card.json and member_*.pt weights."""
+def load_ensemble(model_dir: str | pathlib.Path, device: str = "cpu") -> ChangeEnsemble:
+    """Load an ensemble from a directory containing card.json and member_*.pt weights (onto ``device``)."""
     model_dir = pathlib.Path(model_dir)
     card = json.loads((model_dir / "card.json").read_text())
     members, hashes = [], []
@@ -107,7 +108,7 @@ def load_ensemble(model_dir: str | pathlib.Path) -> ChangeEnsemble:
         hashes.append(sha256_file(p))
         m = build_model(card["arch"], len(card["bands"]))
         m.load_state_dict(torch.load(p, map_location="cpu", weights_only=True))
-        m.eval()
+        m.to(device).eval()
         members.append(m)
     exp = card.get("member_sha256")
     if exp and exp != hashes:

@@ -111,6 +111,12 @@ same way; the benchmark uses them as comparison methods.
 python research/experiments/run_benchmarks.py
 ```
 
+**On a GPU (Google Colab):** `notebooks/colab_train_detector.ipynb` does all of the above in one run. It retrains the
+comparison models and trains a larger candidate (Siamese ResNet-50, SSL4EO-pretrained, ×5), with optional extra
+training data. It then re-runs the benchmark, where validation picks the detector. Weights stay in your Google Drive;
+results can be pushed to a `colab/<run>` branch. Instructions are in the notebook's first cell. Both scripts use CUDA
+automatically when it is available (`--device`, mixed precision via `--amp`).
+
 `run_benchmarks.py` also selects the detector (best validation pixel F1), fits the object verifier, the policy
 thresholds and the candidate pool on the validation cities, and writes `models/s2_object_verifier/`.
 
