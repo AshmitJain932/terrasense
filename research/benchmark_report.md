@@ -2,8 +2,8 @@
 
 **Bottom line.**
 - **What improved.** On the 10 OSCD test cities, TerraMind Verify now claims changes with **object precision
-  0.838** and **0.17 false-positive objects per km²**. The previous release, with the same protocol, had 0.628 and
-  0.58. It finds 33.5% of ground-truth objects (previously 36.1%).
+  0.839** and **0.17 false-positive objects per km²**. The previous release, with the same protocol, had 0.628 and
+  0.58. It finds 33.8% of ground-truth objects (previously 36.1%).
 - **Where the improvement comes from.** Mostly from a new detector: a Siamese ResNet-18 U-Net whose encoder starts
   from self-supervised Sentinel-2 weights (SSL4EO-S12). Its pixel F1 is **0.330** (previous detector 0.259).
   Absolute detection is still weak (see the limitations).
@@ -18,10 +18,11 @@
   did not reproduce, so one earlier ablation claim is withdrawn.
 
 Except for Experiment 7, all numbers come from one run of `research/experiments/run_benchmarks.py`:
-- created 2026-12-06 17:53 UTC, on top of commit `0a18bba` plus the changes described in `docs/DECISIONS.md` D16–D17;
+- created 2026-12-06 20:35 UTC, on top of commit `0a18bba` plus the changes described in `docs/DECISIONS.md` D16–D17
+  and D20 (heuristic cloud masks cannot reject; the only decisions this changed are rejections);
 - data manifest sha256 `ee482cc8…`;
 - detector version `334be14e05fa167c`;
-- verifier sha256 `a2a524c4…`.
+- verifier sha256 `3b5285b0…`.
 
 They are rendered by `make_report_tables.py` into `benchmark_tables.md` (tables 1–5) and by `error_breakdown.py`
 into `error_tables.md`; every number here can be traced to those files. The previous run's report is in the git
@@ -66,7 +67,7 @@ All learned models trained for 2,500 iterations on CPU.
 | FC-Siam-diff ×5 (previous detector) | 0.329 | 0.173 | 0.227 [0.085, 0.408] | 720 | 0.425 | 1.35 [0.43, 2.91] | 0.355 |
 | Siam-ResNet18, no pretraining ×1 | 0.533 | 0.210 | 0.301 [0.157, 0.447] | 574 | 0.538 | 0.86 [0.25, 1.97] | 0.338 |
 | **TerraMind detector** (pretrained ×3) | 0.651 | 0.221 | **0.330** [0.175, 0.489] | 514 | 0.599 | 0.67 [0.15, 1.61] | 0.379 |
-| **TerraMind Verify** | **0.841** | 0.200 | 0.323 [0.161, 0.490] | 328 | **0.838** | **0.17** [0.09, 0.25] | 0.335 |
+| **TerraMind Verify** | **0.841** | 0.200 | 0.323 [0.161, 0.490] | 330 | **0.839** | **0.17** [0.09, 0.25] | 0.338 |
 | Verify + CVA candidates | 0.221 | 0.279 | 0.247 [0.096, 0.408] | 402 | 0.488 | 0.67 [0.30, 1.32] | 0.363 |
 
 How to read this:
@@ -78,17 +79,18 @@ How to read this:
     which suggested that most of the gain came from the architecture. Retrained with the same recipe, the same
     control reached only 0.172 on test. Single-seed test results vary too much to split the gain between
     architecture, pretraining and ensembling.
-- **Verify vs its own detector.** Verify claims 328 of 514 candidates: precision rises from 0.599 to 0.838 and FP
+- **Verify vs its own detector.** Verify claims 330 of 514 candidates: precision rises from 0.599 to 0.839 and FP
   per km² falls from 0.67 to 0.17. This is the most robust result in the table: the FP interval [0.09, 0.25] does
   not overlap the previous release's [0.31, 1.03].
   - *Caveat:* 170 of the 184 abstentions come from a single misregistered city (test_01; see Experiment 5).
-    Elsewhere Verify claims nearly everything the detector proposes. Two objects were rejected, both real, by the
-    cloud/shadow rule: the heuristic mask flagged bright new surfaces as cloud.
+    Elsewhere Verify claims nearly everything the detector proposes. No object is rejected. Before D20, two real
+    changes were rejected by the cloud/shadow rule (the heuristic mask flagged bright new surfaces as cloud); a
+    heuristic mask can no longer reject on its own, and both are now claimed.
 - **Pixel F1 intervals still overlap widely** across all learned methods (10 test cities). Differences in pixel F1
   are not statistically resolved.
 - **Classical candidates (CVA pool) do not pay off overall.**
   - Adding 3,727 CVA-only candidates led to 262 CVA-only claims, mostly false. Precision falls to 0.488.
-  - Recall barely rises (0.335 → 0.363). The validation rule rejected this pool (F0.5 0.22 vs 0.28) before the
+  - Recall barely rises (0.338 → 0.363). The validation rule rejected this pool (F0.5 0.22 vs 0.28) before the
     test set was seen.
   - It does help in the city the detector misses (test_07; see Experiment 5).
 
@@ -102,7 +104,7 @@ Pixel F1 / object precision / FP objects per km² / GT objects found:
 | FC-Siam-diff ×5 (previous) | 0.227 / 0.425 / 1.35 / 0.355 | 0.126 / 0.267 / 2.18 / 0.452 | 0.235 / 0.414 / 1.55 / 0.379 | 0.225 / 0.424 / 1.33 / 0.341 |
 | Siam-ResNet18, no pretraining | 0.301 / 0.538 / 0.86 / 0.338 | 0.176 / 0.296 / 1.86 / 0.465 | 0.314 / 0.510 / 0.99 / 0.366 | 0.313 / 0.575 / 0.75 / 0.332 |
 | **TerraMind detector** | 0.330 / 0.599 / 0.67 / 0.379 | 0.215 / 0.285 / 2.23 / 0.455 | 0.336 / 0.603 / 0.67 / 0.390 | 0.337 / 0.625 / 0.62 / 0.376 |
-| **TerraMind Verify** | 0.323 / 0.838 / 0.17 / 0.335 | 0.157 / **0.743 / 0.21** / 0.236 | 0.330 / 0.849 / 0.17 / 0.349 | 0.326 / 0.839 / 0.18 / 0.340 |
+| **TerraMind Verify** | 0.323 / 0.839 / 0.17 / 0.338 | 0.157 / **0.743 / 0.21** / 0.236 | 0.331 / 0.850 / 0.17 / 0.350 | 0.327 / 0.841 / 0.18 / 0.343 |
 | Verify + CVA candidates | 0.247 / 0.488 / 0.67 / 0.363 | 0.144 / 0.808 / 0.06 / 0.127 | 0.237 / 0.481 / 0.67 / 0.335 | 0.251 / 0.492 / 0.65 / 0.343 |
 
 FC-EF, BIT-lite and FC-Siam-diff ×1 are in `benchmark_tables.md`.
@@ -157,22 +159,22 @@ the per-city AUC is ranking quality within one scene.
 
 - **Thresholds.** The selection procedure again chose `tau_supported` = 0.05 and `tau_reject` = 0.01. With 3
   validation cities, F0.5 favoured the lowest threshold.
-- **Effect.** No object falls below `tau_reject`, so the verifier changes no decision. The 2 clean-imagery
-  rejections come from the cloud/shadow rule, and claims are decided by evidence quality and alternative
-  explanations.
+- **Effect.** No object falls below `tau_reject`, so the verifier changes no decision. No clean-imagery object
+  is rejected (D20), and claims are decided by evidence quality and alternative explanations.
 
 **Post-hoc sensitivity, test set; NOT used for any choice.** The table applies a further confidence threshold to the
-328 clean-imagery claims (computed from `benchmark_objects.csv`):
+330 clean-imagery claims (computed from `benchmark_objects.csv`):
 
 | Extra threshold | Score | Claims | Claim precision | Share of true candidates claimed |
 |---|---|---|---|---|
-| none (the selected policy) | – | 328 | 0.838 | 0.893 |
+| none (the selected policy) | – | 330 | 0.839 | 0.899 |
 | 0.30 | verifier | 280 | 0.854 | 0.776 |
-| 0.30 | p_mean | 91 | 0.945 | 0.279 |
+| 0.30 | p_mean | 93 | 0.946 | 0.286 |
 | 0.50 | verifier | 1 | – | 0.003 |
 
 Because the verifier's probabilities are compressed, no useful high-precision operating point exists at the usual
-thresholds. A larger validation pool is still the fix (nested leave-one-city-out over all 14 training cities).
+thresholds. A larger validation pool is still the fix: the cross-validation protocol (D19,
+`notebooks/colab_cross_validation.ipynb`) fits on all 14 training cities.
 
 ### Experiment 5: geographic generalisation (per test city, condition `none`)
 
@@ -254,7 +256,7 @@ committed. **The product is unchanged:** it keeps the CPU-trained ResNet-18 ense
 | Clean test | CPU run (main tables) | GPU re-run |
 |---|---|---|
 | Selected detector, pixel F1 / object precision | 0.330 / 0.599 | 0.304 / 0.593 |
-| **Verify**: object precision / FP per km² / GT objects found | 0.838 / 0.17 / 0.335 | 0.854 / 0.17 / 0.350 |
+| **Verify**: object precision / FP per km² / GT objects found | 0.839 / 0.17 / 0.338 | 0.854 / 0.17 / 0.350 |
 | FC-Siam-diff ×5, pixel F1 | 0.227 | 0.226 |
 | *Single models*, pixel F1: Siam-ResNet18 no pretraining / BIT-lite / FC-Siam-diff ×1 | 0.301 / 0.161 / 0.208 | 0.172 / 0.353 / 0.302 |
 

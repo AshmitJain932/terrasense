@@ -175,7 +175,7 @@ none,model+cva,test_00,150,10.0,1,0.0261,0.1381,0,insufficient_evidence,0.8,medi
 none,model+cva,test_00,151,56.0,1,0.0353,0.1798,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.44,0.00179
 none,model+cva,test_00,152,15.0,1,0.0062,0.1456,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00014
 none,model+cva,test_00,153,43.0,1,0.017,0.1714,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.643,0.00317
-none,model+cva,test_00,154,19.0,1,0.0039,0.1148,0,likely_false_positive,0.6316,medium,surface_change,cloud_or_shadow,0.211,0.053,0.933,0.00012
+none,model+cva,test_00,154,19.0,1,0.0039,0.1148,0,insufficient_evidence,0.6316,medium,surface_change,cloud_or_shadow,0.211,0.053,0.933,0.00012
 none,model+cva,test_00,155,26.0,1,0.1078,0.166,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.675,0.00748
 none,model+cva,test_00,156,7.0,1,0.0043,0.1293,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.286,1.0,0.00012
 none,model+cva,test_00,157,89.0,1,0.0193,0.1909,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.067,0.414,0.00033
@@ -184,7 +184,7 @@ none,model+cva,test_00,159,97.0,1,0.005,0.1781,0,insufficient_evidence,0.7505,me
 none,model+cva,test_00,160,80.0,1,0.0075,0.1302,0,insufficient_evidence,0.57,low,surface_change,cloud_or_shadow,0.287,0.1,0.262,0.00028
 none,model+cva,test_00,161,17.0,1,0.0098,0.0933,0,insufficient_evidence,0.5176,low,surface_change,cloud_or_shadow,0.353,0.118,1.0,0.00033
 none,model+cva,test_00,162,19.0,1,0.0044,0.1508,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.661,0.00015
-none,model+cva,test_00,163,40.0,1,0.0043,0.1309,0,likely_false_positive,0.64,medium,surface_change,cloud_or_shadow,0.2,0.05,0.641,5e-05
+none,model+cva,test_00,163,40.0,1,0.0043,0.1309,0,insufficient_evidence,0.64,medium,surface_change,cloud_or_shadow,0.2,0.05,0.641,5e-05
 none,model+cva,test_00,164,15.0,1,0.0031,0.1454,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.962,0.00012
 none,model+cva,test_00,165,21.0,1,0.0045,0.1531,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,0.913,5e-05
 none,model+cva,test_00,166,6.0,1,0.0039,0.1262,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.5,1.0,0.00034
@@ -208,7 +208,7 @@ none,model+cva,test_00,183,57.0,1,0.0074,0.1779,0,insufficient_evidence,0.8,medi
 none,model+cva,test_00,184,26.0,1,0.0076,0.0818,0,insufficient_evidence,0.4,low,surface_change,cloud_or_shadow,0.5,0.192,0.905,9e-05
 none,model+cva,test_00,185,18.0,1,0.0138,0.1502,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.444,0.698,0.00529
 none,model+cva,test_00,186,188.0,1,0.0041,0.211,0,supported,0.8,medium,built_or_bare_increase,,0.0,0.0,0.319,9e-05
-none,model+cva,test_00,187,53.0,1,0.0055,0.1289,0,likely_false_positive,0.6038,medium,surface_change,cloud_or_shadow,0.245,0.094,0.36,7e-05
+none,model+cva,test_00,187,53.0,1,0.0055,0.1289,0,insufficient_evidence,0.6038,medium,surface_change,cloud_or_shadow,0.245,0.094,0.36,7e-05
 none,model+cva,test_00,188,17.0,1,0.0066,0.0733,0,insufficient_evidence,0.3765,low,surface_change,cloud_or_shadow,0.529,0.235,0.949,0.00012
 none,model+cva,test_00,189,28.0,1,0.0056,0.16,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.521,0.00019
 none,model+cva,test_00,190,114.0,1,0.0051,0.1925,0,insufficient_evidence,0.786,medium,surface_change,,0.018,0.202,0.276,0.00015
@@ -247,7 +247,7 @@ none,model+cva,test_00,222,17.0,1,0.0395,0.1508,0,insufficient_evidence,0.8,medi
 none,model+cva,test_00,223,13.0,1,0.0071,0.129,0,insufficient_evidence,0.7385,medium,surface_change,cloud_or_shadow,0.077,0.0,1.0,9e-05
 none,model+cva,test_00,224,29.0,1,0.0051,0.1608,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.633,0.00022
 none,model+cva,test_00,225,17.0,1,0.007,0.1484,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.176,1.0,0.00023
-none,model+cva,test_00,226,32.0,1,0.0065,0.1184,0,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.094,0.76,0.00039
+none,model+cva,test_00,226,32.0,1,0.0065,0.1184,0,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.094,0.76,0.00039
 none,model+cva,test_00,227,675.0,1,0.016,0.2528,1,supported,0.8,medium,vegetation_gain,,0.0,0.046,0.099,0.00204
 none,model+cva,test_00,228,12.0,1,0.0053,0.1406,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.083,1.0,7e-05
 none,model+cva,test_00,229,11.0,1,0.0065,0.1388,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.091,1.0,0.00022
@@ -332,7 +332,7 @@ none,model+cva,test_00,307,57.0,1,0.0043,0.1665,0,insufficient_evidence,0.7446,m
 none,model+cva,test_00,308,6.0,1,0.0109,0.0808,0,insufficient_evidence,0.5333,low,vegetation_gain,cloud_or_shadow,0.333,0.0,1.0,0.00012
 none,model+cva,test_00,309,20.0,1,0.0033,0.1519,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.3,0.776,0.00028
 none,model+cva,test_00,310,7.0,1,0.0154,0.13,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00128
-none,model+cva,test_00,311,10.0,1,0.0042,0.1052,0,likely_false_positive,0.64,medium,surface_change,cloud_or_shadow,0.2,0.0,1.0,9e-05
+none,model+cva,test_00,311,10.0,1,0.0042,0.1052,0,insufficient_evidence,0.64,medium,surface_change,cloud_or_shadow,0.2,0.0,1.0,9e-05
 none,model+cva,test_00,312,36.0,1,0.0129,0.1667,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.111,0.785,0.00075
 none,model+cva,test_00,313,852.0,1,0.0054,0.2549,0,insufficient_evidence,0.5015,low,vegetation_gain,snow,0.016,0.004,0.08,0.0001
 none,model+cva,test_00,314,14.0,1,0.0024,0.1438,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.898,0.00018
@@ -1593,7 +1593,7 @@ none,model+cva,test_02,221,33.0,1,0.0037,0.1638,0,insufficient_evidence,0.8,medi
 none,model+cva,test_02,222,15.0,1,0.0047,0.1455,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.2,1.0,0.00011
 none,model+cva,test_02,223,17.0,1,0.0033,0.1482,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.739,0.00019
 none,model+cva,test_02,224,17.0,1,0.0036,0.1482,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.118,0.834,0.00016
-none,model+cva,test_02,225,12.0,1,0.0066,0.1013,0,likely_false_positive,0.6,medium,built_or_bare_increase,cloud_or_shadow,0.25,0.5,1.0,7e-05
+none,model+cva,test_02,225,12.0,1,0.0066,0.1013,0,insufficient_evidence,0.6,medium,built_or_bare_increase,cloud_or_shadow,0.25,0.5,1.0,7e-05
 none,model+cva,test_02,226,336.0,1,0.0037,0.2287,0,supported,0.8,medium,surface_change,,0.0,0.077,0.161,0.00011
 none,model+cva,test_02,227,42.0,1,0.0039,0.1698,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.515,0.00031
 none,model+cva,test_02,228,747.0,1,0.0037,0.2504,0,supported,0.7871,medium,surface_change,,0.016,0.072,0.053,0.0002
@@ -1605,7 +1605,7 @@ none,model+cva,test_02,233,11.0,1,0.0059,0.1388,0,insufficient_evidence,0.8,medi
 none,model+cva,test_02,234,12.0,1,0.0055,0.1406,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,0.00043
 none,model+cva,test_02,235,6.0,1,0.0035,0.1262,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,2e-05
 none,model+cva,test_02,236,4875.0,1,0.0035,0.3235,0,supported,0.8,medium,surface_change,,0.0,0.028,0.016,0.00018
-none,model+cva,test_02,237,220.0,1,0.0565,0.1613,0,likely_false_positive,0.6036,medium,surface_change,cloud_or_shadow,0.245,0.173,0.411,0.00632
+none,model+cva,test_02,237,220.0,1,0.0565,0.1613,0,insufficient_evidence,0.6036,medium,surface_change,cloud_or_shadow,0.245,0.173,0.411,0.00632
 none,model+cva,test_02,238,25.0,1,0.0036,0.1571,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.04,0.97,0.00017
 none,model+cva,test_02,239,106.0,1,0.0035,0.1944,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.113,0.198,0.00014
 none,model+cva,test_02,240,9.0,1,0.004,0.1344,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,7e-05
@@ -2056,7 +2056,7 @@ none,model+cva,test_03,119,6.0,1,0.0061,0.0315,0,insufficient_evidence,0.0,unusa
 none,model+cva,test_03,120,27.0,1,0.0032,0.1589,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.769,0.00046
 none,model+cva,test_03,121,38.0,1,0.0027,0.1465,0,insufficient_evidence,0.7158,medium,surface_change,cloud_or_shadow,0.105,0.0,0.568,0.00016
 none,model+cva,test_03,122,13.0,1,0.0023,0.1422,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,0.967,0.00021
-none,model+cva,test_03,123,27.0,1,0.0019,0.1195,0,likely_false_positive,0.6222,medium,water_increase,cloud_or_shadow,0.222,0.0,0.848,0.00027
+none,model+cva,test_03,123,27.0,1,0.0019,0.1195,0,insufficient_evidence,0.6222,medium,water_increase,cloud_or_shadow,0.222,0.0,0.848,0.00027
 none,model+cva,test_03,124,39.0,1,0.0066,0.1629,0,insufficient_evidence,0.7795,medium,vegetation_gain,,0.026,0.077,0.672,0.00056
 none,model+cva,test_03,125,26.0,1,0.0053,0.1582,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.817,0.00037
 none,model+cva,test_03,126,58.0,1,0.0046,0.1257,0,insufficient_evidence,0.5793,low,surface_change,cloud_or_shadow,0.276,0.534,0.712,0.00031
@@ -2135,7 +2135,7 @@ none,model+cva,test_03,198,17.0,1,0.008,0.1485,0,insufficient_evidence,0.8,mediu
 none,model+cva,test_03,199,9.0,1,0.035,0.1365,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.333,1.0,0.00932
 none,model+cva,test_03,200,16.0,1,0.0135,0.1475,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,0.00032
 none,model+cva,test_03,201,6.0,1,0.0102,0.1266,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00012
-none,model+cva,test_03,202,16.0,1,0.0023,0.106,0,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,6e-05
+none,model+cva,test_03,202,16.0,1,0.0023,0.106,0,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,6e-05
 none,model+cva,test_03,203,17.0,1,0.0037,0.1482,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.739,0.00032
 none,model+cva,test_03,204,8.0,1,0.0049,0.1321,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,0.00032
 none,model+cva,test_03,205,10.0,1,0.0166,0.1375,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.1,1.0,0.00086
@@ -2250,12 +2250,12 @@ none,model+cva,test_03,313,24.0,1,0.0039,0.1562,0,insufficient_evidence,0.8,medi
 none,model+cva,test_03,314,280.0,1,0.0031,0.2175,0,supported,0.7829,medium,surface_change,,0.021,0.104,0.143,0.0001
 none,model+cva,test_03,315,8.0,1,0.0457,0.1347,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,0.03092
 none,model+cva,test_03,316,13.0,1,0.013,0.1429,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.923,1.0,0.00065
-none,model+cva,test_03,317,116.0,1,0.016,0.1514,1,likely_false_positive,0.6276,medium,water_increase,cloud_or_shadow|water_level_fluctuation,0.216,0.0,0.433,0.00161
+none,model+cva,test_03,317,116.0,1,0.016,0.1514,1,insufficient_evidence,0.6276,medium,water_increase,cloud_or_shadow|water_level_fluctuation,0.216,0.0,0.433,0.00161
 none,model+cva,test_03,318,15.0,1,0.0033,0.1454,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.962,8e-05
 none,model+cva,test_03,319,37.0,1,0.0036,0.1666,0,insufficient_evidence,0.8,medium,vegetation_loss,,0.0,0.0,0.961,0.00017
 none,model+cva,test_03,320,120.0,1,0.0024,0.1978,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.308,4e-05
-none,model+cva,test_03,321,18.0,1,0.0051,0.1121,0,likely_false_positive,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00013
-none,model+cva,test_03,322,33.0,1,0.0051,0.125,0,likely_false_positive,0.6303,medium,surface_change,cloud_or_shadow,0.212,0.0,0.529,0.00017
+none,model+cva,test_03,321,18.0,1,0.0051,0.1121,0,insufficient_evidence,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00013
+none,model+cva,test_03,322,33.0,1,0.0051,0.125,0,insufficient_evidence,0.6303,medium,surface_change,cloud_or_shadow,0.212,0.0,0.529,0.00017
 none,model+cva,test_03,323,22.0,1,0.0041,0.1541,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,0.691,4e-05
 none,model+cva,test_03,324,19.0,1,0.0037,0.1507,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.737,4e-05
 none,model+cva,test_03,325,95.0,1,0.0134,0.1922,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.042,0.311,0.00397
@@ -2271,14 +2271,14 @@ none,model+cva,test_03,334,18.0,1,0.0018,0.0524,0,insufficient_evidence,0.1778,u
 none,model+cva,test_03,335,31.0,1,0.0041,0.1623,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.736,0.00062
 none,model+cva,test_03,336,13.0,1,0.0036,0.1422,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.967,0.00025
 none,model+cva,test_03,337,13.0,1,0.0275,0.1439,1,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.967,0.0158
-none,model+cva,test_03,338,21.0,1,0.0032,0.1125,0,likely_false_positive,0.6095,medium,surface_change,cloud_or_shadow,0.238,0.0,0.598,0.00011
+none,model+cva,test_03,338,21.0,1,0.0032,0.1125,0,insufficient_evidence,0.6095,medium,surface_change,cloud_or_shadow,0.238,0.0,0.598,0.00011
 none,model+cva,test_03,339,31.0,1,0.003,0.1622,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.433,9e-05
 none,model+cva,test_03,340,7.0,1,0.004,0.1293,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,1.0,0.00034
 none,model+cva,test_03,341,159.0,1,0.0021,0.2058,0,supported,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.178,0.00016
 none,model+cva,test_03,342,33.0,1,0.0031,0.1638,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.664,4e-05
 none,model+cva,test_03,343,159.0,1,0.0248,0.1712,0,insufficient_evidence,0.6742,medium,surface_change,cloud_or_shadow,0.157,0.082,0.181,0.00705
 none,model+cva,test_03,344,115.0,1,0.0588,0.1951,1,insufficient_evidence,0.7791,medium,surface_change,,0.026,0.035,0.364,0.03956
-none,model+cva,test_03,345,14.0,1,0.074,0.1102,1,likely_false_positive,0.6286,medium,water_decrease,cloud_or_shadow|water_level_fluctuation,0.214,0.0,1.0,0.04649
+none,model+cva,test_03,345,14.0,1,0.074,0.1102,1,insufficient_evidence,0.6286,medium,water_decrease,cloud_or_shadow|water_level_fluctuation,0.214,0.0,1.0,0.04649
 none,model+cva,test_03,346,51.0,1,0.0174,0.1758,1,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.554,0.01087
 none,model+cva,test_03,347,7.0,1,0.0031,0.0728,0,insufficient_evidence,0.4571,low,surface_change,cloud_or_shadow,0.429,0.0,1.0,3e-05
 none,model+cva,test_03,348,19.0,1,0.0441,0.1537,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.263,0.933,0.0274
@@ -2332,10 +2332,10 @@ none,model+cva,test_03,395,602.0,1,0.0262,0.2261,0,supported,0.7309,medium,surfa
 none,model+cva,test_03,396,11.0,1,0.0023,0.1386,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00022
 none,model+cva,test_03,397,10.0,1,0.0501,0.0922,1,insufficient_evidence,0.56,low,water_increase,cloud_or_shadow|water_level_fluctuation,0.3,0.0,1.0,0.01494
 none,model+cva,test_03,398,104.0,1,0.0031,0.1938,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.319,0.00022
-none,model+cva,test_03,399,36.0,1,0.0569,0.1214,1,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.083,0.669,0.01892
+none,model+cva,test_03,399,36.0,1,0.0569,0.1214,1,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.083,0.669,0.01892
 none,model+cva,test_03,400,102.0,1,0.0062,0.1759,0,insufficient_evidence,0.7373,medium,surface_change,cloud_or_shadow,0.078,0.333,0.216,0.00031
 none,model+cva,test_03,401,25.0,1,0.0034,0.1571,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.97,1e-05
-none,model+cva,test_03,402,12.0,1,0.0032,0.1013,0,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00018
+none,model+cva,test_03,402,12.0,1,0.0032,0.1013,0,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00018
 none,model+cva,test_03,403,14.0,1,0.003,0.1438,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.143,1.0,0.00017
 none,model+cva,test_03,404,38.0,1,0.0035,0.1195,0,insufficient_evidence,0.5895,low,surface_change,cloud_or_shadow,0.263,0.0,0.531,0.00014
 none,model+cva,test_03,405,10.0,1,0.0033,0.1366,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,2e-05
@@ -2398,13 +2398,13 @@ none,model+cva,test_03,461,6.0,1,0.0032,0.1262,0,insufficient_evidence,0.8,mediu
 none,model+cva,test_03,462,134.0,1,0.003,0.201,0,supported,0.8,medium,built_or_bare_increase,,0.0,0.015,0.623,0.00055
 none,model+cva,test_03,463,9.0,1,0.0042,0.1345,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,0.00026
 none,model+cva,test_03,464,24.0,1,0.0983,0.1633,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.083,0.835,0.00162
-none,model+cva,test_03,465,16.0,1,0.0051,0.1061,0,likely_false_positive,0.6,medium,water_decrease,cloud_or_shadow,0.25,0.0,1.0,0.00041
+none,model+cva,test_03,465,16.0,1,0.0051,0.1061,0,insufficient_evidence,0.6,medium,water_decrease,cloud_or_shadow,0.25,0.0,1.0,0.00041
 none,model+cva,test_03,466,29.0,1,0.0058,0.1076,0,insufficient_evidence,0.5517,low,surface_change,cloud_or_shadow,0.31,0.0,0.539,0.00046
 none,model+cva,test_03,467,6.0,1,0.0038,0.1262,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00015
 none,model+cva,test_03,468,8.0,1,0.0124,0.1124,0,insufficient_evidence,0.7,medium,built_or_bare_increase,cloud_or_shadow,0.125,0.0,1.0,0.00176
-none,model+cva,test_03,469,12.0,1,0.0052,0.1013,0,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00024
+none,model+cva,test_03,469,12.0,1,0.0052,0.1013,0,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00024
 none,model+cva,test_03,470,41.0,1,0.0542,0.138,0,insufficient_evidence,0.6634,medium,surface_change,cloud_or_shadow,0.171,0.073,0.503,0.00679
-none,model+cva,test_03,471,17.0,1,0.005,0.1092,0,likely_false_positive,0.6118,medium,surface_change,cloud_or_shadow,0.235,0.0,1.0,0.00023
+none,model+cva,test_03,471,17.0,1,0.005,0.1092,0,insufficient_evidence,0.6118,medium,surface_change,cloud_or_shadow,0.235,0.0,1.0,0.00023
 none,model+cva,test_03,472,10.0,1,0.0034,0.1366,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,0.00044
 none,model+cva,test_03,473,18.0,1,0.0047,0.1206,0,insufficient_evidence,0.6667,medium,surface_change,cloud_or_shadow,0.167,0.0,1.0,0.00022
 none,model+cva,test_03,474,18.0,1,0.0038,0.1495,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.167,0.884,0.00024
@@ -2510,7 +2510,7 @@ none,model+cva,test_03,573,6.0,1,0.0022,0.1261,0,insufficient_evidence,0.8,mediu
 none,model+cva,test_03,574,16.0,1,0.0029,0.1468,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,4e-05
 none,model+cva,test_03,575,8.0,1,0.0016,0.112,0,insufficient_evidence,0.7,medium,surface_change,cloud_or_shadow,0.125,0.0,1.0,9e-05
 none,model+cva,test_03,576,23.0,1,0.0019,0.155,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.892,4e-05
-none,model+cva,test_03,577,221.0,1,0.0032,0.1606,0,likely_false_positive,0.6045,medium,surface_change,cloud_or_shadow,0.244,0.077,0.206,0.00025
+none,model+cva,test_03,577,221.0,1,0.0032,0.1606,0,insufficient_evidence,0.6045,medium,surface_change,cloud_or_shadow,0.244,0.077,0.206,0.00025
 none,model+cva,test_03,578,86.0,1,0.0075,0.1889,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.07,0.558,0.00172
 none,model+cva,test_03,579,13.0,1,0.0029,0.1422,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,1.0,0.00011
 none,model+cva,test_03,580,9.0,1,0.0028,0.1344,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,3e-05
@@ -2606,7 +2606,7 @@ none,model+cva,test_04,45,20.0,1,0.1728,0.1646,1,insufficient_evidence,0.8,mediu
 none,model+cva,test_04,46,9.0,1,0.056,0.1379,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,0.00127
 none,model+cva,test_04,47,18.0,1,0.0133,0.1502,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.5,1.0,0.00172
 none,model+cva,test_04,48,46.0,1,0.1377,0.1831,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.022,0.602,0.00796
-none,model+cva,test_04,49,8.0,1,0.0044,0.0949,0,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.0003
+none,model+cva,test_04,49,8.0,1,0.0044,0.0949,0,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.0003
 none,model+cva,test_04,50,15.0,1,0.0045,0.1455,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.8,0.962,0.00034
 none,model+cva,test_04,51,23.0,1,0.0048,0.1552,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.723,0.00028
 none,model+cva,test_04,52,26.0,1,0.0297,0.16,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,0.00453
@@ -2615,7 +2615,7 @@ none,model+cva,test_04,54,31.0,1,0.0393,0.165,1,insufficient_evidence,0.8,medium
 none,model+cva,test_04,55,41.0,1,0.0043,0.1692,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.536,0.00046
 none,model+cva,test_04,56,7.0,1,0.0087,0.1296,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00135
 none,model+cva,test_04,57,8.0,1,0.0032,0.132,0,insufficient_evidence,0.8,medium,water_increase,,0.0,0.0,1.0,0.00022
-none,model+cva,test_04,58,8.0,1,0.0182,0.095,0,likely_false_positive,0.6,medium,vegetation_to_built_or_bare,cloud_or_shadow,0.25,0.0,1.0,0.01236
+none,model+cva,test_04,58,8.0,1,0.0182,0.095,0,insufficient_evidence,0.6,medium,vegetation_to_built_or_bare,cloud_or_shadow,0.25,0.0,1.0,0.01236
 none,model+cva,test_04,59,22.0,1,0.0086,0.0901,0,insufficient_evidence,0.4727,low,water_increase,cloud_or_shadow|water_level_fluctuation,0.409,0.0,0.957,0.00105
 none,model+cva,test_04,60,8.0,1,0.0038,0.132,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,1.0,0.00015
 none,model+cva,test_04,61,8.0,1,0.0043,0.132,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,0.0003
@@ -2626,7 +2626,7 @@ none,model+cva,test_04,65,14.0,1,0.0087,0.1442,0,insufficient_evidence,0.8,mediu
 none,model+cva,test_04,66,6.0,1,0.0055,0.1263,0,insufficient_evidence,0.8,medium,surface_change,,0.0,1.0,1.0,0.00047
 none,model+cva,test_04,67,6.0,1,0.0101,0.1266,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,0.00028
 none,model+cva,test_04,68,13.0,1,0.0206,0.1434,1,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,0.00162
-none,model+cva,test_04,69,21.0,1,0.0033,0.1125,0,likely_false_positive,0.6095,medium,surface_change,cloud_or_shadow,0.238,0.0,0.66,0.00029
+none,model+cva,test_04,69,21.0,1,0.0033,0.1125,0,insufficient_evidence,0.6095,medium,surface_change,cloud_or_shadow,0.238,0.0,0.66,0.00029
 none,model+cva,test_04,70,27.0,1,0.0088,0.1593,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.259,0.94,0.00209
 none,model+cva,test_04,71,14.0,1,0.0925,0.1501,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.06374
 none,model+cva,test_04,72,47.0,1,0.0069,0.1729,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.106,0.369,0.00033
@@ -2642,7 +2642,7 @@ none,model+cva,test_04,81,7.0,1,0.0093,0.1296,0,insufficient_evidence,0.8,medium
 none,model+cva,test_04,82,13.0,1,0.0283,0.144,0,insufficient_evidence,0.8,medium,water_increase,water_level_fluctuation,0.0,0.0,1.0,0.00739
 none,model+cva,test_04,83,18.0,1,0.005,0.1496,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.056,0.884,0.00025
 none,model+cva,test_04,84,10.0,1,0.0088,0.137,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.5,1.0,0.00045
-none,model+cva,test_04,85,38.0,1,0.009,0.1282,0,likely_false_positive,0.6316,medium,surface_change,cloud_or_shadow,0.211,0.342,0.829,0.00035
+none,model+cva,test_04,85,38.0,1,0.009,0.1282,0,insufficient_evidence,0.6316,medium,surface_change,cloud_or_shadow,0.211,0.342,0.829,0.00035
 none,model+cva,test_04,86,164.0,1,0.0063,0.2071,0,supported,0.8,medium,surface_change,misregistration,0.0,0.39,0.21,7e-05
 none,model+cva,test_04,87,11.0,1,0.0052,0.1387,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.182,1.0,0.00048
 none,model+cva,test_04,88,13.0,1,0.0045,0.1423,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.462,1.0,0.00025
@@ -3606,7 +3606,7 @@ none,model+cva,test_07,485,19.0,1,0.0371,0.1532,0,insufficient_evidence,0.8,medi
 none,model+cva,test_07,486,13.0,1,0.0078,0.1425,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.077,0.967,0.00027
 none,model+cva,test_07,487,9.0,1,0.0247,0.1358,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00311
 none,model+cva,test_07,488,6.0,1,0.0066,0.1264,1,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,0.00119
-none,model+cva,test_07,489,110.0,1,0.0067,0.1529,0,likely_false_positive,0.64,medium,surface_change,cloud_or_shadow,0.2,0.027,0.178,0.00039
+none,model+cva,test_07,489,110.0,1,0.0067,0.1529,0,insufficient_evidence,0.64,medium,surface_change,cloud_or_shadow,0.2,0.027,0.178,0.00039
 none,model+cva,test_07,490,7.0,1,0.0077,0.1295,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00183
 none,model+cva,test_07,491,12.0,1,0.0041,0.1405,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,8e-05
 none,model+cva,test_07,492,59.0,1,0.0178,0.1797,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.068,0.605,0.0043
@@ -3622,7 +3622,7 @@ none,model+cva,test_07,501,39.0,1,0.0074,0.054,0,insufficient_evidence,0.1231,un
 none,model+cva,test_07,502,49.0,1,0.0157,0.1496,0,insufficient_evidence,0.702,medium,surface_change,cloud_or_shadow,0.122,0.102,0.533,0.00055
 none,model+cva,test_07,503,28.0,1,0.0027,0.1597,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.25,0.611,0.00052
 none,model+cva,test_07,504,246.0,1,0.0119,0.2198,1,supported,0.8,medium,surface_change,,0.0,0.126,0.246,0.00249
-none,model+cva,test_07,505,159.0,1,0.0162,0.1541,0,likely_false_positive,0.6088,medium,surface_change,cloud_or_shadow,0.239,0.038,0.168,0.00324
+none,model+cva,test_07,505,159.0,1,0.0162,0.1541,0,insufficient_evidence,0.6088,medium,surface_change,cloud_or_shadow,0.239,0.038,0.168,0.00324
 none,model+cva,test_07,506,6.0,1,0.0048,0.1263,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.167,1.0,0.00088
 none,model+cva,test_07,507,188.0,1,0.0408,0.1007,1,insufficient_evidence,0.3404,low,surface_change,cloud_or_shadow,0.574,0.032,0.192,0.00225
 none,model+cva,test_07,508,64.0,1,0.0068,0.1809,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.38,0.00027
@@ -3655,7 +3655,7 @@ none,model+cva,test_07,534,15.0,1,0.0113,0.1459,0,insufficient_evidence,0.8,medi
 none,model+cva,test_07,535,78.0,1,0.0102,0.1865,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.444,0.00092
 none,model+cva,test_07,536,10.0,1,0.0072,0.1369,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00011
 none,model+cva,test_07,537,108.0,1,0.0242,0.1967,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.028,0.502,0.00189
-none,model+cva,test_07,538,17.0,1,0.0356,0.1097,0,likely_false_positive,0.6118,medium,surface_change,cloud_or_shadow,0.235,0.0,0.949,0.0054
+none,model+cva,test_07,538,17.0,1,0.0356,0.1097,0,insufficient_evidence,0.6118,medium,surface_change,cloud_or_shadow,0.235,0.0,0.949,0.0054
 none,model+cva,test_07,539,25.0,1,0.002,0.157,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.503,4e-05
 none,model+cva,test_07,540,8.0,1,0.0031,0.132,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00014
 none,model+cva,test_07,541,17.0,1,0.094,0.1547,1,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,0.01315
@@ -3848,8 +3848,8 @@ none,model,test_08,12,118.0,0,0.2552,0.3776,1,supported,0.7797,medium,vegetation
 none,model,test_08,13,55.0,0,0.2694,0.3526,1,supported,0.7855,medium,vegetation_to_built_or_bare,,0.018,0.0,0.719,0.00251
 none,model,test_08,14,9.0,0,0.297,0.2972,1,supported,0.8,medium,water_increase,,0.0,0.222,1.0,0.04266
 none,model,test_08,15,279.0,0,0.3385,0.4207,1,supported,0.7928,medium,water_decrease,water_level_fluctuation,0.007,0.014,0.312,0.01497
-none,model,test_08,16,14.0,0,0.3077,0.2153,1,likely_false_positive,0.6286,medium,surface_change,cloud_or_shadow,0.214,0.0,1.0,0.00454
-none,model,test_08,17,12.0,0,0.3359,0.1952,1,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.083,1.0,0.00618
+none,model,test_08,16,14.0,0,0.3077,0.2153,1,supported,0.6286,medium,surface_change,cloud_or_shadow,0.214,0.0,1.0,0.00454
+none,model,test_08,17,12.0,0,0.3359,0.1952,1,supported,0.6,medium,surface_change,cloud_or_shadow,0.25,0.083,1.0,0.00618
 none,model,test_08,18,7.0,0,0.3065,0.2888,1,supported,0.8,medium,water_increase,,0.0,0.0,1.0,0.00305
 none,model+cva,test_08,1,58.0,0,0.5405,0.1924,1,insufficient_evidence,0.7247,medium,surface_change,cloud_or_shadow,0.086,0.431,0.81,0.01923
 none,model+cva,test_08,2,41.0,0,0.2775,0.1919,1,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.22,0.762,0.00189
@@ -3866,16 +3866,16 @@ none,model+cva,test_08,12,118.0,0,0.2552,0.2125,1,supported,0.7797,medium,vegeta
 none,model+cva,test_08,13,55.0,0,0.2694,0.1939,1,insufficient_evidence,0.7855,medium,vegetation_to_built_or_bare,,0.018,0.0,0.719,0.00251
 none,model+cva,test_08,14,9.0,0,0.297,0.1548,1,insufficient_evidence,0.8,medium,water_increase,,0.0,0.222,1.0,0.04266
 none,model+cva,test_08,15,279.0,0,0.3385,0.2544,1,supported,0.7928,medium,water_decrease,water_level_fluctuation,0.007,0.014,0.312,0.01497
-none,model+cva,test_08,16,14.0,0,0.3077,0.1149,1,likely_false_positive,0.6286,medium,surface_change,cloud_or_shadow,0.214,0.0,1.0,0.00454
-none,model+cva,test_08,17,12.0,0,0.3359,0.1055,1,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.083,1.0,0.00618
+none,model+cva,test_08,16,14.0,0,0.3077,0.1149,1,insufficient_evidence,0.6286,medium,surface_change,cloud_or_shadow,0.214,0.0,1.0,0.00454
+none,model+cva,test_08,17,12.0,0,0.3359,0.1055,1,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.083,1.0,0.00618
 none,model+cva,test_08,18,7.0,0,0.3065,0.1497,1,insufficient_evidence,0.8,medium,water_increase,,0.0,0.0,1.0,0.00305
-none,model+cva,test_08,19,79.0,1,0.0032,0.138,0,likely_false_positive,0.6076,medium,surface_change,cloud_or_shadow,0.241,0.19,0.382,0.00017
+none,model+cva,test_08,19,79.0,1,0.0032,0.138,0,insufficient_evidence,0.6076,medium,surface_change,cloud_or_shadow,0.241,0.19,0.382,0.00017
 none,model+cva,test_08,20,1205.0,1,0.0046,0.266,0,supported,0.7844,medium,surface_change,,0.019,0.167,0.097,0.00016
 none,model+cva,test_08,21,53.0,1,0.005,0.1758,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.396,0.544,0.00031
 none,model+cva,test_08,22,12.0,1,0.0058,0.1407,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.0004
 none,model+cva,test_08,23,16.0,1,0.0038,0.0756,0,insufficient_evidence,0.4,low,water_decrease,cloud_or_shadow|water_level_fluctuation,0.5,0.0,1.0,0.00022
 none,model+cva,test_08,24,10.0,1,0.0034,0.0609,0,insufficient_evidence,0.32,low,surface_change,cloud_or_shadow,0.6,0.0,1.0,0.00026
-none,model+cva,test_08,25,29.0,1,0.0045,0.1234,0,likely_false_positive,0.6345,medium,surface_change,cloud_or_shadow,0.207,0.172,0.633,0.00031
+none,model+cva,test_08,25,29.0,1,0.0045,0.1234,0,insufficient_evidence,0.6345,medium,surface_change,cloud_or_shadow,0.207,0.172,0.633,0.00031
 none,model+cva,test_08,26,11.0,1,0.0037,0.0667,0,insufficient_evidence,0.3636,low,vegetation_gain,cloud_or_shadow,0.545,0.0,1.0,0.00022
 none,model+cva,test_08,27,303.0,1,0.0062,0.1994,0,insufficient_evidence,0.7155,medium,surface_change,cloud_or_shadow,0.106,0.224,0.396,0.00035
 none,model+cva,test_08,28,7.0,1,0.004,0.1293,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00025
@@ -3911,7 +3911,7 @@ none,model+cva,test_08,57,13.0,1,0.0039,0.1423,0,insufficient_evidence,0.8,mediu
 none,model+cva,test_08,58,38.0,1,0.0065,0.1675,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.605,0.829,0.00044
 none,model+cva,test_08,59,6.0,1,0.0038,0.1262,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,1.0,0.00039
 none,model+cva,test_08,60,24.0,1,0.0099,0.1485,0,insufficient_evidence,0.7667,medium,vegetation_to_built_or_bare,,0.042,0.125,0.57,0.00182
-none,model+cva,test_08,61,9.0,1,0.0032,0.1004,0,likely_false_positive,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.111,1.0,8e-05
+none,model+cva,test_08,61,9.0,1,0.0032,0.1004,0,insufficient_evidence,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.111,1.0,8e-05
 none,model+cva,test_08,62,9.0,1,0.004,0.1163,0,insufficient_evidence,0.7111,medium,surface_change,cloud_or_shadow,0.111,0.0,1.0,0.00013
 none,model+cva,test_08,63,7.0,1,0.003,0.1292,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.857,1.0,0.00043
 none,model+cva,test_08,64,8.0,1,0.002,0.0801,0,insufficient_evidence,0.5,low,built_or_bare_increase,cloud_or_shadow,0.375,0.0,1.0,3e-05
@@ -4024,7 +4024,7 @@ none,model+cva,test_08,170,6.0,1,0.0022,0.1261,0,insufficient_evidence,0.8,mediu
 none,model+cva,test_08,171,18.0,1,0.0036,0.1495,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.884,0.00021
 none,model+cva,test_08,172,35.0,1,0.0035,0.1652,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.909,0.00012
 none,model+cva,test_08,173,131.0,1,0.0067,0.1917,0,insufficient_evidence,0.7695,medium,surface_change,,0.038,0.008,0.544,0.00056
-none,model+cva,test_08,174,9.0,1,0.0023,0.1003,0,likely_false_positive,0.6222,medium,vegetation_gain,cloud_or_shadow,0.222,0.0,1.0,0.00011
+none,model+cva,test_08,174,9.0,1,0.0023,0.1003,0,insufficient_evidence,0.6222,medium,vegetation_gain,cloud_or_shadow,0.222,0.0,1.0,0.00011
 none,model+cva,test_08,175,10.0,1,0.003,0.1366,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.1,1.0,0.00015
 none,model+cva,test_08,176,24.0,1,0.0031,0.1561,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.931,0.00013
 none,model+cva,test_08,177,17.0,1,0.0046,0.1483,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.834,0.00011
@@ -4082,7 +4082,7 @@ none,model+cva,test_08,228,10.0,1,0.0029,0.1366,0,insufficient_evidence,0.8,medi
 none,model+cva,test_08,229,25.0,1,0.0037,0.1494,0,insufficient_evidence,0.768,medium,surface_change,,0.04,0.04,0.594,0.00035
 none,model+cva,test_08,230,43.0,1,0.0064,0.1706,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.023,0.741,0.00025
 none,model+cva,test_08,231,8.0,1,0.012,0.1325,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,0.00165
-none,model+cva,test_08,232,25.0,1,0.0024,0.1153,0,likely_false_positive,0.608,medium,surface_change,cloud_or_shadow,0.24,0.0,0.594,0.00012
+none,model+cva,test_08,232,25.0,1,0.0024,0.1153,0,insufficient_evidence,0.608,medium,surface_change,cloud_or_shadow,0.24,0.0,0.594,0.00012
 none,model+cva,test_08,233,21.0,1,0.0035,0.1441,0,insufficient_evidence,0.7619,medium,surface_change,,0.048,0.048,0.598,0.00029
 none,model+cva,test_08,234,12.0,1,0.003,0.0905,0,insufficient_evidence,0.5333,low,surface_change,cloud_or_shadow,0.333,0.0,1.0,0.00024
 none,model+cva,test_08,235,14.0,1,0.0081,0.1442,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00041
@@ -4100,8 +4100,8 @@ none,model+cva,test_08,246,64.0,1,0.0037,0.1609,0,insufficient_evidence,0.725,me
 none,model+cva,test_08,247,17.0,1,0.0043,0.1482,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00027
 none,model+cva,test_08,248,59.0,1,0.0142,0.1684,0,insufficient_evidence,0.7593,medium,surface_change,cloud_or_shadow,0.051,0.441,0.487,0.00305
 none,model+cva,test_08,249,16.0,1,0.0055,0.147,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.375,0.785,0.00077
-none,model+cva,test_08,250,9.0,1,0.0032,0.1004,0,likely_false_positive,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.333,1.0,0.00016
-none,model+cva,test_08,251,15.0,1,0.0028,0.1121,0,likely_false_positive,0.64,medium,built_or_bare_increase,cloud_or_shadow,0.2,0.6,0.838,0.00027
+none,model+cva,test_08,250,9.0,1,0.0032,0.1004,0,insufficient_evidence,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.333,1.0,0.00016
+none,model+cva,test_08,251,15.0,1,0.0028,0.1121,0,insufficient_evidence,0.64,medium,built_or_bare_increase,cloud_or_shadow,0.2,0.6,0.838,0.00027
 none,model+cva,test_08,252,23.0,1,0.0062,0.1553,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,0.00056
 none,model+cva,test_08,253,23.0,1,0.0077,0.1108,0,insufficient_evidence,0.5913,low,surface_change,cloud_or_shadow,0.261,0.043,1.0,0.00023
 none,model+cva,test_08,254,27.0,1,0.0043,0.159,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.222,0.769,0.00033
@@ -4116,7 +4116,7 @@ none,model+cva,test_08,262,14.0,1,0.004,0.1439,0,insufficient_evidence,0.8,mediu
 none,model+cva,test_08,263,14.0,1,0.003,0.1196,0,insufficient_evidence,0.6857,medium,built_or_bare_increase,cloud_or_shadow,0.143,0.857,1.0,0.00019
 none,model+cva,test_08,264,33.0,1,0.005,0.1639,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.879,0.432,0.00069
 none,model+cva,test_08,265,90.0,1,0.0025,0.0944,0,insufficient_evidence,0.3644,low,water_decrease,cloud_or_shadow|water_level_fluctuation,0.544,0.0,0.452,8e-05
-none,model+cva,test_08,266,24.0,1,0.0037,0.1131,0,likely_false_positive,0.6,medium,built_or_bare_increase,cloud_or_shadow,0.25,0.333,0.835,0.0005
+none,model+cva,test_08,266,24.0,1,0.0037,0.1131,0,insufficient_evidence,0.6,medium,built_or_bare_increase,cloud_or_shadow,0.25,0.333,0.835,0.0005
 none,model+cva,test_08,267,19.0,1,0.0043,0.1318,0,insufficient_evidence,0.7158,medium,surface_change,cloud_or_shadow,0.105,0.316,1.0,0.00035
 none,model+cva,test_08,268,12.0,1,0.0028,0.1131,0,insufficient_evidence,0.6667,medium,water_decrease,cloud_or_shadow|water_level_fluctuation,0.167,0.0,1.0,0.00016
 none,model+cva,test_08,269,41.0,1,0.0031,0.1127,0,insufficient_evidence,0.5463,low,surface_change,cloud_or_shadow,0.317,0.0,0.762,0.00027
@@ -4184,9 +4184,9 @@ none,model+cva,test_08,330,9.0,1,0.016,0.1352,0,insufficient_evidence,0.8,medium
 none,model+cva,test_08,331,10.0,1,0.0098,0.137,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,0.00052
 none,model+cva,test_08,332,92.0,1,0.0047,0.176,0,insufficient_evidence,0.7478,medium,surface_change,cloud_or_shadow,0.065,0.413,0.332,0.00012
 none,model+cva,test_08,333,7.0,1,0.0044,0.1293,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,9e-05
-none,model+cva,test_08,334,38.0,1,0.0032,0.128,0,likely_false_positive,0.6316,medium,surface_change,cloud_or_shadow,0.211,0.0,0.466,0.0003
+none,model+cva,test_08,334,38.0,1,0.0032,0.128,0,insufficient_evidence,0.6316,medium,surface_change,cloud_or_shadow,0.211,0.0,0.466,0.0003
 none,model+cva,test_08,335,12.0,1,0.0036,0.1405,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.75,1.0,0.00038
-none,model+cva,test_08,336,14.0,1,0.003,0.1089,0,likely_false_positive,0.6286,medium,built_or_bare_increase,cloud_or_shadow,0.214,0.071,0.898,0.00029
+none,model+cva,test_08,336,14.0,1,0.003,0.1089,0,insufficient_evidence,0.6286,medium,built_or_bare_increase,cloud_or_shadow,0.214,0.071,0.898,0.00029
 none,model+cva,test_08,337,14.0,1,0.0052,0.144,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.643,1.0,0.00035
 none,model+cva,test_08,338,18.0,1,0.0024,0.0832,0,insufficient_evidence,0.4444,low,surface_change,cloud_or_shadow,0.444,0.0,0.783,8e-05
 none,model+cva,test_08,339,9.0,1,0.0054,0.1345,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00045
@@ -4197,7 +4197,7 @@ none,model+cva,test_08,343,9.0,1,0.0031,0.0742,0,insufficient_evidence,0.4444,lo
 none,model+cva,test_08,344,136.0,1,0.0033,0.1238,0,insufficient_evidence,0.4882,low,surface_change,cloud_or_shadow,0.39,0.0,0.37,0.00029
 none,model+cva,test_08,345,42.0,1,0.0031,0.1553,0,insufficient_evidence,0.7429,medium,surface_change,cloud_or_shadow,0.071,0.619,0.628,0.00037
 none,model+cva,test_08,346,24.0,1,0.0031,0.1561,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.667,0.754,0.00024
-none,model+cva,test_08,347,45.0,1,0.0033,0.1258,0,likely_false_positive,0.6044,medium,surface_change,cloud_or_shadow,0.244,0.178,0.336,0.00028
+none,model+cva,test_08,347,45.0,1,0.0033,0.1258,0,insufficient_evidence,0.6044,medium,surface_change,cloud_or_shadow,0.244,0.178,0.336,0.00028
 none,model+cva,test_08,348,6.0,1,0.007,0.1264,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,0.00189
 none,model+cva,test_08,349,14.0,1,0.0033,0.074,0,insufficient_evidence,0.4,low,surface_change,cloud_or_shadow,0.5,0.0,1.0,0.00011
 none,model+cva,test_08,350,36.0,1,0.0139,0.1554,1,insufficient_evidence,0.7556,medium,vegetation_to_built_or_bare,cloud_or_shadow,0.056,0.028,0.669,0.00352
@@ -4257,7 +4257,7 @@ none,model+cva,test_08,403,9.0,1,0.0036,0.0636,0,insufficient_evidence,0.3556,lo
 none,model+cva,test_08,404,100.0,1,0.0033,0.1308,0,insufficient_evidence,0.552,low,water_decrease,cloud_or_shadow|water_level_fluctuation,0.31,0.0,0.545,0.00021
 none,model+cva,test_08,405,24.0,1,0.0063,0.1563,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.583,0.931,0.00043
 none,model+cva,test_08,406,1185.0,1,0.0033,0.1698,0,insufficient_evidence,0.4785,low,surface_change,cloud_or_shadow,0.401,0.017,0.057,0.0002
-none,model+cva,test_08,407,29.0,1,0.0053,0.1234,0,likely_false_positive,0.6345,medium,surface_change,cloud_or_shadow,0.207,0.0,0.911,0.00064
+none,model+cva,test_08,407,29.0,1,0.0053,0.1234,0,insufficient_evidence,0.6345,medium,surface_change,cloud_or_shadow,0.207,0.0,0.911,0.00064
 none,model+cva,test_08,408,13.0,1,0.0071,0.0855,0,insufficient_evidence,0.4923,low,surface_change,cloud_or_shadow,0.385,0.0,0.967,0.00082
 none,model+cva,test_08,409,6.0,1,0.0061,0.1264,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00064
 none,model+cva,test_08,410,23.0,1,0.0042,0.1242,0,insufficient_evidence,0.6609,medium,surface_change,cloud_or_shadow,0.174,0.0,0.892,0.00048
@@ -4338,7 +4338,7 @@ none,model+cva,test_08,484,22.0,1,0.0036,0.1541,0,insufficient_evidence,0.8,medi
 none,model+cva,test_08,485,16.0,1,0.0038,0.0897,0,insufficient_evidence,0.5,low,water_decrease,cloud_or_shadow|water_level_fluctuation,0.375,0.062,1.0,0.00026
 none,model+cva,test_08,486,7.0,1,0.0028,0.0728,0,insufficient_evidence,0.4571,low,surface_change,cloud_or_shadow,0.429,0.0,1.0,9e-05
 none,model+cva,test_08,487,10.0,1,0.0082,0.0457,0,insufficient_evidence,0.16,unusable,surface_change,cloud_or_shadow,0.8,0.0,1.0,0.00152
-none,model+cva,test_08,488,24.0,1,0.0057,0.1195,0,likely_false_positive,0.6333,medium,surface_change,cloud_or_shadow,0.208,0.583,0.754,0.00043
+none,model+cva,test_08,488,24.0,1,0.0057,0.1195,0,insufficient_evidence,0.6333,medium,surface_change,cloud_or_shadow,0.208,0.583,0.754,0.00043
 none,model+cva,test_08,489,26.0,1,0.0053,0.1366,0,insufficient_evidence,0.6805,medium,water_decrease,cloud_or_shadow,0.115,0.115,0.741,0.00015
 none,model+cva,test_08,490,44.0,1,0.0036,0.171,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.795,0.614,0.00019
 none,model+cva,test_08,491,8.0,1,0.0028,0.0674,0,insufficient_evidence,0.4,low,vegetation_gain,cloud_or_shadow,0.5,0.0,1.0,0.00011
@@ -4377,7 +4377,7 @@ none,model+cva,test_08,523,22.0,1,0.0053,0.1221,0,insufficient_evidence,0.6545,m
 none,model+cva,test_08,524,45.0,1,0.0232,0.1502,0,insufficient_evidence,0.7032,medium,water_decrease,cloud_or_shadow,0.111,0.0,0.588,0.00989
 none,model+cva,test_08,525,6.0,1,0.0056,0.1263,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,1.0,0.00101
 none,model+cva,test_08,526,9.0,1,0.0033,0.1344,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.444,1.0,0.00029
-none,model+cva,test_08,527,8.0,1,0.0063,0.0949,0,likely_false_positive,0.6,medium,water_decrease,cloud_or_shadow|water_level_fluctuation,0.25,0.0,1.0,0.00116
+none,model+cva,test_08,527,8.0,1,0.0063,0.0949,0,insufficient_evidence,0.6,medium,water_decrease,cloud_or_shadow|water_level_fluctuation,0.25,0.0,1.0,0.00116
 none,model+cva,test_08,528,33.0,1,0.0336,0.098,1,insufficient_evidence,0.4848,low,built_or_bare_increase,cloud_or_shadow,0.394,0.121,0.857,0.00172
 none,model,test_09,1,610.0,0,0.3083,0.4562,1,supported,0.8,medium,surface_change,,0.0,0.0,0.454,0.00597
 none,model,test_09,2,136.0,0,0.4817,0.3967,1,supported,0.8,medium,water_increase,,0.0,0.044,0.565,0.01736
@@ -6240,7 +6240,7 @@ clouds,model+cva,test_07,160,71.0,1,0.0702,0.0606,1,insufficient_evidence,0.1577
 clouds,model+cva,test_07,161,9.0,1,0.0385,0.0326,1,insufficient_evidence,0.0,unusable,surface_change,cloud_or_shadow,1.0,0.0,1.0,0.0034
 clouds,model+cva,test_07,162,25.0,1,0.0284,0.159,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.785,0.00412
 clouds,model+cva,test_07,163,35.0,1,0.057,0.1694,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.764,0.00119
-clouds,model+cva,test_07,164,10.0,1,0.1033,0.1073,1,likely_false_positive,0.64,medium,surface_change,cloud_or_shadow,0.2,0.0,1.0,0.01908
+clouds,model+cva,test_07,164,10.0,1,0.1033,0.1073,1,insufficient_evidence,0.64,medium,surface_change,cloud_or_shadow,0.2,0.0,1.0,0.01908
 clouds,model+cva,test_07,165,6.0,1,0.0114,0.1267,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00135
 clouds,model+cva,test_07,166,13.0,1,0.0587,0.1461,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.02158
 clouds,model+cva,test_07,167,8.0,1,0.0257,0.1334,1,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,0.00036
@@ -6284,7 +6284,7 @@ clouds,model+cva,test_07,204,13.0,1,0.0546,0.1458,1,insufficient_evidence,0.8,me
 clouds,model+cva,test_07,205,47.0,1,0.0374,0.1754,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.149,0.656,0.02274
 clouds,model+cva,test_07,206,20.0,1,0.0436,0.1548,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.776,0.00069
 clouds,model+cva,test_07,207,25.0,1,0.0474,0.1604,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.785,0.01918
-clouds,model+cva,test_07,208,30.0,1,0.0954,0.1274,1,likely_false_positive,0.64,medium,surface_change,cloud_or_shadow,0.2,0.0,0.779,0.02479
+clouds,model+cva,test_07,208,30.0,1,0.0954,0.1274,1,insufficient_evidence,0.64,medium,surface_change,cloud_or_shadow,0.2,0.0,0.779,0.02479
 clouds,model+cva,test_07,209,35.0,1,0.0105,0.1658,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.086,0.909,0.00063
 clouds,model+cva,test_07,210,15.0,1,0.0218,0.1467,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.0009
 clouds,model+cva,test_07,211,20.0,1,0.0534,0.1555,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.05,0.982,0.00597
@@ -6349,7 +6349,7 @@ clouds,model+cva,test_07,269,7.0,1,0.0183,0.1302,0,insufficient_evidence,0.8,med
 clouds,model+cva,test_07,270,42.0,1,0.1042,0.1779,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.586,0.01027
 clouds,model+cva,test_07,271,12.0,1,0.0105,0.1133,1,insufficient_evidence,0.6667,medium,built_or_bare_increase,cloud_or_shadow,0.167,0.0,1.0,0.00199
 clouds,model+cva,test_07,272,8.0,1,0.0162,0.0327,1,insufficient_evidence,0.0,unusable,surface_change,cloud_or_shadow,1.0,0.0,1.0,0.00386
-clouds,model+cva,test_07,273,17.0,1,0.1057,0.1108,1,likely_false_positive,0.6118,medium,surface_change,cloud_or_shadow,0.235,0.118,0.949,0.00908
+clouds,model+cva,test_07,273,17.0,1,0.1057,0.1108,1,insufficient_evidence,0.6118,medium,surface_change,cloud_or_shadow,0.235,0.118,0.949,0.00908
 clouds,model+cva,test_07,274,9.0,1,0.0231,0.0459,1,insufficient_evidence,0.1778,unusable,surface_change,cloud_or_shadow,0.778,0.0,1.0,0.00593
 clouds,model+cva,test_07,275,21.0,1,0.0116,0.1536,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.814,0.00212
 clouds,model+cva,test_07,276,18.0,1,0.062,0.1537,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.884,0.0248
@@ -7106,11 +7106,11 @@ shift1.5,model+cva,test_00,148,43.0,1,0.015,0.1713,0,insufficient_evidence,0.8,m
 shift1.5,model+cva,test_00,149,28.0,1,0.004,0.1273,0,insufficient_evidence,0.6571,medium,surface_change,cloud_or_shadow,0.179,0.25,0.88,0.00016
 shift1.5,model+cva,test_00,150,28.0,1,0.0919,0.1666,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.036,0.611,0.0057
 shift1.5,model+cva,test_00,151,109.0,1,0.0194,0.1966,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.165,0.393,0.00056
-shift1.5,model+cva,test_00,152,139.0,1,0.0195,0.1585,0,likely_false_positive,0.6388,medium,surface_change,cloud_or_shadow,0.201,0.23,0.378,0.00106
+shift1.5,model+cva,test_00,152,139.0,1,0.0195,0.1585,0,insufficient_evidence,0.6388,medium,surface_change,cloud_or_shadow,0.201,0.23,0.378,0.00106
 shift1.5,model+cva,test_00,153,96.0,1,0.005,0.1777,0,insufficient_evidence,0.75,medium,vegetation_to_built_or_bare,cloud_or_shadow,0.062,0.062,0.335,0.00013
 shift1.5,model+cva,test_00,154,201.0,1,0.008,0.1335,0,insufficient_evidence,0.4975,low,surface_change,cloud_or_shadow,0.378,0.159,0.152,0.00026
 shift1.5,model+cva,test_00,155,15.0,1,0.0045,0.1455,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.838,0.00015
-shift1.5,model+cva,test_00,156,38.0,1,0.0044,0.1281,0,likely_false_positive,0.6316,medium,surface_change,cloud_or_shadow,0.211,0.026,0.609,7e-05
+shift1.5,model+cva,test_00,156,38.0,1,0.0044,0.1281,0,insufficient_evidence,0.6316,medium,surface_change,cloud_or_shadow,0.211,0.026,0.609,7e-05
 shift1.5,model+cva,test_00,157,71.0,1,0.0035,0.1834,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.772,0.00028
 shift1.5,model+cva,test_00,158,20.0,1,0.0044,0.152,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,0.982,5e-05
 shift1.5,model+cva,test_00,159,8.0,1,0.0029,0.1319,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00015
@@ -7140,7 +7140,7 @@ shift1.5,model+cva,test_00,182,29.0,1,0.006,0.1608,0,insufficient_evidence,0.8,m
 shift1.5,model+cva,test_00,183,15.0,1,0.0089,0.1458,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,0.962,0.00014
 shift1.5,model+cva,test_00,184,120.0,1,0.0047,0.1941,0,insufficient_evidence,0.7867,medium,surface_change,,0.017,0.225,0.291,0.00011
 shift1.5,model+cva,test_00,185,17.0,1,0.0056,0.1483,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.176,0.949,4e-05
-shift1.5,model+cva,test_00,186,51.0,1,0.0051,0.1298,0,likely_false_positive,0.6118,medium,surface_change,cloud_or_shadow,0.235,0.118,0.468,7e-05
+shift1.5,model+cva,test_00,186,51.0,1,0.0051,0.1298,0,insufficient_evidence,0.6118,medium,surface_change,cloud_or_shadow,0.235,0.118,0.468,7e-05
 shift1.5,model+cva,test_00,187,15.0,1,0.006,0.1456,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.267,1.0,0.00049
 shift1.5,model+cva,test_00,188,17.0,1,0.0322,0.1502,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,1.0,0.00683
 shift1.5,model+cva,test_00,189,22.0,1,0.005,0.1542,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.409,0.691,6e-05
@@ -7177,7 +7177,7 @@ shift1.5,model+cva,test_00,219,34.0,1,0.0048,0.1646,0,insufficient_evidence,0.8,
 shift1.5,model+cva,test_00,220,800.0,1,0.0136,0.2583,1,supported,0.8,medium,surface_change,,0.0,0.101,0.102,0.00127
 shift1.5,model+cva,test_00,221,14.0,1,0.0056,0.144,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.214,1.0,0.00033
 shift1.5,model+cva,test_00,222,17.0,1,0.0074,0.1485,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.176,1.0,0.00012
-shift1.5,model+cva,test_00,223,33.0,1,0.0048,0.1202,0,likely_false_positive,0.6061,medium,surface_change,cloud_or_shadow,0.242,0.121,0.857,3e-05
+shift1.5,model+cva,test_00,223,33.0,1,0.0048,0.1202,0,insufficient_evidence,0.6061,medium,surface_change,cloud_or_shadow,0.242,0.121,0.857,3e-05
 shift1.5,model+cva,test_00,224,68.0,1,0.0036,0.1823,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.176,0.534,4e-05
 shift1.5,model+cva,test_00,225,8.0,1,0.007,0.1322,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00048
 shift1.5,model+cva,test_00,226,28.0,1,0.0055,0.16,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.036,0.88,0.00014
@@ -7196,7 +7196,7 @@ shift1.5,model+cva,test_00,238,97.0,1,0.0065,0.1508,0,insufficient_evidence,0.64
 shift1.5,model+cva,test_00,239,18.0,1,0.0053,0.1496,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,1.0,6e-05
 shift1.5,model+cva,test_00,240,27.0,1,0.007,0.1592,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.641,0.0005
 shift1.5,model+cva,test_00,241,6.0,1,0.0061,0.1264,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00013
-shift1.5,model+cva,test_00,242,10.0,1,0.0049,0.1052,0,likely_false_positive,0.64,medium,surface_change,cloud_or_shadow,0.2,0.0,1.0,7e-05
+shift1.5,model+cva,test_00,242,10.0,1,0.0049,0.1052,0,insufficient_evidence,0.64,medium,surface_change,cloud_or_shadow,0.2,0.0,1.0,7e-05
 shift1.5,model+cva,test_00,243,6.0,1,0.0058,0.1013,0,insufficient_evidence,0.6667,medium,surface_change,cloud_or_shadow,0.167,0.333,1.0,0.00022
 shift1.5,model+cva,test_00,244,21.0,1,0.0047,0.1531,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.286,0.66,0.0001
 shift1.5,model+cva,test_00,245,11.0,1,0.0052,0.1387,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.091,1.0,4e-05
@@ -7263,7 +7263,7 @@ shift1.5,model+cva,test_00,305,51.0,1,0.0046,0.1665,0,insufficient_evidence,0.74
 shift1.5,model+cva,test_00,306,20.0,1,0.0036,0.1519,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.35,0.696,0.00022
 shift1.5,model+cva,test_00,307,10.0,1,0.0102,0.0342,0,insufficient_evidence,0.0,unusable,surface_change,cloud_or_shadow,1.0,0.0,1.0,5e-05
 shift1.5,model+cva,test_00,308,8.0,1,0.0212,0.1331,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00238
-shift1.5,model+cva,test_00,309,9.0,1,0.0045,0.1004,0,likely_false_positive,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.0003
+shift1.5,model+cva,test_00,309,9.0,1,0.0045,0.1004,0,insufficient_evidence,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.0003
 shift1.5,model+cva,test_00,310,6.0,1,0.0042,0.1262,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00032
 shift1.5,model+cva,test_00,311,19.0,1,0.0024,0.1506,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.737,0.00023
 shift1.5,model+cva,test_00,312,32.0,1,0.0137,0.1638,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.094,0.831,0.00095
@@ -8550,7 +8550,7 @@ shift1.5,model+cva,test_02,233,353.0,1,0.0035,0.2303,0,supported,0.8,medium,surf
 shift1.5,model+cva,test_02,234,9.0,1,0.0061,0.1346,0,insufficient_evidence,0.8,medium,surface_change,,0.0,1.0,1.0,0.00012
 shift1.5,model+cva,test_02,235,12.0,1,0.0057,0.1407,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,0.00042
 shift1.5,model+cva,test_02,236,2788.0,1,0.0034,0.302,0,supported,0.8,medium,surface_change,,0.0,0.049,0.03,0.00017
-shift1.5,model+cva,test_02,237,221.0,1,0.058,0.1656,0,likely_false_positive,0.619,medium,surface_change,cloud_or_shadow,0.226,0.186,0.403,0.00664
+shift1.5,model+cva,test_02,237,221.0,1,0.058,0.1656,0,insufficient_evidence,0.619,medium,surface_change,cloud_or_shadow,0.226,0.186,0.403,0.00664
 shift1.5,model+cva,test_02,238,24.0,1,0.0037,0.1562,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.931,0.00019
 shift1.5,model+cva,test_02,239,9.0,1,0.0041,0.1344,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,7e-05
 shift1.5,model+cva,test_02,240,21.0,1,0.004,0.1531,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.048,0.913,0.00027
@@ -8848,7 +8848,7 @@ shift1.5,model,test_03,41,25.0,0,0.2402,0.333,1,supported,0.8,medium,vegetation_
 shift1.5,model,test_03,42,97.0,0,0.2909,0.3836,1,supported,0.8,medium,surface_change,,0.0,0.093,0.508,0.00226
 shift1.5,model,test_03,43,22.0,0,0.2878,0.3284,1,supported,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.957,0.00292
 shift1.5,model,test_03,44,61.0,0,0.4663,0.366,1,supported,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.531,0.00179
-shift1.5,model,test_03,45,89.0,0,0.2747,0.2635,1,likely_false_positive,0.6112,medium,surface_change,cloud_or_shadow,0.236,0.045,0.447,0.02075
+shift1.5,model,test_03,45,89.0,0,0.2747,0.2635,1,supported,0.6112,medium,surface_change,cloud_or_shadow,0.236,0.045,0.447,0.02075
 shift1.5,model,test_03,46,7.0,0,0.2379,0.2888,1,supported,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,1.0,0.02951
 shift1.5,model,test_03,47,33.0,0,0.3722,0.3431,1,supported,0.8,medium,vegetation_loss,,0.0,0.0,0.857,0.00298
 shift1.5,model,test_03,48,17.0,0,0.2318,0.3193,1,supported,0.8,medium,surface_change,,0.0,0.118,0.949,0.01006
@@ -8927,7 +8927,7 @@ shift1.5,model+cva,test_03,41,25.0,0,0.2402,0.1755,1,insufficient_evidence,0.8,m
 shift1.5,model+cva,test_03,42,97.0,0,0.2909,0.2182,1,supported,0.8,medium,surface_change,,0.0,0.093,0.508,0.00226
 shift1.5,model+cva,test_03,43,22.0,0,0.2878,0.1761,1,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.957,0.00292
 shift1.5,model+cva,test_03,44,61.0,0,0.4663,0.2209,1,supported,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.531,0.00179
-shift1.5,model+cva,test_03,45,89.0,0,0.2747,0.1468,1,likely_false_positive,0.6112,medium,surface_change,cloud_or_shadow,0.236,0.045,0.447,0.02075
+shift1.5,model+cva,test_03,45,89.0,0,0.2747,0.1468,1,insufficient_evidence,0.6112,medium,surface_change,cloud_or_shadow,0.236,0.045,0.447,0.02075
 shift1.5,model+cva,test_03,46,7.0,0,0.2379,0.1448,1,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,1.0,0.02951
 shift1.5,model+cva,test_03,47,33.0,0,0.3722,0.1942,1,insufficient_evidence,0.8,medium,vegetation_loss,,0.0,0.0,0.857,0.00298
 shift1.5,model+cva,test_03,48,17.0,0,0.2318,0.1651,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.118,0.949,0.01006
@@ -8997,7 +8997,7 @@ shift1.5,model+cva,test_03,111,14.0,1,0.0015,0.1437,0,insufficient_evidence,0.8,
 shift1.5,model+cva,test_03,112,36.0,1,0.0071,0.1662,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.028,0.503,0.00026
 shift1.5,model+cva,test_03,113,52.0,1,0.0031,0.1752,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.038,0.408,0.00022
 shift1.5,model+cva,test_03,114,19.0,1,0.0015,0.1506,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.0
-shift1.5,model+cva,test_03,115,89.0,1,0.0046,0.1394,1,likely_false_positive,0.6022,medium,surface_change,cloud_or_shadow,0.247,0.056,0.466,0.00015
+shift1.5,model+cva,test_03,115,89.0,1,0.0046,0.1394,1,insufficient_evidence,0.6022,medium,surface_change,cloud_or_shadow,0.247,0.056,0.466,0.00015
 shift1.5,model+cva,test_03,116,21.0,1,0.0022,0.1529,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,0.731,0.00027
 shift1.5,model+cva,test_03,117,32.0,1,0.0031,0.163,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.831,0.00044
 shift1.5,model+cva,test_03,118,41.0,1,0.0027,0.1641,0,insufficient_evidence,0.7805,medium,surface_change,,0.024,0.0,0.613,0.00015
@@ -9092,7 +9092,7 @@ shift1.5,model+cva,test_03,206,14.0,1,0.0029,0.1438,0,insufficient_evidence,0.8,
 shift1.5,model+cva,test_03,207,9.0,1,0.0025,0.1343,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00014
 shift1.5,model+cva,test_03,208,26.0,1,0.0017,0.1579,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.817,0.00021
 shift1.5,model+cva,test_03,209,9.0,1,0.0068,0.1346,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.444,1.0,0.00019
-shift1.5,model+cva,test_03,210,21.0,1,0.0061,0.1125,0,likely_false_positive,0.6095,medium,surface_change,cloud_or_shadow,0.238,0.286,0.731,0.00059
+shift1.5,model+cva,test_03,210,21.0,1,0.0061,0.1125,0,insufficient_evidence,0.6095,medium,surface_change,cloud_or_shadow,0.238,0.286,0.731,0.00059
 shift1.5,model+cva,test_03,211,10.0,1,0.0033,0.1366,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,0.00038
 shift1.5,model+cva,test_03,212,16.0,1,0.0054,0.147,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00057
 shift1.5,model+cva,test_03,213,15.0,1,0.078,0.1507,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.838,0.02337
@@ -9192,7 +9192,7 @@ shift1.5,model+cva,test_03,306,18.0,1,0.0032,0.1495,0,insufficient_evidence,0.8,
 shift1.5,model+cva,test_03,307,38.0,1,0.0035,0.1673,0,insufficient_evidence,0.8,medium,vegetation_loss,,0.0,0.0,0.903,0.00016
 shift1.5,model+cva,test_03,308,123.0,1,0.0024,0.1985,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.325,3e-05
 shift1.5,model+cva,test_03,309,21.0,1,0.0046,0.1356,0,insufficient_evidence,0.7238,medium,surface_change,cloud_or_shadow,0.095,0.0,1.0,0.00011
-shift1.5,model+cva,test_03,310,35.0,1,0.0049,0.1282,0,likely_false_positive,0.64,medium,surface_change,cloud_or_shadow,0.2,0.0,0.561,0.0002
+shift1.5,model+cva,test_03,310,35.0,1,0.0049,0.1282,0,insufficient_evidence,0.64,medium,surface_change,cloud_or_shadow,0.2,0.0,0.561,0.0002
 shift1.5,model+cva,test_03,311,6.0,1,0.0036,0.1262,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,0.00011
 shift1.5,model+cva,test_03,312,25.0,1,0.0042,0.1572,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,0.785,4e-05
 shift1.5,model+cva,test_03,313,6.0,1,0.0047,0.0508,0,insufficient_evidence,0.2667,unusable,built_or_bare_increase,cloud_or_shadow,0.667,0.0,1.0,7e-05
@@ -9203,7 +9203,7 @@ shift1.5,model+cva,test_03,317,46.0,1,0.0032,0.1383,0,insufficient_evidence,0.66
 shift1.5,model+cva,test_03,318,18.0,1,0.0027,0.1296,0,insufficient_evidence,0.7111,medium,surface_change,cloud_or_shadow,0.111,0.0,1.0,2e-05
 shift1.5,model+cva,test_03,319,13.0,1,0.0023,0.1422,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,2e-05
 shift1.5,model+cva,test_03,320,13.0,1,0.0018,0.0856,0,insufficient_evidence,0.4923,low,surface_change,cloud_or_shadow,0.385,0.0,1.0,0.00034
-shift1.5,model+cva,test_03,321,16.0,1,0.0043,0.1061,0,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00026
+shift1.5,model+cva,test_03,321,16.0,1,0.0043,0.1061,0,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00026
 shift1.5,model+cva,test_03,322,14.0,1,0.0039,0.1196,0,insufficient_evidence,0.6857,medium,surface_change,cloud_or_shadow,0.143,0.0,1.0,0.00016
 shift1.5,model+cva,test_03,323,19.0,1,0.0018,0.052,0,insufficient_evidence,0.1684,unusable,surface_change,cloud_or_shadow,0.789,0.0,1.0,0.00017
 shift1.5,model+cva,test_03,324,35.0,1,0.0042,0.1653,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.704,0.00075
@@ -9228,7 +9228,7 @@ shift1.5,model+cva,test_03,342,8.0,1,0.0035,0.1121,0,insufficient_evidence,0.7,m
 shift1.5,model+cva,test_03,343,12.0,1,0.0165,0.1414,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00326
 shift1.5,model+cva,test_03,344,25.0,1,0.0054,0.1572,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.785,0.00035
 shift1.5,model+cva,test_03,345,29.0,1,0.0041,0.1607,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.448,0.689,0.00028
-shift1.5,model+cva,test_03,346,124.0,1,0.0063,0.1522,0,likely_false_positive,0.6258,medium,surface_change,cloud_or_shadow,0.218,0.089,0.27,0.00047
+shift1.5,model+cva,test_03,346,124.0,1,0.0063,0.1522,0,insufficient_evidence,0.6258,medium,surface_change,cloud_or_shadow,0.218,0.089,0.27,0.00047
 shift1.5,model+cva,test_03,347,33.0,1,0.0035,0.1518,0,insufficient_evidence,0.7515,medium,water_increase,water_level_fluctuation|cloud_or_shadow,0.061,0.0,0.857,7e-05
 shift1.5,model+cva,test_03,348,43.0,1,0.0081,0.139,0,insufficient_evidence,0.6698,medium,water_increase,cloud_or_shadow|water_level_fluctuation,0.163,0.0,0.799,0.00125
 shift1.5,model+cva,test_03,349,6.0,1,0.0033,0.1262,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,1.0,0.00022
@@ -9238,7 +9238,7 @@ shift1.5,model+cva,test_03,352,8.0,1,0.0024,0.1319,0,insufficient_evidence,0.8,m
 shift1.5,model+cva,test_03,353,8.0,1,0.0481,0.1349,1,insufficient_evidence,0.8,medium,vegetation_loss,,0.0,0.0,1.0,0.00773
 shift1.5,model+cva,test_03,354,10.0,1,0.021,0.1378,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00699
 shift1.5,model+cva,test_03,355,78.0,1,0.0045,0.172,0,insufficient_evidence,0.7487,medium,surface_change,cloud_or_shadow,0.064,0.167,0.53,0.00023
-shift1.5,model+cva,test_03,356,30.0,1,0.014,0.1254,0,likely_false_positive,0.64,medium,surface_change,cloud_or_shadow,0.2,0.067,0.713,0.00186
+shift1.5,model+cva,test_03,356,30.0,1,0.014,0.1254,0,insufficient_evidence,0.64,medium,surface_change,cloud_or_shadow,0.2,0.067,0.713,0.00186
 shift1.5,model+cva,test_03,357,8.0,1,0.0061,0.1321,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00029
 shift1.5,model+cva,test_03,358,8.0,1,0.0034,0.132,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.375,1.0,9e-05
 shift1.5,model+cva,test_03,359,121.0,1,0.0048,0.1982,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.504,0.719,0.00035
@@ -9276,7 +9276,7 @@ shift1.5,model+cva,test_03,390,111.0,1,0.0031,0.1956,0,insufficient_evidence,0.8
 shift1.5,model+cva,test_03,391,35.0,1,0.0415,0.1194,1,insufficient_evidence,0.5943,low,surface_change,cloud_or_shadow,0.257,0.057,0.651,0.01753
 shift1.5,model+cva,test_03,392,28.0,1,0.0034,0.1598,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.975,1e-05
 shift1.5,model+cva,test_03,393,10.0,1,0.0033,0.0919,0,insufficient_evidence,0.56,low,surface_change,cloud_or_shadow,0.3,0.0,1.0,0.00017
-shift1.5,model+cva,test_03,394,37.0,1,0.0034,0.1222,0,likely_false_positive,0.6054,medium,surface_change,cloud_or_shadow,0.243,0.0,0.517,0.00014
+shift1.5,model+cva,test_03,394,37.0,1,0.0034,0.1222,0,insufficient_evidence,0.6054,medium,surface_change,cloud_or_shadow,0.243,0.0,0.517,0.00014
 shift1.5,model+cva,test_03,395,15.0,1,0.0029,0.1453,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.067,1.0,0.00016
 shift1.5,model+cva,test_03,396,10.0,1,0.0033,0.1366,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,3e-05
 shift1.5,model+cva,test_03,397,7.0,1,0.0086,0.1296,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.286,1.0,0.00055
@@ -9340,11 +9340,11 @@ shift1.5,model+cva,test_03,454,134.0,1,0.003,0.201,0,supported,0.8,medium,built_
 shift1.5,model+cva,test_03,455,9.0,1,0.0042,0.1345,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.111,1.0,0.00029
 shift1.5,model+cva,test_03,456,27.0,1,0.0933,0.1658,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.111,0.701,0.00343
 shift1.5,model+cva,test_03,457,6.0,1,0.0063,0.0642,0,insufficient_evidence,0.4,low,water_decrease,cloud_or_shadow|water_level_fluctuation,0.5,0.0,1.0,0.00061
-shift1.5,model+cva,test_03,458,14.0,1,0.0056,0.1089,0,likely_false_positive,0.6286,medium,water_decrease,cloud_or_shadow,0.214,0.0,1.0,0.00055
+shift1.5,model+cva,test_03,458,14.0,1,0.0056,0.1089,0,insufficient_evidence,0.6286,medium,water_decrease,cloud_or_shadow,0.214,0.0,1.0,0.00055
 shift1.5,model+cva,test_03,459,29.0,1,0.0059,0.1127,0,insufficient_evidence,0.5793,low,surface_change,cloud_or_shadow,0.276,0.0,0.539,0.00053
 shift1.5,model+cva,test_03,460,8.0,1,0.0038,0.132,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00014
 shift1.5,model+cva,test_03,461,7.0,1,0.0152,0.13,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,0.00307
-shift1.5,model+cva,test_03,462,13.0,1,0.0051,0.1053,0,likely_false_positive,0.6154,medium,surface_change,cloud_or_shadow,0.231,0.0,1.0,0.00024
+shift1.5,model+cva,test_03,462,13.0,1,0.0051,0.1053,0,insufficient_evidence,0.6154,medium,surface_change,cloud_or_shadow,0.231,0.0,1.0,0.00024
 shift1.5,model+cva,test_03,463,44.0,1,0.0424,0.1547,0,insufficient_evidence,0.7273,medium,surface_change,cloud_or_shadow,0.091,0.091,0.575,0.00858
 shift1.5,model+cva,test_03,464,17.0,1,0.0048,0.118,0,insufficient_evidence,0.6588,medium,surface_change,cloud_or_shadow,0.176,0.0,1.0,0.0002
 shift1.5,model+cva,test_03,465,10.0,1,0.0036,0.1366,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,0.00056
@@ -9446,7 +9446,7 @@ shift1.5,model+cva,test_03,560,7.0,1,0.0021,0.1292,0,insufficient_evidence,0.8,m
 shift1.5,model+cva,test_03,561,16.0,1,0.003,0.1468,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,4e-05
 shift1.5,model+cva,test_03,562,8.0,1,0.0016,0.1319,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,8e-05
 shift1.5,model+cva,test_03,563,24.0,1,0.0019,0.156,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.931,3e-05
-shift1.5,model+cva,test_03,564,232.0,1,0.0032,0.1615,0,likely_false_positive,0.6034,medium,surface_change,cloud_or_shadow,0.246,0.099,0.199,0.00026
+shift1.5,model+cva,test_03,564,232.0,1,0.0032,0.1615,0,insufficient_evidence,0.6034,medium,surface_change,cloud_or_shadow,0.246,0.099,0.199,0.00026
 shift1.5,model+cva,test_03,565,96.0,1,0.0069,0.1919,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.052,0.546,0.00142
 shift1.5,model+cva,test_03,566,14.0,1,0.003,0.1438,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,1.0,9e-05
 shift1.5,model+cva,test_03,567,8.0,1,0.0027,0.1319,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,4e-05
@@ -9567,7 +9567,7 @@ shift1.5,model+cva,test_04,69,6.0,1,0.0092,0.1265,0,insufficient_evidence,0.8,me
 shift1.5,model+cva,test_04,70,13.0,1,0.024,0.1436,1,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,0.00156
 shift1.5,model+cva,test_04,71,20.0,1,0.0811,0.1576,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.776,0.0593
 shift1.5,model+cva,test_04,72,28.0,1,0.009,0.1602,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.321,0.88,0.00219
-shift1.5,model+cva,test_04,73,18.0,1,0.0031,0.1121,0,likely_false_positive,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,0.698,0.00028
+shift1.5,model+cva,test_04,73,18.0,1,0.0031,0.1121,0,insufficient_evidence,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,0.698,0.00028
 shift1.5,model+cva,test_04,74,46.0,1,0.0065,0.1723,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.087,0.38,0.00036
 shift1.5,model+cva,test_04,75,26.0,1,0.0054,0.1582,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.741,0.0003
 shift1.5,model+cva,test_04,76,11.0,1,0.0103,0.1391,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00061
@@ -10804,7 +10804,7 @@ shift1.5,model+cva,test_08,14,285.0,0,0.3425,0.2542,1,supported,0.7902,medium,wa
 shift1.5,model+cva,test_08,15,10.0,0,0.3516,0.1352,1,insufficient_evidence,0.72,medium,surface_change,cloud_or_shadow,0.1,0.0,1.0,0.00458
 shift1.5,model+cva,test_08,16,11.0,0,0.3393,0.0998,1,insufficient_evidence,0.5818,low,surface_change,cloud_or_shadow,0.273,0.091,1.0,0.00689
 shift1.5,model+cva,test_08,17,9.0,0,0.2902,0.1543,1,insufficient_evidence,0.8,medium,water_increase,,0.0,0.0,1.0,0.00086
-shift1.5,model+cva,test_08,18,90.0,1,0.0032,0.1461,0,likely_false_positive,0.6311,medium,surface_change,cloud_or_shadow,0.211,0.222,0.512,0.0002
+shift1.5,model+cva,test_08,18,90.0,1,0.0032,0.1461,0,insufficient_evidence,0.6311,medium,surface_change,cloud_or_shadow,0.211,0.222,0.512,0.0002
 shift1.5,model+cva,test_08,19,1191.0,1,0.0047,0.265,0,supported,0.7829,medium,surface_change,,0.021,0.176,0.09,0.00015
 shift1.5,model+cva,test_08,20,59.0,1,0.0052,0.1786,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.424,0.366,0.00031
 shift1.5,model+cva,test_08,21,12.0,1,0.0062,0.1407,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.0004
@@ -10852,8 +10852,8 @@ shift1.5,model+cva,test_08,62,13.0,1,0.0035,0.1422,0,insufficient_evidence,0.8,m
 shift1.5,model+cva,test_08,63,100.0,1,0.0041,0.1928,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.68,4e-05
 shift1.5,model+cva,test_08,64,78.0,1,0.0031,0.1746,0,insufficient_evidence,0.759,medium,surface_change,cloud_or_shadow,0.051,0.0,0.444,0.00014
 shift1.5,model+cva,test_08,65,9.0,1,0.0041,0.1344,0,insufficient_evidence,0.8,medium,surface_change,,0.0,1.0,1.0,0.00045
-shift1.5,model+cva,test_08,66,8.0,1,0.0028,0.0949,0,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.0001
-shift1.5,model+cva,test_08,67,12.0,1,0.0036,0.1013,0,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00017
+shift1.5,model+cva,test_08,66,8.0,1,0.0028,0.0949,0,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.0001
+shift1.5,model+cva,test_08,67,12.0,1,0.0036,0.1013,0,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00017
 shift1.5,model+cva,test_08,68,17.0,1,0.0031,0.1482,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.739,0.00017
 shift1.5,model+cva,test_08,69,35.0,1,0.0047,0.1146,0,insufficient_evidence,0.5714,low,surface_change,cloud_or_shadow,0.286,0.029,0.651,0.00059
 shift1.5,model+cva,test_08,70,19.0,1,0.0052,0.1508,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.933,0.00026
@@ -11016,7 +11016,7 @@ shift1.5,model+cva,test_08,226,9.0,1,0.0053,0.1345,0,insufficient_evidence,0.8,m
 shift1.5,model+cva,test_08,227,8.0,1,0.0096,0.1123,0,insufficient_evidence,0.7,medium,vegetation_loss,cloud_or_shadow,0.125,0.0,1.0,0.00025
 shift1.5,model+cva,test_08,228,47.0,1,0.0034,0.1512,0,insufficient_evidence,0.7149,medium,built_or_bare_increase,cloud_or_shadow,0.106,0.106,0.388,0.00021
 shift1.5,model+cva,test_08,229,7.0,1,0.0056,0.1294,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00016
-shift1.5,model+cva,test_08,230,30.0,1,0.0049,0.1251,0,likely_false_positive,0.64,medium,surface_change,cloud_or_shadow,0.2,0.0,0.713,0.00017
+shift1.5,model+cva,test_08,230,30.0,1,0.0049,0.1251,0,insufficient_evidence,0.64,medium,surface_change,cloud_or_shadow,0.2,0.0,0.713,0.00017
 shift1.5,model+cva,test_08,231,6.0,1,0.0031,0.0808,0,insufficient_evidence,0.5333,low,surface_change,cloud_or_shadow,0.333,0.0,1.0,0.00016
 shift1.5,model+cva,test_08,232,19.0,1,0.0029,0.1317,0,insufficient_evidence,0.7158,medium,water_decrease,water_level_fluctuation|cloud_or_shadow,0.105,0.105,0.826,0.00017
 shift1.5,model+cva,test_08,233,11.0,1,0.0025,0.1386,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00013
@@ -11030,7 +11030,7 @@ shift1.5,model+cva,test_08,240,6.0,1,0.0037,0.1262,0,insufficient_evidence,0.8,m
 shift1.5,model+cva,test_08,241,13.0,1,0.0032,0.0949,0,insufficient_evidence,0.5538,low,surface_change,cloud_or_shadow,0.308,0.0,1.0,0.00024
 shift1.5,model+cva,test_08,242,10.0,1,0.0031,0.1366,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,0.00017
 shift1.5,model+cva,test_08,243,10.0,1,0.0085,0.1369,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00105
-shift1.5,model+cva,test_08,244,8.0,1,0.0034,0.0949,0,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00013
+shift1.5,model+cva,test_08,244,8.0,1,0.0034,0.0949,0,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00013
 shift1.5,model+cva,test_08,245,10.0,1,0.0035,0.1366,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,1.0,1.0,0.00032
 shift1.5,model+cva,test_08,246,15.0,1,0.003,0.0858,0,insufficient_evidence,0.48,low,surface_change,cloud_or_shadow,0.4,0.133,1.0,0.00019
 shift1.5,model+cva,test_08,247,17.0,1,0.0037,0.1482,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.949,0.00021
@@ -11063,7 +11063,7 @@ shift1.5,model+cva,test_08,273,384.0,1,0.0052,0.2331,0,supported,0.8,medium,surf
 shift1.5,model+cva,test_08,274,8.0,1,0.0036,0.132,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.875,1.0,0.00065
 shift1.5,model+cva,test_08,275,18.0,1,0.0031,0.1296,0,insufficient_evidence,0.7111,medium,surface_change,cloud_or_shadow,0.111,0.889,0.783,0.00016
 shift1.5,model+cva,test_08,276,93.0,1,0.0026,0.0931,0,insufficient_evidence,0.3527,low,water_decrease,cloud_or_shadow|water_level_fluctuation,0.559,0.0,0.467,9e-05
-shift1.5,model+cva,test_08,277,23.0,1,0.004,0.1173,0,likely_false_positive,0.6261,medium,built_or_bare_increase,cloud_or_shadow,0.217,0.348,0.892,0.00058
+shift1.5,model+cva,test_08,277,23.0,1,0.004,0.1173,0,insufficient_evidence,0.6261,medium,built_or_bare_increase,cloud_or_shadow,0.217,0.348,0.892,0.00058
 shift1.5,model+cva,test_08,278,17.0,1,0.0042,0.1275,0,insufficient_evidence,0.7059,medium,surface_change,cloud_or_shadow,0.118,0.412,0.949,0.00034
 shift1.5,model+cva,test_08,279,14.0,1,0.0052,0.144,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.857,0.898,0.0008
 shift1.5,model+cva,test_08,280,59.0,1,0.0031,0.124,0,insufficient_evidence,0.5695,low,surface_change,cloud_or_shadow,0.288,0.0,0.366,0.00024
@@ -11085,8 +11085,8 @@ shift1.5,model+cva,test_08,295,17.0,1,0.0037,0.1482,0,insufficient_evidence,0.8,
 shift1.5,model+cva,test_08,296,6.0,1,0.005,0.1263,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,7e-05
 shift1.5,model+cva,test_08,297,68.0,1,0.0042,0.1823,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.118,0.404,0.00042
 shift1.5,model+cva,test_08,298,6.0,1,0.0025,0.1261,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.667,1.0,0.00015
-shift1.5,model+cva,test_08,299,10.0,1,0.003,0.1051,0,likely_false_positive,0.64,medium,surface_change,cloud_or_shadow,0.2,0.3,1.0,0.0003
-shift1.5,model+cva,test_08,300,15.0,1,0.0033,0.1122,0,likely_false_positive,0.64,medium,built_or_bare_increase,cloud_or_shadow,0.2,0.333,0.962,0.00048
+shift1.5,model+cva,test_08,299,10.0,1,0.003,0.1051,0,insufficient_evidence,0.64,medium,surface_change,cloud_or_shadow,0.2,0.3,1.0,0.0003
+shift1.5,model+cva,test_08,300,15.0,1,0.0033,0.1122,0,insufficient_evidence,0.64,medium,built_or_bare_increase,cloud_or_shadow,0.2,0.333,0.962,0.00048
 shift1.5,model+cva,test_08,301,6.0,1,0.0025,0.1013,0,insufficient_evidence,0.6667,medium,surface_change,cloud_or_shadow,0.167,0.667,1.0,0.00022
 shift1.5,model+cva,test_08,302,6.0,1,0.0052,0.1263,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.0003
 shift1.5,model+cva,test_08,303,80.0,1,0.0033,0.0859,0,insufficient_evidence,0.32,low,surface_change,cloud_or_shadow,0.6,0.0,0.519,0.00024
@@ -11142,7 +11142,7 @@ shift1.5,model+cva,test_08,352,93.0,1,0.0047,0.1764,0,insufficient_evidence,0.74
 shift1.5,model+cva,test_08,353,12.0,1,0.0036,0.1405,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.833,1.0,0.00037
 shift1.5,model+cva,test_08,354,7.0,1,0.0044,0.1293,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,9e-05
 shift1.5,model+cva,test_08,355,51.0,1,0.0033,0.1265,0,insufficient_evidence,0.5961,low,surface_change,cloud_or_shadow,0.255,0.0,0.347,0.00031
-shift1.5,model+cva,test_08,356,10.0,1,0.0032,0.1051,0,likely_false_positive,0.64,medium,built_or_bare_increase,cloud_or_shadow,0.2,0.1,1.0,0.00032
+shift1.5,model+cva,test_08,356,10.0,1,0.0032,0.1051,0,insufficient_evidence,0.64,medium,built_or_bare_increase,cloud_or_shadow,0.2,0.1,1.0,0.00032
 shift1.5,model+cva,test_08,357,18.0,1,0.005,0.1496,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.667,0.884,0.00033
 shift1.5,model+cva,test_08,358,20.0,1,0.0024,0.0899,0,insufficient_evidence,0.48,low,surface_change,cloud_or_shadow,0.4,0.0,0.87,9e-05
 shift1.5,model+cva,test_08,359,31.0,1,0.0039,0.1623,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.484,0.805,0.00023
@@ -11222,12 +11222,12 @@ shift1.5,model+cva,test_08,432,8.0,1,0.0036,0.0566,0,insufficient_evidence,0.3,l
 shift1.5,model+cva,test_08,433,144.0,1,0.0034,0.1332,0,insufficient_evidence,0.5259,low,water_decrease,cloud_or_shadow|water_level_fluctuation,0.34,0.007,0.276,0.00023
 shift1.5,model+cva,test_08,434,24.0,1,0.0064,0.1564,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.542,0.931,0.0005
 shift1.5,model+cva,test_08,435,1333.0,1,0.0038,0.1808,0,insufficient_evidence,0.5082,low,surface_change,cloud_or_shadow,0.364,0.053,0.044,0.00019
-shift1.5,model+cva,test_08,436,27.0,1,0.0054,0.1196,0,likely_false_positive,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,0.94,0.00069
+shift1.5,model+cva,test_08,436,27.0,1,0.0054,0.1196,0,insufficient_evidence,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,0.94,0.00069
 shift1.5,model+cva,test_08,437,22.0,1,0.0073,0.1221,0,insufficient_evidence,0.6545,medium,surface_change,cloud_or_shadow,0.182,0.0,0.571,0.00078
 shift1.5,model+cva,test_08,438,6.0,1,0.0024,0.0642,0,insufficient_evidence,0.4,low,vegetation_gain,cloud_or_shadow,0.5,0.0,1.0,8e-05
 shift1.5,model+cva,test_08,439,6.0,1,0.0031,0.0808,0,insufficient_evidence,0.5333,low,surface_change,cloud_or_shadow,0.333,0.667,1.0,0.00014
 shift1.5,model+cva,test_08,440,21.0,1,0.0046,0.1356,0,insufficient_evidence,0.7238,medium,surface_change,cloud_or_shadow,0.095,0.0,1.0,0.00057
-shift1.5,model+cva,test_08,441,8.0,1,0.0047,0.0949,0,likely_false_positive,0.6,medium,built_or_bare_increase,cloud_or_shadow,0.25,0.0,1.0,0.00058
+shift1.5,model+cva,test_08,441,8.0,1,0.0047,0.0949,0,insufficient_evidence,0.6,medium,built_or_bare_increase,cloud_or_shadow,0.25,0.0,1.0,0.00058
 shift1.5,model+cva,test_08,442,47.0,1,0.0033,0.1432,0,insufficient_evidence,0.6809,medium,built_or_bare_increase,cloud_or_shadow,0.149,0.085,0.874,0.00043
 shift1.5,model+cva,test_08,443,17.0,1,0.006,0.0861,0,insufficient_evidence,0.4706,low,built_or_bare_increase,cloud_or_shadow,0.412,0.0,1.0,0.00068
 shift1.5,model+cva,test_08,444,11.0,1,0.0043,0.1387,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.273,1.0,0.00043
@@ -11235,7 +11235,7 @@ shift1.5,model+cva,test_08,445,60.0,1,0.0818,0.155,1,insufficient_evidence,0.693
 shift1.5,model+cva,test_08,446,48.0,1,0.0051,0.1733,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.418,0.0003
 shift1.5,model+cva,test_08,447,13.0,1,0.0029,0.077,0,insufficient_evidence,0.4308,low,surface_change,cloud_or_shadow,0.462,0.154,1.0,0.00024
 shift1.5,model+cva,test_08,448,19.0,1,0.0034,0.075,0,insufficient_evidence,0.3789,low,surface_change,cloud_or_shadow,0.526,0.0,1.0,0.00055
-shift1.5,model+cva,test_08,449,12.0,1,0.0034,0.1013,0,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.583,1.0,0.00013
+shift1.5,model+cva,test_08,449,12.0,1,0.0034,0.1013,0,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.583,1.0,0.00013
 shift1.5,model+cva,test_08,450,12.0,1,0.0026,0.0401,0,insufficient_evidence,0.0667,unusable,surface_change,cloud_or_shadow,0.917,0.0,1.0,0.00012
 shift1.5,model+cva,test_08,451,13.0,1,0.0032,0.0623,0,insufficient_evidence,0.3077,low,surface_change,cloud_or_shadow,0.615,0.0,0.967,0.00015
 shift1.5,model+cva,test_08,452,99.0,1,0.0033,0.1268,0,insufficient_evidence,0.5333,low,water_decrease,cloud_or_shadow|water_level_fluctuation,0.333,0.0,0.411,0.00019
@@ -11245,13 +11245,13 @@ shift1.5,model+cva,test_08,455,43.0,1,0.0253,0.1483,0,insufficient_evidence,0.70
 shift1.5,model+cva,test_08,456,22.0,1,0.0062,0.1543,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.045,0.691,0.00044
 shift1.5,model+cva,test_08,457,24.0,1,0.0049,0.1262,0,insufficient_evidence,0.6667,medium,built_or_bare_increase,cloud_or_shadow,0.167,0.042,0.931,0.00084
 shift1.5,model+cva,test_08,458,19.0,1,0.0031,0.1409,0,insufficient_evidence,0.7579,medium,surface_change,cloud_or_shadow,0.053,0.421,0.826,0.0002
-shift1.5,model+cva,test_08,459,16.0,1,0.0029,0.106,0,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00026
+shift1.5,model+cva,test_08,459,16.0,1,0.0029,0.106,0,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00026
 shift1.5,model+cva,test_08,460,232.0,1,0.0037,0.1318,0,insufficient_evidence,0.4759,low,water_decrease,cloud_or_shadow|water_level_fluctuation,0.405,0.034,0.147,0.00022
 shift1.5,model+cva,test_08,461,10.0,1,0.0032,0.0803,0,insufficient_evidence,0.48,low,built_or_bare_increase,cloud_or_shadow,0.4,0.0,1.0,0.00022
 shift1.5,model+cva,test_08,462,7.0,1,0.0027,0.0398,0,insufficient_evidence,0.1143,unusable,built_or_bare_increase,cloud_or_shadow,0.857,0.143,1.0,9e-05
 shift1.5,model+cva,test_08,463,17.0,1,0.0032,0.0528,0,insufficient_evidence,0.1882,unusable,surface_change,cloud_or_shadow,0.765,0.0,0.739,0.00019
 shift1.5,model+cva,test_08,464,56.0,1,0.0086,0.0997,0,insufficient_evidence,0.4389,low,water_decrease,cloud_or_shadow,0.446,0.0,0.574,0.00139
-shift1.5,model+cva,test_08,465,8.0,1,0.0031,0.0949,0,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00014
+shift1.5,model+cva,test_08,465,8.0,1,0.0031,0.0949,0,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00014
 shift1.5,model+cva,test_08,466,11.0,1,0.0033,0.1386,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.091,1.0,0.00014
 shift1.5,model+cva,test_08,467,11.0,1,0.0067,0.1094,0,insufficient_evidence,0.6545,medium,water_decrease,cloud_or_shadow,0.182,0.0,1.0,0.00104
 shift1.5,model+cva,test_08,468,12.0,1,0.0024,0.1131,0,insufficient_evidence,0.6667,medium,vegetation_gain,cloud_or_shadow,0.167,0.0,1.0,5e-05
@@ -11306,7 +11306,7 @@ shift1.5,model+cva,test_08,516,9.0,1,0.0083,0.0464,0,insufficient_evidence,0.177
 shift1.5,model+cva,test_08,517,26.0,1,0.0049,0.1299,0,insufficient_evidence,0.6769,medium,surface_change,cloud_or_shadow,0.154,0.615,0.741,0.00034
 shift1.5,model+cva,test_08,518,29.0,1,0.0053,0.129,0,insufficient_evidence,0.6392,medium,water_decrease,cloud_or_shadow,0.172,0.172,0.753,0.00013
 shift1.5,model+cva,test_08,519,50.0,1,0.0036,0.1742,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.82,0.577,0.00017
-shift1.5,model+cva,test_08,520,8.0,1,0.003,0.0949,0,likely_false_positive,0.6,medium,vegetation_gain,cloud_or_shadow,0.25,0.0,1.0,0.00011
+shift1.5,model+cva,test_08,520,8.0,1,0.003,0.0949,0,insufficient_evidence,0.6,medium,vegetation_gain,cloud_or_shadow,0.25,0.0,1.0,0.00011
 shift1.5,model+cva,test_08,521,113.0,1,0.0068,0.1478,0,insufficient_evidence,0.6159,medium,water_decrease,cloud_or_shadow,0.23,0.088,0.358,0.0004
 shift1.5,model+cva,test_08,522,110.0,1,0.004,0.1582,0,insufficient_evidence,0.6618,medium,surface_change,cloud_or_shadow,0.173,0.336,0.411,0.00032
 shift1.5,model+cva,test_08,523,28.0,1,0.0083,0.1274,0,insufficient_evidence,0.6571,medium,vegetation_to_built_or_bare,cloud_or_shadow,0.179,0.0,0.798,0.00059
@@ -11428,7 +11428,7 @@ shift1.5,model,test_09,77,7.0,0,0.2404,0.2888,0,supported,0.8,medium,surface_cha
 shift1.5,model,test_09,78,48.0,0,0.3,0.357,1,supported,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.892,0.00771
 shift1.5,model,test_09,79,235.0,0,0.3399,0.4181,1,supported,0.8,medium,surface_change,,0.0,0.0,0.554,0.01479
 shift1.5,model,test_09,80,7.0,0,0.2068,0.2888,1,supported,0.8,medium,surface_change,,0.0,0.0,1.0,0.00509
-shift1.5,model,test_09,81,20.0,0,0.2342,0.2365,1,likely_false_positive,0.64,medium,vegetation_to_built_or_bare,cloud_or_shadow,0.2,0.0,0.982,0.00081
+shift1.5,model,test_09,81,20.0,0,0.2342,0.2365,1,supported,0.64,medium,vegetation_to_built_or_bare,cloud_or_shadow,0.2,0.0,0.982,0.00081
 shift1.5,model,test_09,82,252.0,0,0.2471,0.4209,1,supported,0.8,medium,vegetation_loss,,0.0,0.044,0.31,0.01466
 shift1.5,model,test_09,83,221.0,0,0.3327,0.4157,1,supported,0.8,medium,surface_change,,0.0,0.0,0.638,0.01008
 shift1.5,model,test_09,84,202.0,0,0.333,0.4122,0,supported,0.8,medium,surface_change,,0.0,0.0,0.682,0.01417
@@ -11536,7 +11536,7 @@ shift1.5,model+cva,test_09,77,7.0,0,0.2404,0.145,0,insufficient_evidence,0.8,med
 shift1.5,model+cva,test_09,78,48.0,0,0.3,0.1983,1,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.892,0.00771
 shift1.5,model+cva,test_09,79,235.0,0,0.3399,0.2515,1,supported,0.8,medium,surface_change,,0.0,0.0,0.554,0.01479
 shift1.5,model+cva,test_09,80,7.0,0,0.2068,0.1427,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00509
-shift1.5,model+cva,test_09,81,20.0,0,0.2342,0.1228,1,likely_false_positive,0.64,medium,vegetation_to_built_or_bare,cloud_or_shadow,0.2,0.0,0.982,0.00081
+shift1.5,model+cva,test_09,81,20.0,0,0.2342,0.1228,1,insufficient_evidence,0.64,medium,vegetation_to_built_or_bare,cloud_or_shadow,0.2,0.0,0.982,0.00081
 shift1.5,model+cva,test_09,82,252.0,0,0.2471,0.2441,1,supported,0.8,medium,vegetation_loss,,0.0,0.044,0.31,0.01466
 shift1.5,model+cva,test_09,83,221.0,0,0.3327,0.2487,1,supported,0.8,medium,surface_change,,0.0,0.0,0.638,0.01008
 shift1.5,model+cva,test_09,84,202.0,0,0.333,0.2458,0,supported,0.8,medium,surface_change,,0.0,0.0,0.682,0.01417
@@ -11895,11 +11895,11 @@ noise,model+cva,test_00,133,16.0,1,0.0043,0.1152,0,insufficient_evidence,0.65,me
 noise,model+cva,test_00,134,38.0,1,0.0206,0.1686,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.655,0.00226
 noise,model+cva,test_00,135,25.0,1,0.134,0.1671,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.649,0.00356
 noise,model+cva,test_00,136,61.0,1,0.0213,0.1809,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.033,0.749,0.00043
-noise,model+cva,test_00,137,104.0,1,0.0191,0.1497,0,likely_false_positive,0.6308,medium,surface_change,cloud_or_shadow,0.212,0.26,0.544,0.00076
+noise,model+cva,test_00,137,104.0,1,0.0191,0.1497,0,insufficient_evidence,0.6308,medium,surface_change,cloud_or_shadow,0.212,0.26,0.544,0.00076
 noise,model+cva,test_00,138,92.0,1,0.0054,0.1761,0,insufficient_evidence,0.7478,medium,built_or_bare_increase,cloud_or_shadow,0.065,0.033,0.344,0.00021
 noise,model+cva,test_00,139,37.0,1,0.0074,0.1312,0,insufficient_evidence,0.6486,medium,surface_change,cloud_or_shadow,0.189,0.081,0.402,0.0003
 noise,model+cva,test_00,140,15.0,1,0.0097,0.0939,0,insufficient_evidence,0.5333,low,surface_change,cloud_or_shadow,0.333,0.133,1.0,0.00034
-noise,model+cva,test_00,141,38.0,1,0.0047,0.1281,0,likely_false_positive,0.6316,medium,surface_change,cloud_or_shadow,0.211,0.053,0.531,5e-05
+noise,model+cva,test_00,141,38.0,1,0.0047,0.1281,0,insufficient_evidence,0.6316,medium,surface_change,cloud_or_shadow,0.211,0.053,0.531,5e-05
 noise,model+cva,test_00,142,62.0,1,0.0031,0.1798,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.761,0.0001
 noise,model+cva,test_00,143,12.0,1,0.0044,0.1406,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00022
 noise,model+cva,test_00,144,14.0,1,0.0044,0.1439,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,3e-05
@@ -11969,7 +11969,7 @@ noise,model+cva,test_00,207,12.0,1,0.0431,0.1432,0,insufficient_evidence,0.8,med
 noise,model+cva,test_00,208,8.0,1,0.0068,0.1122,0,insufficient_evidence,0.7,medium,surface_change,cloud_or_shadow,0.125,0.0,1.0,4e-05
 noise,model+cva,test_00,209,28.0,1,0.005,0.1599,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.665,0.00014
 noise,model+cva,test_00,210,15.0,1,0.0074,0.1457,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.133,1.0,0.0003
-noise,model+cva,test_00,211,28.0,1,0.0078,0.116,0,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.071,0.975,0.0007
+noise,model+cva,test_00,211,28.0,1,0.0078,0.116,0,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.071,0.975,0.0007
 noise,model+cva,test_00,212,572.0,1,0.0162,0.2472,1,supported,0.8,medium,vegetation_gain,,0.0,0.037,0.111,0.00325
 noise,model+cva,test_00,213,12.0,1,0.0055,0.1406,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.167,1.0,0.00012
 noise,model+cva,test_00,214,11.0,1,0.0069,0.1389,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00026
@@ -11987,7 +11987,7 @@ noise,model+cva,test_00,225,12.0,1,0.0048,0.1262,0,insufficient_evidence,0.7333,
 noise,model+cva,test_00,226,8.0,1,0.0055,0.1321,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.375,1.0,1e-05
 noise,model+cva,test_00,227,15.0,1,0.0056,0.1455,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,4e-05
 noise,model+cva,test_00,228,9.0,1,0.0061,0.1346,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.111,1.0,8e-05
-noise,model+cva,test_00,229,81.0,1,0.0067,0.1419,0,likely_false_positive,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.074,0.227,0.00041
+noise,model+cva,test_00,229,81.0,1,0.0067,0.1419,0,insufficient_evidence,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.074,0.227,0.00041
 noise,model+cva,test_00,230,8.0,1,0.0044,0.132,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,1.0,0.0001
 noise,model+cva,test_00,231,7.0,1,0.0053,0.1294,0,insufficient_evidence,0.8,medium,vegetation_loss,,0.0,0.0,1.0,0.00021
 noise,model+cva,test_00,232,42.0,1,0.0095,0.1702,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.167,0.673,0.00028
@@ -12044,7 +12044,7 @@ noise,model+cva,test_00,282,17.0,1,0.0099,0.1486,0,insufficient_evidence,0.8,med
 noise,model+cva,test_00,283,36.0,1,0.0068,0.1297,0,insufficient_evidence,0.6086,medium,water_increase,cloud_or_shadow,0.194,0.0,0.724,7e-05
 noise,model+cva,test_00,284,112.0,1,0.0351,0.1987,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.665,0.00947
 noise,model+cva,test_00,285,105.0,1,0.0275,0.1962,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.181,0.196,0.00168
-noise,model+cva,test_00,286,75.0,1,0.0471,0.1378,1,likely_false_positive,0.608,medium,surface_change,cloud_or_shadow,0.24,0.0,0.409,0.00918
+noise,model+cva,test_00,286,75.0,1,0.0471,0.1378,1,insufficient_evidence,0.608,medium,surface_change,cloud_or_shadow,0.24,0.0,0.409,0.00918
 noise,model+cva,test_00,287,44.0,1,0.011,0.1486,0,insufficient_evidence,0.7091,medium,surface_change,cloud_or_shadow,0.114,0.705,0.614,0.00064
 noise,model+cva,test_00,288,8.0,1,0.0179,0.1329,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00205
 noise,model+cva,test_00,289,51.0,1,0.0045,0.1547,0,insufficient_evidence,0.6791,medium,water_increase,water_level_fluctuation|cloud_or_shadow,0.098,0.0,0.626,5e-05
@@ -12052,7 +12052,7 @@ noise,model+cva,test_00,290,56.0,1,0.0119,0.1778,0,insufficient_evidence,0.8,med
 noise,model+cva,test_00,291,16.0,1,0.0102,0.1473,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,0.00046
 noise,model+cva,test_00,292,10.0,1,0.0048,0.1367,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.1,1.0,0.00082
 noise,model+cva,test_00,293,10.0,1,0.0136,0.0341,0,insufficient_evidence,0.0,unusable,surface_change,cloud_or_shadow,1.0,0.0,1.0,0.00019
-noise,model+cva,test_00,294,8.0,1,0.006,0.0949,0,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00074
+noise,model+cva,test_00,294,8.0,1,0.006,0.0949,0,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00074
 noise,model+cva,test_00,295,31.0,1,0.02,0.1635,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.097,0.883,0.00232
 noise,model+cva,test_00,296,7.0,1,0.003,0.1292,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,1.0,0.00042
 noise,model+cva,test_00,297,24.0,1,0.0095,0.1566,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.25,0.931,9e-05
@@ -13618,7 +13618,7 @@ noise,model,test_03,32,72.0,0,0.4905,0.3722,1,supported,0.8,medium,vegetation_to
 noise,model,test_03,33,80.0,0,0.2615,0.3762,1,supported,0.8,medium,surface_change,,0.0,0.075,0.455,0.00136
 noise,model,test_03,34,21.0,0,0.2779,0.3268,1,supported,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.913,0.002
 noise,model,test_03,35,52.0,0,0.4453,0.36,1,supported,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.533,0.00184
-noise,model,test_03,36,104.0,0,0.2789,0.2792,1,likely_false_positive,0.6308,medium,surface_change,cloud_or_shadow,0.212,0.067,0.417,0.0104
+noise,model,test_03,36,104.0,0,0.2789,0.2792,1,supported,0.6308,medium,surface_change,cloud_or_shadow,0.212,0.067,0.417,0.0104
 noise,model,test_03,37,36.0,0,0.3994,0.3463,1,supported,0.8,medium,water_increase,water_level_fluctuation,0.0,0.0,0.724,0.00525
 noise,model,test_03,38,87.0,0,0.2591,0.3377,1,supported,0.7356,medium,surface_change,cloud_or_shadow,0.08,0.184,0.42,0.02262
 noise,model,test_03,39,141.0,0,0.3301,0.3981,1,supported,0.8,medium,surface_change,,0.0,0.0,0.565,0.05834
@@ -13635,7 +13635,7 @@ noise,model,test_03,49,187.0,0,0.5383,0.4091,1,supported,0.8,medium,vegetation_l
 noise,model,test_03,50,20.0,0,0.2604,0.325,1,supported,0.8,medium,surface_change,,0.0,0.0,0.87,0.00373
 noise,model,test_03,51,10.0,0,0.2384,0.3008,1,supported,0.8,medium,water_increase,,0.0,0.0,1.0,0.00095
 noise,model,test_03,52,31.0,0,0.2788,0.3408,0,supported,0.8,medium,water_decrease,,0.0,0.032,0.805,0.0122
-noise,model,test_03,53,9.0,0,0.2419,0.2052,1,likely_false_positive,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00715
+noise,model,test_03,53,9.0,0,0.2419,0.2052,1,supported,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00715
 noise,model,test_03,54,92.0,0,0.4202,0.3816,1,supported,0.8,medium,water_decrease,,0.0,0.065,0.723,0.02256
 noise,model,test_03,55,32.0,0,0.2321,0.342,1,supported,0.8,medium,surface_change,,0.0,0.531,0.513,0.01254
 noise,model,test_03,56,416.0,0,0.2876,0.4409,1,supported,0.8,medium,surface_change,,0.0,0.075,0.388,0.00286
@@ -13693,7 +13693,7 @@ noise,model+cva,test_03,32,72.0,0,0.4905,0.2284,1,supported,0.8,medium,vegetatio
 noise,model+cva,test_03,33,80.0,0,0.2615,0.2096,1,supported,0.8,medium,surface_change,,0.0,0.075,0.455,0.00136
 noise,model+cva,test_03,34,21.0,0,0.2779,0.1741,1,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.913,0.002
 noise,model+cva,test_03,35,52.0,0,0.4453,0.214,1,supported,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.533,0.00184
-noise,model+cva,test_03,36,104.0,0,0.2789,0.1566,1,likely_false_positive,0.6308,medium,surface_change,cloud_or_shadow,0.212,0.067,0.417,0.0104
+noise,model+cva,test_03,36,104.0,0,0.2789,0.1566,1,insufficient_evidence,0.6308,medium,surface_change,cloud_or_shadow,0.212,0.067,0.417,0.0104
 noise,model+cva,test_03,37,36.0,0,0.3994,0.199,1,insufficient_evidence,0.8,medium,water_increase,water_level_fluctuation,0.0,0.0,0.724,0.00525
 noise,model+cva,test_03,38,87.0,0,0.2591,0.1872,1,insufficient_evidence,0.7356,medium,surface_change,cloud_or_shadow,0.08,0.184,0.42,0.02262
 noise,model+cva,test_03,39,141.0,0,0.3301,0.2338,1,supported,0.8,medium,surface_change,,0.0,0.0,0.565,0.05834
@@ -13710,7 +13710,7 @@ noise,model+cva,test_03,49,187.0,0,0.5383,0.2651,1,supported,0.8,medium,vegetati
 noise,model+cva,test_03,50,20.0,0,0.2604,0.1714,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.87,0.00373
 noise,model+cva,test_03,51,10.0,0,0.2384,0.153,1,insufficient_evidence,0.8,medium,water_increase,,0.0,0.0,1.0,0.00095
 noise,model+cva,test_03,52,31.0,0,0.2788,0.1844,0,insufficient_evidence,0.8,medium,water_decrease,,0.0,0.032,0.805,0.0122
-noise,model+cva,test_03,53,9.0,0,0.2419,0.1044,1,likely_false_positive,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00715
+noise,model+cva,test_03,53,9.0,0,0.2419,0.1044,1,insufficient_evidence,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00715
 noise,model+cva,test_03,54,92.0,0,0.4202,0.2292,1,supported,0.8,medium,water_decrease,,0.0,0.065,0.723,0.02256
 noise,model+cva,test_03,55,32.0,0,0.2321,0.1813,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.531,0.513,0.01254
 noise,model+cva,test_03,56,416.0,0,0.2876,0.2655,1,supported,0.8,medium,surface_change,,0.0,0.075,0.388,0.00286
@@ -13788,7 +13788,7 @@ noise,model+cva,test_03,127,32.0,1,0.0044,0.1631,0,insufficient_evidence,0.8,med
 noise,model+cva,test_03,128,14.0,1,0.0016,0.1437,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.898,3e-05
 noise,model+cva,test_03,129,78.0,1,0.004,0.186,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.026,0.756,0.00031
 noise,model+cva,test_03,130,32.0,1,0.0071,0.1633,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.513,0.00071
-noise,model+cva,test_03,131,8.0,1,0.0015,0.0948,0,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00014
+noise,model+cva,test_03,131,8.0,1,0.0015,0.0948,0,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00014
 noise,model+cva,test_03,132,7.0,1,0.0014,0.1291,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,9e-05
 noise,model+cva,test_03,133,12.0,1,0.0016,0.1261,0,insufficient_evidence,0.7333,medium,surface_change,cloud_or_shadow,0.083,0.0,1.0,0.00016
 noise,model+cva,test_03,134,10.0,1,0.0041,0.1366,0,insufficient_evidence,0.8,medium,water_decrease,water_level_fluctuation,0.0,0.0,1.0,0.00035
@@ -13884,7 +13884,7 @@ noise,model+cva,test_03,223,63.0,1,0.0048,0.1803,0,insufficient_evidence,0.8,med
 noise,model+cva,test_03,224,75.0,1,0.0051,0.185,1,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,0.589,0.00017
 noise,model+cva,test_03,225,95.0,1,0.0033,0.1889,0,insufficient_evidence,0.7916,medium,surface_change,,0.011,0.0,0.367,0.00042
 noise,model+cva,test_03,226,10.0,1,0.0028,0.0803,0,insufficient_evidence,0.48,low,vegetation_to_built_or_bare,cloud_or_shadow,0.4,0.0,1.0,1e-05
-noise,model+cva,test_03,227,17.0,1,0.0033,0.1092,0,likely_false_positive,0.6118,medium,surface_change,cloud_or_shadow,0.235,0.118,0.949,0.00015
+noise,model+cva,test_03,227,17.0,1,0.0033,0.1092,0,insufficient_evidence,0.6118,medium,surface_change,cloud_or_shadow,0.235,0.118,0.949,0.00015
 noise,model+cva,test_03,228,22.0,1,0.009,0.1545,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.364,0.766,0.00336
 noise,model+cva,test_03,229,27.0,1,0.0049,0.1518,0,insufficient_evidence,0.7704,medium,surface_change,,0.037,0.296,0.94,0.00028
 noise,model+cva,test_03,230,85.0,1,0.0129,0.1891,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.012,0.635,0.00344
@@ -13942,7 +13942,7 @@ noise,model+cva,test_03,281,11.0,1,0.0049,0.1387,0,insufficient_evidence,0.8,med
 noise,model+cva,test_03,282,12.0,1,0.0161,0.1414,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.917,1.0,0.00232
 noise,model+cva,test_03,283,139.0,1,0.0031,0.1902,0,insufficient_evidence,0.7597,medium,surface_change,cloud_or_shadow,0.05,0.173,0.206,8e-05
 noise,model+cva,test_03,284,59.0,1,0.0045,0.1749,0,insufficient_evidence,0.7864,medium,surface_change,,0.017,0.017,0.605,9e-05
-noise,model+cva,test_03,285,107.0,1,0.0127,0.1495,1,likely_false_positive,0.628,medium,water_increase,cloud_or_shadow|water_level_fluctuation,0.215,0.0,0.386,0.00087
+noise,model+cva,test_03,285,107.0,1,0.0127,0.1495,1,insufficient_evidence,0.628,medium,water_increase,cloud_or_shadow|water_level_fluctuation,0.215,0.0,0.386,0.00087
 noise,model+cva,test_03,286,8.0,1,0.0028,0.1319,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,6e-05
 noise,model+cva,test_03,287,13.0,1,0.0034,0.1422,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,9e-05
 noise,model+cva,test_03,288,31.0,1,0.0039,0.1623,0,insufficient_evidence,0.7871,medium,water_increase,water_level_fluctuation,0.0,0.0,0.805,0.00033
@@ -13952,13 +13952,13 @@ noise,model+cva,test_03,291,18.0,1,0.0059,0.1042,0,insufficient_evidence,0.5778,
 noise,model+cva,test_03,292,18.0,1,0.0039,0.1495,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,0.884,3e-05
 noise,model+cva,test_03,293,14.0,1,0.0036,0.1439,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.898,6e-05
 noise,model+cva,test_03,294,55.0,1,0.0214,0.1781,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.018,0.505,0.00578
-noise,model+cva,test_03,295,12.0,1,0.0049,0.1013,0,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.0005
+noise,model+cva,test_03,295,12.0,1,0.0049,0.1013,0,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.0005
 noise,model+cva,test_03,296,26.0,1,0.0047,0.1299,0,insufficient_evidence,0.6769,medium,surface_change,cloud_or_shadow,0.154,0.0,0.905,0.00039
 noise,model+cva,test_03,297,17.0,1,0.0034,0.1375,0,insufficient_evidence,0.7529,medium,surface_change,cloud_or_shadow,0.059,0.118,1.0,0.00012
 noise,model+cva,test_03,298,14.0,1,0.0029,0.1438,0,insufficient_evidence,0.8,medium,vegetation_loss,,0.0,0.0,1.0,5e-05
 noise,model+cva,test_03,299,20.0,1,0.007,0.1521,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,0.982,0.00051
 noise,model+cva,test_03,300,13.0,1,0.0048,0.0692,0,insufficient_evidence,0.3692,low,surface_change,cloud_or_shadow,0.538,0.0,1.0,0.00052
-noise,model+cva,test_03,301,9.0,1,0.0051,0.1004,0,likely_false_positive,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00034
+noise,model+cva,test_03,301,9.0,1,0.0051,0.1004,0,insufficient_evidence,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00034
 noise,model+cva,test_03,302,16.0,1,0.0038,0.0897,0,insufficient_evidence,0.5,low,surface_change,cloud_or_shadow,0.375,0.0,1.0,0.00017
 noise,model+cva,test_03,303,13.0,1,0.0018,0.0949,0,insufficient_evidence,0.5538,low,built_or_bare_increase,cloud_or_shadow,0.308,0.0,0.967,0.00016
 noise,model+cva,test_03,304,25.0,1,0.0035,0.1571,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.785,0.00054
@@ -13972,7 +13972,7 @@ noise,model+cva,test_03,311,34.0,1,0.0026,0.1528,0,insufficient_evidence,0.7529,
 noise,model+cva,test_03,312,48.0,1,0.0021,0.173,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.441,0.00013
 noise,model+cva,test_03,313,141.0,1,0.0142,0.1803,0,insufficient_evidence,0.7206,medium,surface_change,cloud_or_shadow,0.099,0.128,0.184,0.00249
 noise,model+cva,test_03,314,105.0,1,0.0548,0.1893,1,insufficient_evidence,0.7695,medium,surface_change,,0.038,0.067,0.312,0.05081
-noise,model+cva,test_03,315,8.0,1,0.0511,0.0954,1,likely_false_positive,0.6,medium,water_decrease,cloud_or_shadow|water_level_fluctuation,0.25,0.0,1.0,0.03514
+noise,model+cva,test_03,315,8.0,1,0.0511,0.0954,1,insufficient_evidence,0.6,medium,water_decrease,cloud_or_shadow|water_level_fluctuation,0.25,0.0,1.0,0.03514
 noise,model+cva,test_03,316,40.0,1,0.0073,0.1688,1,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.462,0.00236
 noise,model+cva,test_03,317,14.0,1,0.003,0.099,0,insufficient_evidence,0.5714,low,surface_change,cloud_or_shadow,0.286,0.0,1.0,3e-05
 noise,model+cva,test_03,318,54.0,1,0.035,0.1788,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.093,0.754,0.01001
@@ -13994,7 +13994,7 @@ noise,model+cva,test_03,333,6.0,1,0.0062,0.1264,0,insufficient_evidence,0.8,medi
 noise,model+cva,test_03,334,115.0,1,0.0075,0.197,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.461,0.683,0.00083
 noise,model+cva,test_03,335,19.0,1,0.0027,0.1507,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.933,0.00025
 noise,model+cva,test_03,336,35.0,1,0.0024,0.1538,0,insufficient_evidence,0.7543,medium,vegetation_loss,cloud_or_shadow,0.057,0.0,0.704,5e-05
-noise,model+cva,test_03,337,15.0,1,0.0031,0.1122,0,likely_false_positive,0.64,medium,surface_change,cloud_or_shadow,0.2,0.0,1.0,0.00021
+noise,model+cva,test_03,337,15.0,1,0.0031,0.1122,0,insufficient_evidence,0.64,medium,surface_change,cloud_or_shadow,0.2,0.0,1.0,0.00021
 noise,model+cva,test_03,338,37.0,1,0.0046,0.1667,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.688,0.00025
 noise,model+cva,test_03,339,12.0,1,0.0036,0.1131,0,insufficient_evidence,0.6667,medium,built_or_bare_increase,cloud_or_shadow,0.167,0.0,1.0,0.00018
 noise,model+cva,test_03,340,45.0,1,0.0046,0.1536,0,insufficient_evidence,0.7289,medium,surface_change,cloud_or_shadow,0.089,0.044,0.336,0.00051
@@ -14025,7 +14025,7 @@ noise,model+cva,test_03,364,100.0,1,0.0065,0.1646,0,insufficient_evidence,0.696,
 noise,model+cva,test_03,365,13.0,1,0.0031,0.1422,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,1.0,7e-05
 noise,model+cva,test_03,366,23.0,1,0.0162,0.1319,0,insufficient_evidence,0.6957,medium,surface_change,cloud_or_shadow,0.13,0.174,0.892,0.00064
 noise,model+cva,test_03,367,16.0,1,0.0038,0.1468,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,9e-05
-noise,model+cva,test_03,368,9.0,1,0.0031,0.1004,0,likely_false_positive,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00013
+noise,model+cva,test_03,368,9.0,1,0.0031,0.1004,0,insufficient_evidence,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00013
 noise,model+cva,test_03,369,11.0,1,0.0038,0.1094,0,insufficient_evidence,0.6545,medium,surface_change,cloud_or_shadow,0.182,0.0,1.0,0.00017
 noise,model+cva,test_03,370,19.0,1,0.004,0.1231,0,insufficient_evidence,0.6737,medium,surface_change,cloud_or_shadow,0.158,0.0,0.933,0.00013
 noise,model+cva,test_03,371,10.0,1,0.0029,0.1366,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,0.0001
@@ -14089,7 +14089,7 @@ noise,model+cva,test_03,428,15.0,1,0.0042,0.1027,0,insufficient_evidence,0.5867,
 noise,model+cva,test_03,429,25.0,1,0.0064,0.1095,0,insufficient_evidence,0.576,low,surface_change,cloud_or_shadow,0.28,0.0,0.594,0.00061
 noise,model+cva,test_03,430,6.0,1,0.0108,0.1015,0,insufficient_evidence,0.6667,medium,built_or_bare_increase,cloud_or_shadow,0.167,0.0,1.0,0.0006
 noise,model+cva,test_03,431,11.0,1,0.0055,0.1094,0,insufficient_evidence,0.6545,medium,surface_change,cloud_or_shadow,0.182,0.0,1.0,0.00031
-noise,model+cva,test_03,432,9.0,1,0.013,0.1005,0,likely_false_positive,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00149
+noise,model+cva,test_03,432,9.0,1,0.013,0.1005,0,insufficient_evidence,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00149
 noise,model+cva,test_03,433,14.0,1,0.006,0.099,0,insufficient_evidence,0.5714,low,surface_change,cloud_or_shadow,0.286,0.0,1.0,0.00061
 noise,model+cva,test_03,434,8.0,1,0.0039,0.132,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,1.0,0.00053
 noise,model+cva,test_03,435,15.0,1,0.0051,0.1027,0,insufficient_evidence,0.5867,low,vegetation_gain,cloud_or_shadow,0.267,0.0,1.0,0.00047
@@ -14173,7 +14173,7 @@ noise,model+cva,test_03,512,19.0,1,0.0019,0.1409,0,insufficient_evidence,0.7579,
 noise,model+cva,test_03,513,42.0,1,0.0026,0.1418,0,insufficient_evidence,0.6857,medium,surface_change,cloud_or_shadow,0.143,0.0,0.628,3e-05
 noise,model+cva,test_03,514,74.0,1,0.0047,0.1846,0,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.095,0.553,0.00038
 noise,model+cva,test_03,515,11.0,1,0.0029,0.1386,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,1.0,0.00018
-noise,model+cva,test_03,516,155.0,1,0.0031,0.1583,0,likely_false_positive,0.6297,medium,surface_change,cloud_or_shadow,0.213,0.103,0.29,0.00024
+noise,model+cva,test_03,516,155.0,1,0.0031,0.1583,0,insufficient_evidence,0.6297,medium,surface_change,cloud_or_shadow,0.213,0.103,0.29,0.00024
 noise,model+cva,test_03,517,13.0,1,0.0036,0.1422,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.967,6e-05
 noise,model+cva,test_03,518,21.0,1,0.0043,0.1531,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.731,0.00035
 noise,model+cva,test_03,519,65.0,1,0.0031,0.181,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.566,0.00014
@@ -14203,7 +14203,7 @@ noise,model,test_04,20,196.0,0,0.3428,0.408,1,supported,0.7959,medium,surface_ch
 noise,model,test_04,21,108.0,0,0.3687,0.3877,1,supported,0.8,medium,surface_change,,0.0,0.074,0.589,0.00279
 noise,model,test_04,22,67.0,0,0.2736,0.3695,1,supported,0.8,medium,vegetation_loss,,0.0,0.269,0.477,0.00482
 noise,model,test_04,23,28.0,0,0.2663,0.3371,0,supported,0.8,medium,surface_change,,0.0,0.0,0.88,0.00247
-noise,model,test_04,24,44.0,0,0.2555,0.2378,1,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,0.451,0.00333
+noise,model,test_04,24,44.0,0,0.2555,0.2378,1,supported,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,0.451,0.00333
 noise,model,test_04,25,7.0,0,0.2095,0.2888,1,supported,0.8,medium,surface_change,,0.0,0.0,1.0,0.0062
 noise,model,test_04,26,6.0,0,0.2083,0.2836,1,supported,0.8,medium,vegetation_gain,,0.0,0.0,1.0,0.00054
 noise,model,test_04,27,13.0,0,0.236,0.3099,0,supported,0.8,medium,surface_change,,0.0,0.0,1.0,0.00306
@@ -14240,7 +14240,7 @@ noise,model+cva,test_04,20,196.0,0,0.3428,0.2438,1,supported,0.7959,medium,surfa
 noise,model+cva,test_04,21,108.0,0,0.3687,0.2291,1,supported,0.8,medium,surface_change,,0.0,0.074,0.589,0.00279
 noise,model+cva,test_04,22,67.0,0,0.2736,0.2056,1,supported,0.8,medium,vegetation_loss,,0.0,0.269,0.477,0.00482
 noise,model+cva,test_04,23,28.0,0,0.2663,0.1806,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.88,0.00247
-noise,model+cva,test_04,24,44.0,0,0.2555,0.1283,1,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,0.451,0.00333
+noise,model+cva,test_04,24,44.0,0,0.2555,0.1283,1,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,0.451,0.00333
 noise,model+cva,test_04,25,7.0,0,0.2095,0.1429,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.0062
 noise,model+cva,test_04,26,6.0,0,0.2083,0.1394,1,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,0.00054
 noise,model+cva,test_04,27,13.0,0,0.236,0.1589,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00306
@@ -14997,7 +14997,7 @@ noise,model+cva,test_07,165,30.0,1,0.0113,0.1621,0,insufficient_evidence,0.8,med
 noise,model+cva,test_07,166,239.0,1,0.0295,0.2206,0,supported,0.8,medium,surface_change,,0.0,0.063,0.319,0.00082
 noise,model+cva,test_07,167,57.0,1,0.0073,0.1779,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.07,0.354,0.00025
 noise,model+cva,test_07,168,141.0,1,0.1106,0.2124,1,supported,0.8,medium,surface_change,,0.0,0.0,0.527,0.01602
-noise,model+cva,test_07,169,49.0,1,0.0968,0.1367,1,likely_false_positive,0.6367,medium,surface_change,cloud_or_shadow,0.204,0.0,0.732,0.0118
+noise,model+cva,test_07,169,49.0,1,0.0968,0.1367,1,insufficient_evidence,0.6367,medium,surface_change,cloud_or_shadow,0.204,0.0,0.732,0.0118
 noise,model+cva,test_07,170,20.0,1,0.0098,0.1524,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.6,0.696,0.00045
 noise,model+cva,test_07,171,7.0,1,0.0129,0.1299,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00053
 noise,model+cva,test_07,172,8.0,1,0.0192,0.133,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00114
@@ -15229,7 +15229,7 @@ noise,model+cva,test_07,397,20.0,1,0.0172,0.1529,0,insufficient_evidence,0.8,med
 noise,model+cva,test_07,398,136.0,1,0.022,0.2031,1,supported,0.8,medium,surface_change,,0.0,0.074,0.242,0.00279
 noise,model+cva,test_07,399,144.0,1,0.0039,0.2031,0,supported,0.8,medium,surface_change,,0.0,0.25,0.188,6e-05
 noise,model+cva,test_07,400,117.0,1,0.0405,0.2005,1,supported,0.8,medium,surface_change,,0.0,0.162,0.453,0.00263
-noise,model+cva,test_07,401,13.0,1,0.0079,0.1053,0,likely_false_positive,0.6154,medium,surface_change,cloud_or_shadow,0.231,0.077,1.0,9e-05
+noise,model+cva,test_07,401,13.0,1,0.0079,0.1053,0,insufficient_evidence,0.6154,medium,surface_change,cloud_or_shadow,0.231,0.077,1.0,9e-05
 noise,model+cva,test_07,402,38.0,1,0.0973,0.1747,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.706,0.00119
 noise,model+cva,test_07,403,117.0,1,0.0051,0.1973,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.308,0.382,0.00045
 noise,model+cva,test_07,404,11.0,1,0.0042,0.035,0,insufficient_evidence,0.0,unusable,surface_change,cloud_or_shadow,1.0,0.727,1.0,3e-05
@@ -15367,7 +15367,7 @@ noise,model+cva,test_07,535,69.0,1,0.0101,0.1832,0,insufficient_evidence,0.8,med
 noise,model+cva,test_07,536,12.0,1,0.0127,0.1411,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00055
 noise,model+cva,test_07,537,7.0,1,0.0074,0.1295,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,9e-05
 noise,model+cva,test_07,538,102.0,1,0.027,0.1954,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.029,0.534,0.00364
-noise,model+cva,test_07,539,16.0,1,0.0366,0.1065,0,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00488
+noise,model+cva,test_07,539,16.0,1,0.0366,0.1065,0,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.0,1.0,0.00488
 noise,model+cva,test_07,540,23.0,1,0.0023,0.155,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.546,8e-05
 noise,model+cva,test_07,541,6.0,1,0.0036,0.1262,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.0002
 noise,model+cva,test_07,542,18.0,1,0.0831,0.1553,1,insufficient_evidence,0.8,medium,vegetation_gain,,0.0,0.0,1.0,0.01073
@@ -15557,7 +15557,7 @@ noise,model,test_08,11,29.0,0,0.2546,0.3384,1,supported,0.8,medium,vegetation_to
 noise,model,test_08,12,6.0,0,0.2776,0.2836,1,supported,0.8,medium,water_increase,,0.0,0.167,1.0,0.04527
 noise,model,test_08,13,274.0,0,0.3213,0.42,1,supported,0.7927,medium,water_decrease,water_level_fluctuation,0.007,0.026,0.331,0.00928
 noise,model,test_08,14,9.0,0,0.272,0.2972,1,supported,0.8,medium,surface_change,,0.0,0.0,1.0,0.00266
-noise,model,test_08,15,12.0,0,0.3199,0.1965,1,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.083,1.0,0.00347
+noise,model,test_08,15,12.0,0,0.3199,0.1965,1,supported,0.6,medium,surface_change,cloud_or_shadow,0.25,0.083,1.0,0.00347
 noise,model,test_08,16,6.0,0,0.2504,0.2836,1,supported,0.8,medium,water_increase,,0.0,0.0,1.0,0.00467
 noise,model+cva,test_08,1,58.0,0,0.5192,0.191,1,insufficient_evidence,0.7247,medium,surface_change,cloud_or_shadow,0.086,0.431,0.81,0.01787
 noise,model+cva,test_08,2,34.0,0,0.2678,0.186,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.235,0.808,0.00374
@@ -15573,7 +15573,7 @@ noise,model+cva,test_08,11,29.0,0,0.2546,0.1806,1,insufficient_evidence,0.8,medi
 noise,model+cva,test_08,12,6.0,0,0.2776,0.1442,1,insufficient_evidence,0.8,medium,water_increase,,0.0,0.167,1.0,0.04527
 noise,model+cva,test_08,13,274.0,0,0.3213,0.2519,1,supported,0.7927,medium,water_decrease,water_level_fluctuation,0.007,0.026,0.331,0.00928
 noise,model+cva,test_08,14,9.0,0,0.272,0.153,1,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00266
-noise,model+cva,test_08,15,12.0,0,0.3199,0.1053,1,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.083,1.0,0.00347
+noise,model+cva,test_08,15,12.0,0,0.3199,0.1053,1,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.083,1.0,0.00347
 noise,model+cva,test_08,16,6.0,0,0.2504,0.1423,1,insufficient_evidence,0.8,medium,water_increase,,0.0,0.0,1.0,0.00467
 noise,model+cva,test_08,17,20.0,1,0.0042,0.0732,0,insufficient_evidence,0.36,low,surface_change,cloud_or_shadow,0.55,0.0,0.982,0.00021
 noise,model+cva,test_08,18,51.0,1,0.004,0.1748,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.626,0.00016
@@ -15613,7 +15613,7 @@ noise,model+cva,test_08,51,8.0,1,0.0036,0.132,0,insufficient_evidence,0.8,medium
 noise,model+cva,test_08,52,57.0,1,0.0036,0.1629,0,insufficient_evidence,0.7439,medium,surface_change,cloud_or_shadow,0.07,0.0,0.426,0.00017
 noise,model+cva,test_08,53,64.0,1,0.0045,0.1807,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.0,0.657,7e-05
 noise,model+cva,test_08,54,43.0,1,0.0049,0.1705,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.744,0.643,0.00033
-noise,model+cva,test_08,55,9.0,1,0.0039,0.1004,0,likely_false_positive,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00011
+noise,model+cva,test_08,55,9.0,1,0.0039,0.1004,0,insufficient_evidence,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00011
 noise,model+cva,test_08,56,15.0,1,0.009,0.1458,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.2,0.962,0.00082
 noise,model+cva,test_08,57,11.0,1,0.0065,0.1388,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00063
 noise,model+cva,test_08,58,25.0,1,0.006,0.0932,0,insufficient_evidence,0.48,low,surface_change,cloud_or_shadow,0.4,0.0,0.97,0.00038
@@ -15635,7 +15635,7 @@ noise,model+cva,test_08,73,8.0,1,0.0036,0.132,0,insufficient_evidence,0.8,medium
 noise,model+cva,test_08,74,81.0,1,0.0052,0.1607,0,insufficient_evidence,0.7012,medium,surface_change,cloud_or_shadow,0.123,0.0,0.376,0.00069
 noise,model+cva,test_08,75,13.0,1,0.0078,0.1425,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.538,1.0,0.00025
 noise,model+cva,test_08,76,20.0,1,0.007,0.1521,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.25,0.982,0.00023
-noise,model+cva,test_08,77,9.0,1,0.0029,0.1004,0,likely_false_positive,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00013
+noise,model+cva,test_08,77,9.0,1,0.0029,0.1004,0,insufficient_evidence,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00013
 noise,model+cva,test_08,78,17.0,1,0.0034,0.0447,0,insufficient_evidence,0.0941,unusable,surface_change,cloud_or_shadow,0.882,0.0,0.949,0.00035
 noise,model+cva,test_08,79,78.0,1,0.0049,0.1861,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.59,0.644,0.00029
 noise,model+cva,test_08,80,28.0,1,0.004,0.1598,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.429,0.798,0.00035
@@ -15710,7 +15710,7 @@ noise,model+cva,test_08,148,7.0,1,0.0027,0.1292,0,insufficient_evidence,0.8,medi
 noise,model+cva,test_08,149,27.0,1,0.0078,0.1593,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.37,0.848,0.00064
 noise,model+cva,test_08,150,7.0,1,0.0034,0.1293,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.0001
 noise,model+cva,test_08,151,20.0,1,0.004,0.1426,0,insufficient_evidence,0.76,medium,surface_change,cloud_or_shadow,0.05,0.1,0.696,0.00022
-noise,model+cva,test_08,152,17.0,1,0.0057,0.1092,0,likely_false_positive,0.6118,medium,surface_change,cloud_or_shadow,0.235,0.0,0.949,0.00033
+noise,model+cva,test_08,152,17.0,1,0.0057,0.1092,0,insufficient_evidence,0.6118,medium,surface_change,cloud_or_shadow,0.235,0.0,0.949,0.00033
 noise,model+cva,test_08,153,119.0,1,0.0226,0.1953,1,insufficient_evidence,0.7866,medium,vegetation_to_built_or_bare,,0.017,0.017,0.354,0.00565
 noise,model+cva,test_08,154,14.0,1,0.0078,0.1442,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.714,0.898,0.00039
 noise,model+cva,test_08,155,15.0,1,0.0036,0.1335,0,insufficient_evidence,0.7218,medium,water_decrease,water_level_fluctuation|cloud_or_shadow,0.067,0.133,1.0,0.00013
@@ -15735,7 +15735,7 @@ noise,model+cva,test_08,173,61.0,1,0.0038,0.1621,0,insufficient_evidence,0.7344,
 noise,model+cva,test_08,174,7.0,1,0.0042,0.1293,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00033
 noise,model+cva,test_08,175,10.0,1,0.0032,0.0919,0,insufficient_evidence,0.56,low,built_or_bare_increase,cloud_or_shadow,0.3,0.6,1.0,0.00023
 noise,model+cva,test_08,176,17.0,1,0.0114,0.1487,0,insufficient_evidence,0.8,medium,water_decrease,,0.0,0.0,0.834,0.00153
-noise,model+cva,test_08,177,18.0,1,0.0096,0.1122,0,likely_false_positive,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00139
+noise,model+cva,test_08,177,18.0,1,0.0096,0.1122,0,insufficient_evidence,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00139
 noise,model+cva,test_08,178,14.0,1,0.0044,0.1439,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.286,1.0,0.00029
 noise,model+cva,test_08,179,31.0,1,0.0107,0.15,0,insufficient_evidence,0.7484,medium,surface_change,cloud_or_shadow,0.065,0.645,0.805,0.00169
 noise,model+cva,test_08,180,55.0,1,0.0438,0.1678,1,insufficient_evidence,0.7495,medium,surface_change,cloud_or_shadow,0.055,0.491,0.719,0.00546
@@ -15758,7 +15758,7 @@ noise,model+cva,test_08,196,24.0,1,0.0106,0.1567,0,insufficient_evidence,0.8,med
 noise,model+cva,test_08,197,33.0,1,0.0052,0.1639,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.697,0.72,0.00089
 noise,model+cva,test_08,198,12.0,1,0.0047,0.1406,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.5,1.0,0.00051
 noise,model+cva,test_08,199,10.0,1,0.0028,0.0529,0,insufficient_evidence,0.24,unusable,vegetation_gain,cloud_or_shadow,0.7,0.0,1.0,0.00024
-noise,model+cva,test_08,200,26.0,1,0.0034,0.1175,0,likely_false_positive,0.6154,medium,surface_change,cloud_or_shadow,0.231,0.0,0.523,0.00022
+noise,model+cva,test_08,200,26.0,1,0.0034,0.1175,0,insufficient_evidence,0.6154,medium,surface_change,cloud_or_shadow,0.231,0.0,0.523,0.00022
 noise,model+cva,test_08,201,13.0,1,0.0043,0.1289,0,insufficient_evidence,0.7385,medium,surface_change,cloud_or_shadow,0.077,0.0,1.0,0.00043
 noise,model+cva,test_08,202,42.0,1,0.0038,0.0803,0,insufficient_evidence,0.3429,low,surface_change,cloud_or_shadow,0.571,0.0,0.586,0.00026
 noise,model+cva,test_08,203,29.0,1,0.0038,0.1607,0,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.583,0.00024
@@ -15795,12 +15795,12 @@ noise,model+cva,test_08,233,8.0,1,0.0031,0.0674,0,insufficient_evidence,0.4,low,
 noise,model+cva,test_08,234,34.0,1,0.0047,0.1316,0,insufficient_evidence,0.6588,medium,surface_change,cloud_or_shadow,0.176,0.235,0.508,0.00025
 noise,model+cva,test_08,235,16.0,1,0.0042,0.1469,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.25,1.0,0.00028
 noise,model+cva,test_08,236,2443.0,1,0.0086,0.2509,0,supported,0.6736,medium,surface_change,cloud_or_shadow,0.158,0.015,0.059,0.00085
-noise,model+cva,test_08,237,62.0,1,0.0056,0.1383,0,likely_false_positive,0.6323,medium,surface_change,cloud_or_shadow,0.21,0.081,0.715,0.00024
+noise,model+cva,test_08,237,62.0,1,0.0056,0.1383,0,insufficient_evidence,0.6323,medium,surface_change,cloud_or_shadow,0.21,0.081,0.715,0.00024
 noise,model+cva,test_08,238,26.0,1,0.0031,0.1365,0,insufficient_evidence,0.7077,medium,surface_change,cloud_or_shadow,0.115,0.769,0.741,0.00026
 noise,model+cva,test_08,239,19.0,1,0.0034,0.1507,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.842,0.933,0.00026
 noise,model+cva,test_08,240,95.0,1,0.0035,0.1047,0,insufficient_evidence,0.4211,low,surface_change,cloud_or_shadow,0.474,0.0,0.478,0.00042
 noise,model+cva,test_08,241,18.0,1,0.0182,0.1505,1,insufficient_evidence,0.8,medium,vegetation_to_built_or_bare,,0.0,0.0,0.884,0.0039
-noise,model+cva,test_08,242,14.0,1,0.003,0.1089,0,likely_false_positive,0.6286,medium,surface_change,cloud_or_shadow,0.214,0.429,1.0,0.00024
+noise,model+cva,test_08,242,14.0,1,0.003,0.1089,0,insufficient_evidence,0.6286,medium,surface_change,cloud_or_shadow,0.214,0.429,1.0,0.00024
 noise,model+cva,test_08,243,10.0,1,0.003,0.0699,0,insufficient_evidence,0.4,low,surface_change,cloud_or_shadow,0.5,0.0,1.0,0.00032
 noise,model+cva,test_08,244,459.0,1,0.0047,0.1472,0,insufficient_evidence,0.4788,low,surface_change,cloud_or_shadow,0.401,0.063,0.146,0.00052
 noise,model+cva,test_08,245,10.0,1,0.004,0.1366,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00034
@@ -15880,12 +15880,12 @@ noise,model+cva,test_08,318,7.0,1,0.0068,0.1295,0,insufficient_evidence,0.8,medi
 noise,model+cva,test_08,319,64.0,1,0.004,0.1144,0,insufficient_evidence,0.5125,low,water_decrease,cloud_or_shadow|water_level_fluctuation,0.359,0.0,0.478,0.00033
 noise,model+cva,test_08,320,6.0,1,0.0033,0.1013,0,insufficient_evidence,0.6667,medium,vegetation_gain,cloud_or_shadow,0.167,0.0,1.0,0.00033
 noise,model+cva,test_08,321,16.0,1,0.0063,0.0693,0,insufficient_evidence,0.35,low,water_decrease,cloud_or_shadow|water_level_fluctuation,0.562,0.0,1.0,0.00157
-noise,model+cva,test_08,322,8.0,1,0.0036,0.0949,0,likely_false_positive,0.6,medium,built_or_bare_increase,cloud_or_shadow,0.25,0.0,1.0,0.00019
+noise,model+cva,test_08,322,8.0,1,0.0036,0.0949,0,insufficient_evidence,0.6,medium,built_or_bare_increase,cloud_or_shadow,0.25,0.0,1.0,0.00019
 noise,model+cva,test_08,323,40.0,1,0.0041,0.0766,0,insufficient_evidence,0.32,low,water_decrease,cloud_or_shadow,0.6,0.0,0.598,0.00042
 noise,model+cva,test_08,324,14.0,1,0.0033,0.0607,0,insufficient_evidence,0.2857,unusable,water_decrease,cloud_or_shadow,0.643,0.0,0.898,0.0003
 noise,model+cva,test_08,325,29.0,1,0.0052,0.1076,0,insufficient_evidence,0.5422,low,water_decrease,cloud_or_shadow,0.31,0.0,0.633,0.00039
 noise,model+cva,test_08,326,93.0,1,0.0038,0.1255,0,insufficient_evidence,0.5333,low,water_decrease,cloud_or_shadow|water_level_fluctuation,0.333,0.0,0.325,0.00025
-noise,model+cva,test_08,327,8.0,1,0.0035,0.0949,0,likely_false_positive,0.6,medium,vegetation_gain,cloud_or_shadow,0.25,0.0,1.0,7e-05
+noise,model+cva,test_08,327,8.0,1,0.0035,0.0949,0,insufficient_evidence,0.6,medium,vegetation_gain,cloud_or_shadow,0.25,0.0,1.0,7e-05
 noise,model+cva,test_08,328,73.0,1,0.0048,0.1353,0,insufficient_evidence,0.6027,medium,water_decrease,cloud_or_shadow,0.247,0.014,0.474,0.00028
 noise,model+cva,test_08,329,8.0,1,0.006,0.1321,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.375,1.0,0.00016
 noise,model+cva,test_08,330,10.0,1,0.0064,0.1201,0,insufficient_evidence,0.72,medium,surface_change,cloud_or_shadow,0.1,0.0,1.0,0.00112
@@ -15894,7 +15894,7 @@ noise,model+cva,test_08,332,13.0,1,0.0036,0.0622,0,insufficient_evidence,0.3077,
 noise,model+cva,test_08,333,8.0,1,0.0044,0.132,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.625,1.0,0.00035
 noise,model+cva,test_08,334,18.0,1,0.0057,0.0831,0,insufficient_evidence,0.4444,low,surface_change,cloud_or_shadow,0.444,0.0,0.783,0.00064
 noise,model+cva,test_08,335,14.0,1,0.0057,0.0815,0,insufficient_evidence,0.4571,low,surface_change,cloud_or_shadow,0.429,0.0,1.0,0.00051
-noise,model+cva,test_08,336,53.0,1,0.0086,0.129,0,likely_false_positive,0.6038,medium,water_decrease,cloud_or_shadow|water_level_fluctuation,0.245,0.019,0.612,0.0032
+noise,model+cva,test_08,336,53.0,1,0.0086,0.129,0,insufficient_evidence,0.6038,medium,water_decrease,cloud_or_shadow|water_level_fluctuation,0.245,0.019,0.612,0.0032
 noise,model+cva,test_08,337,11.0,1,0.0039,0.0588,0,insufficient_evidence,0.2909,unusable,water_decrease,cloud_or_shadow|water_level_fluctuation,0.636,0.0,1.0,7e-05
 noise,model+cva,test_08,338,15.0,1,0.0028,0.1027,0,insufficient_evidence,0.5867,low,vegetation_gain,cloud_or_shadow,0.267,0.4,0.962,0.00017
 noise,model+cva,test_08,339,31.0,1,0.0044,0.1268,0,insufficient_evidence,0.6452,medium,water_decrease,water_level_fluctuation|cloud_or_shadow,0.194,0.065,0.805,0.00012
@@ -15917,7 +15917,7 @@ noise,model+cva,test_08,355,51.0,1,0.0376,0.1564,0,insufficient_evidence,0.7216,
 noise,model+cva,test_08,356,13.0,1,0.004,0.077,0,insufficient_evidence,0.4308,low,surface_change,cloud_or_shadow,0.462,0.154,1.0,0.00017
 noise,model+cva,test_08,357,10.0,1,0.024,0.138,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.3,1.0,0.00301
 noise,model+cva,test_08,358,183.0,1,0.0174,0.1539,0,insufficient_evidence,0.5945,low,water_decrease,water_level_fluctuation|cloud_or_shadow,0.257,0.0,0.29,0.00459
-noise,model+cva,test_08,359,8.0,1,0.0035,0.0949,0,likely_false_positive,0.6,medium,water_decrease,cloud_or_shadow,0.25,0.0,1.0,0.00017
+noise,model+cva,test_08,359,8.0,1,0.0035,0.0949,0,insufficient_evidence,0.6,medium,water_decrease,cloud_or_shadow,0.25,0.0,1.0,0.00017
 noise,model+cva,test_08,360,12.0,1,0.0035,0.1405,0,insufficient_evidence,0.6333,medium,built_or_bare_increase,snow,0.0,0.917,1.0,9e-05
 noise,model+cva,test_08,361,24.0,1,0.0036,0.0855,0,insufficient_evidence,0.4333,low,built_or_bare_increase,cloud_or_shadow,0.458,0.292,0.623,0.00017
 noise,model+cva,test_08,362,9.0,1,0.0045,0.1004,0,insufficient_evidence,0.6222,medium,water_decrease,water_level_fluctuation|cloud_or_shadow,0.222,0.0,1.0,0.00065
@@ -15934,7 +15934,7 @@ noise,model+cva,test_08,372,88.0,1,0.0056,0.1579,0,insufficient_evidence,0.6818,
 noise,model+cva,test_08,373,75.0,1,0.0046,0.1517,0,insufficient_evidence,0.672,medium,surface_change,cloud_or_shadow,0.16,0.267,0.589,0.0004
 noise,model+cva,test_08,374,20.0,1,0.0076,0.1175,0,insufficient_evidence,0.64,medium,vegetation_to_built_or_bare,cloud_or_shadow,0.2,0.0,0.87,0.00019
 noise,model+cva,test_08,375,13.0,1,0.0047,0.1423,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00022
-noise,model+cva,test_08,376,12.0,1,0.0051,0.1013,0,likely_false_positive,0.6,medium,built_or_bare_increase,cloud_or_shadow,0.25,0.083,1.0,0.0007
+noise,model+cva,test_08,376,12.0,1,0.0051,0.1013,0,insufficient_evidence,0.6,medium,built_or_bare_increase,cloud_or_shadow,0.25,0.083,1.0,0.0007
 noise,model+cva,test_08,377,7.0,1,0.0048,0.1294,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00071
 noise,model+cva,test_08,378,14.0,1,0.0067,0.1314,0,insufficient_evidence,0.7429,medium,surface_change,cloud_or_shadow,0.071,0.0,1.0,0.00026
 noise,model+cva,test_08,379,8.0,1,0.0074,0.1322,0,insufficient_evidence,0.7,medium,water_increase,snow,0.0,0.125,1.0,0.00019
@@ -15942,12 +15942,12 @@ noise,model+cva,test_08,380,21.0,1,0.0042,0.1531,0,insufficient_evidence,0.8,med
 noise,model+cva,test_08,381,18.0,1,0.0052,0.1297,0,insufficient_evidence,0.7111,medium,surface_change,cloud_or_shadow,0.111,0.0,1.0,0.00051
 noise,model+cva,test_08,382,23.0,1,0.06,0.0816,0,insufficient_evidence,0.4174,low,surface_change,cloud_or_shadow,0.478,0.0,0.892,0.0023
 noise,model+cva,test_08,383,13.0,1,0.009,0.0769,1,insufficient_evidence,0.4308,low,built_or_bare_increase,cloud_or_shadow,0.462,0.0,1.0,0.00033
-noise,model+cva,test_08,384,8.0,1,0.0065,0.0949,0,likely_false_positive,0.6,medium,surface_change,cloud_or_shadow,0.25,0.25,1.0,0.00048
+noise,model+cva,test_08,384,8.0,1,0.0065,0.0949,0,insufficient_evidence,0.6,medium,surface_change,cloud_or_shadow,0.25,0.25,1.0,0.00048
 noise,model+cva,test_08,385,18.0,1,0.0139,0.1502,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,1.0,0.00282
 noise,model+cva,test_08,386,44.0,1,0.0047,0.1663,0,insufficient_evidence,0.7818,medium,surface_change,,0.023,0.182,0.657,0.00026
 noise,model+cva,test_08,387,19.0,1,0.0101,0.1512,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.316,0.933,0.00016
 noise,model+cva,test_08,388,18.0,1,0.0052,0.0661,0,insufficient_evidence,0.3111,low,water_decrease,cloud_or_shadow,0.611,0.0,1.0,0.00084
-noise,model+cva,test_08,389,9.0,1,0.0037,0.1004,0,likely_false_positive,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00017
+noise,model+cva,test_08,389,9.0,1,0.0037,0.1004,0,insufficient_evidence,0.6222,medium,surface_change,cloud_or_shadow,0.222,0.0,1.0,0.00017
 noise,model+cva,test_08,390,12.0,1,0.0362,0.0905,0,insufficient_evidence,0.4889,low,surface_change,cloud_or_shadow,0.333,0.0,1.0,0.01479
 noise,model+cva,test_08,391,216.0,1,0.0277,0.2033,1,supported,0.7556,medium,surface_change,misregistration,0.056,0.44,0.295,0.01135
 noise,model+cva,test_08,392,30.0,1,0.0073,0.1617,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.0,0.481,0.00111
@@ -15959,7 +15959,7 @@ noise,model+cva,test_08,397,11.0,1,0.0385,0.141,0,insufficient_evidence,0.8,medi
 noise,model+cva,test_08,398,43.0,1,0.0053,0.1657,0,insufficient_evidence,0.7723,medium,surface_change,,0.023,0.628,0.689,0.00016
 noise,model+cva,test_08,399,9.0,1,0.0033,0.1344,0,insufficient_evidence,0.7111,medium,surface_change,snow,0.0,0.0,1.0,0.00025
 noise,model+cva,test_08,400,47.0,1,0.0101,0.1085,0,insufficient_evidence,0.5106,low,surface_change,cloud_or_shadow,0.362,0.021,0.656,0.00324
-noise,model+cva,test_08,401,19.0,1,0.0057,0.1149,0,likely_false_positive,0.6316,medium,surface_change,cloud_or_shadow,0.211,0.0,0.933,0.00025
+noise,model+cva,test_08,401,19.0,1,0.0057,0.1149,0,insufficient_evidence,0.6316,medium,surface_change,cloud_or_shadow,0.211,0.0,0.933,0.00025
 noise,model+cva,test_08,402,35.0,1,0.0116,0.1488,0,insufficient_evidence,0.721,medium,water_decrease,cloud_or_shadow,0.086,0.029,0.561,0.00332
 noise,model+cva,test_08,403,7.0,1,0.0033,0.1293,0,insufficient_evidence,0.8,medium,surface_change,,0.0,0.429,1.0,0.00015
 noise,model+cva,test_08,404,27.0,1,0.0058,0.1591,0,insufficient_evidence,0.8,medium,built_or_bare_increase,,0.0,0.259,0.543,0.00035

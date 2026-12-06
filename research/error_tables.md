@@ -4,16 +4,16 @@ _Generated from `benchmark_objects.csv` (2504 candidate objects, product pool `m
 
 | Condition | Claimed true | Claimed false | Abstained true | Abstained false | Rejected true | Rejected false |
 |---|---|---|---|---|---|---|
-| `none` | 275 | 53 | 31 | 153 | 2 | 0 |
+| `none` | 277 | 53 | 31 | 153 | 0 | 0 |
 | `clouds` | 191 | 66 | 82 | 620 | 0 | 0 |
-| `shift1.5` | 287 | 51 | 26 | 155 | 2 | 1 |
-| `noise` | 287 | 55 | 27 | 136 | 4 | 0 |
+| `shift1.5` | 289 | 51 | 26 | 155 | 0 | 1 |
+| `noise` | 291 | 55 | 27 | 136 | 0 | 0 |
 
 ### E2 - claim precision by object size (condition `none`)
 
 | Size | Candidates | Share true | Claimed | Claim precision | Abstained | Rejected |
 |---|---|---|---|---|---|---|
-| 6-19 px (<0.2 ha) | 158 | 0.49 | 88 | 0.75 | 68 | 2 |
+| 6-19 px (<0.2 ha) | 158 | 0.49 | 90 | 0.76 | 68 | 0 |
 | 20-99 px | 232 | 0.61 | 152 | 0.84 | 80 | 0 |
 | 100-499 px | 105 | 0.70 | 76 | 0.91 | 29 | 0 |
 | >=500 px (>=5 ha) | 19 | 0.79 | 12 | 1.00 | 7 | 0 |
@@ -22,7 +22,7 @@ _Generated from `benchmark_objects.csv` (2504 candidate objects, product pool `m
 
 | Category | Candidates | Claimed | Claim precision |
 |---|---|---|---|
-| surface_change | 207 | 163 | 0.85 |
+| surface_change | 207 | 165 | 0.85 |
 | vegetation_gain | 95 | 16 | 0.50 |
 | vegetation_to_built_or_bare | 70 | 46 | 0.91 |
 | water_increase | 62 | 50 | 0.84 |

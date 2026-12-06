@@ -206,8 +206,8 @@ run without weights. The double is declared as such in the test code.
   - Water claims from SAR alone were right only 58–62% of the time.
   - The abstaining policy makes a claim on about 91–92% of pixels.
 - **OSCD, 10 test cities** (`research/benchmark_report.md`):
-  - TerraMind Verify claims changes with **object precision 0.838** and **0.17 false-positive objects per km²**,
-    and finds 33.5% of ground-truth objects. The previous release had 0.628, 0.58 per km² and 36.1%.
+  - TerraMind Verify claims changes with **object precision 0.839** and **0.17 false-positive objects per km²**,
+    and finds 33.8% of ground-truth objects. The previous release had 0.628, 0.58 per km² and 36.1%.
   - Most of the gain comes from the new pretrained detector: pixel F1 0.330 vs 0.259, object precision 0.599 vs
     0.415.
   - Under synthetic clouds, Verify keeps precision at 0.743 (detector alone: 0.285), at the cost of recall.

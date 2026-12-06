@@ -278,3 +278,8 @@ consequences, including what the decision costs.
     and changes no decision.
 - **Caveat:** both rules were motivated by test-set error analysis, so their effect on the same test set is not
   unbiased evidence. They are rules, not tuned thresholds, and are reported as such.
+- **Result (benchmark re-run, same detector):**
+  - Product pool: wrong rejections of true changes fell from 8 to 0 across conditions (clean 2, `shift1.5` 2,
+    `noise` 4). Clean claims rose from 328 to 330; precision 0.838 → 0.839; GT objects found 0.335 → 0.338.
+  - Cost: in the CVA-pool variant, 41 correctly rejected false objects (clean) became abstentions. They are still
+    not claimed, but the review queue grows.

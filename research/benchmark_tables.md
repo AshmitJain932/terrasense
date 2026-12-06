@@ -1,4 +1,4 @@
-_Generated from `benchmark_results.json` (created 2026-12-06T17:53:31Z)._
+_Generated from `benchmark_results.json` (created 2026-12-06T20:35:14Z)._
 
 Detector: `s2_siam_resnet18_ssl4eo_ens` (validation pixel F1: s2_fc_siam_diff_ens 0.262, s2_siam_resnet18_ssl4eo_ens 0.407). Product candidate pool: `model`.
 
@@ -10,13 +10,13 @@ Validation cities: train_02, train_07, train_11. Test cities: 10. Detection thre
 |---|---|---|---|---|---|---|---|---|---|
 | CVA + Otsu (classical) | 0.174 | 0.596 | 0.270 [0.108, 0.450] | 0.156 | 4424 | 0.152 | 12.19 [7.80, 17.18] | 0.855 | 0.00 |
 | FC-EF (open-source baseline arch.) | 0.355 | 0.108 | 0.165 [0.031, 0.315] | 0.090 | 378 | 0.500 | 0.61 [0.08, 1.56] | 0.224 | 0.01 |
-| BIT-lite (transformer, research) | 0.390 | 0.102 | 0.161 [0.119, 0.213] | 0.088 | 526 | 0.527 | 0.81 [0.12, 2.08] | 0.239 | 0.05 |
-| FC-Siam-diff ensemble ×5 (previous detector) | 0.329 | 0.173 | 0.227 [0.085, 0.408] | 0.128 | 720 | 0.425 | 1.35 [0.43, 2.91] | 0.355 | 0.05 |
-| Siam-ResNet18, no pretraining, 1 member (ablation) | 0.533 | 0.210 | 0.301 [0.157, 0.447] | 0.177 | 574 | 0.538 | 0.86 [0.25, 1.97] | 0.338 | 0.02 |
+| BIT-lite (transformer, research) | 0.390 | 0.102 | 0.161 [0.119, 0.213] | 0.088 | 526 | 0.527 | 0.81 [0.12, 2.08] | 0.239 | 0.10 |
+| FC-Siam-diff ensemble ×5 (previous detector) | 0.329 | 0.173 | 0.227 [0.085, 0.408] | 0.128 | 720 | 0.425 | 1.35 [0.43, 2.91] | 0.355 | 0.65 |
+| Siam-ResNet18, no pretraining, 1 member (ablation) | 0.533 | 0.210 | 0.301 [0.157, 0.447] | 0.177 | 574 | 0.538 | 0.86 [0.25, 1.97] | 0.338 | 0.13 |
 | FC-Siam-diff, 1 member | 0.324 | 0.153 | 0.208 [0.074, 0.379] | 0.116 | 685 | 0.457 | 1.21 [0.36, 2.71] | 0.338 | – |
-| TerraMind detector ensemble (calibrated; see detector line) | 0.651 | 0.221 | 0.330 [0.175, 0.489] | 0.198 | 514 | 0.599 | 0.67 [0.15, 1.61] | 0.379 | 0.07 |
-| **TerraMind Verify**, model candidates | 0.841 | 0.200 | 0.323 [0.161, 0.490] | 0.192 | 328 | 0.838 | 0.17 [0.09, 0.25] | 0.335 | 0.07 |
-| **TerraMind Verify**, model + CVA candidates | 0.221 | 0.279 | 0.247 [0.096, 0.408] | 0.141 | 402 | 0.488 | 0.67 [0.30, 1.32] | 0.363 | 0.07 |
+| TerraMind detector ensemble (calibrated; see detector line) | 0.651 | 0.221 | 0.330 [0.175, 0.489] | 0.198 | 514 | 0.599 | 0.67 [0.15, 1.61] | 0.379 | 0.40 |
+| **TerraMind Verify**, model candidates | 0.841 | 0.200 | 0.323 [0.161, 0.490] | 0.193 | 330 | 0.839 | 0.17 [0.09, 0.25] | 0.338 | 0.40 |
+| **TerraMind Verify**, model + CVA candidates | 0.221 | 0.279 | 0.247 [0.096, 0.408] | 0.141 | 402 | 0.488 | 0.67 [0.30, 1.32] | 0.363 | 0.40 |
 
 ### Table 2 - robustness to degraded inputs
 
@@ -31,7 +31,7 @@ Pixel F1 / object precision / FP objects per km² / GT objects found.
 | FC-Siam-diff ensemble ×5 (previous detector) | 0.227 / 0.425 / 1.35 / 0.355 | 0.126 / 0.267 / 2.18 / 0.452 | 0.235 / 0.414 / 1.55 / 0.379 | 0.225 / 0.424 / 1.33 / 0.341 |
 | Siam-ResNet18, no pretraining, 1 member (ablation) | 0.301 / 0.538 / 0.86 / 0.338 | 0.176 / 0.296 / 1.86 / 0.465 | 0.314 / 0.510 / 0.99 / 0.366 | 0.313 / 0.575 / 0.75 / 0.332 |
 | TerraMind detector ensemble (calibrated; see detector line) | 0.330 / 0.599 / 0.67 / 0.379 | 0.215 / 0.285 / 2.23 / 0.455 | 0.336 / 0.603 / 0.67 / 0.390 | 0.337 / 0.625 / 0.62 / 0.376 |
-| **TerraMind Verify**, model candidates | 0.323 / 0.838 / 0.17 / 0.335 | 0.157 / 0.743 / 0.21 / 0.236 | 0.330 / 0.849 / 0.17 / 0.349 | 0.326 / 0.839 / 0.18 / 0.340 |
+| **TerraMind Verify**, model candidates | 0.323 / 0.839 / 0.17 / 0.338 | 0.157 / 0.743 / 0.21 / 0.236 | 0.331 / 0.850 / 0.17 / 0.350 | 0.327 / 0.841 / 0.18 / 0.343 |
 | **TerraMind Verify**, model + CVA candidates | 0.247 / 0.488 / 0.67 / 0.363 | 0.144 / 0.808 / 0.06 / 0.127 | 0.237 / 0.481 / 0.67 / 0.335 | 0.251 / 0.492 / 0.65 / 0.343 |
 
 ### Table 3 - calibration and selective prediction (condition `none`)
@@ -63,14 +63,14 @@ Object-level confidence (TerraMind Verify candidates): verifier vs mean pixel pr
 
 | Method | Condition | Candidates (CVA-only) | Claimed (CVA-only) | Abstained | of which true | Rejected | of which true |
 |---|---|---|---|---|---|---|---|
-| terramind_verify | `none` | 514 (0) | 328 (0) | 184 | 31 | 2 | 2 |
-| terramind_verify_cva | `none` | 4241 (3727) | 402 (262) | 3793 | 527 | 46 | 5 |
+| terramind_verify | `none` | 514 (0) | 330 (0) | 184 | 31 | 0 | 0 |
+| terramind_verify_cva | `none` | 4241 (3727) | 402 (262) | 3836 | 532 | 3 | 0 |
 | terramind_verify | `clouds` | 959 (0) | 257 (0) | 702 | 82 | 0 | 0 |
-| terramind_verify_cva | `clouds` | 1219 (260) | 104 (10) | 1112 | 321 | 3 | 3 |
-| terramind_verify | `shift1.5` | 522 (0) | 338 (0) | 181 | 26 | 3 | 2 |
-| terramind_verify_cva | `shift1.5` | 4279 (3757) | 399 (253) | 3841 | 537 | 39 | 3 |
-| terramind_verify | `noise` | 509 (0) | 342 (0) | 163 | 27 | 4 | 4 |
-| terramind_verify_cva | `noise` | 4119 (3610) | 396 (252) | 3685 | 548 | 38 | 8 |
+| terramind_verify_cva | `clouds` | 1219 (260) | 104 (10) | 1115 | 324 | 0 | 0 |
+| terramind_verify | `shift1.5` | 522 (0) | 340 (0) | 181 | 26 | 1 | 0 |
+| terramind_verify_cva | `shift1.5` | 4279 (3757) | 399 (253) | 3876 | 540 | 4 | 0 |
+| terramind_verify | `noise` | 509 (0) | 346 (0) | 163 | 27 | 0 | 0 |
+| terramind_verify_cva | `noise` | 4119 (3610) | 396 (252) | 3723 | 556 | 0 | 0 |
 
 ### Table 5 - per test city (condition `none`): pixel F1 / FP objects per km²
 
@@ -84,5 +84,5 @@ Object-level confidence (TerraMind Verify candidates): verifier vs mean pixel pr
 | test_05 | 20.3 | 44 | 0.066 / 7.39 | 0.574 / 0.59 | 0.576 / 0.15 | 0.575 / 0.15 | 0.115 / 0.94 |
 | test_06 | 9.3 | 32 | 0.036 / 14.33 | 0.249 / 3.23 | 0.346 / 0.54 | 0.346 / 0.54 | 0.038 / 3.23 |
 | test_07 | 49.1 | 127 | 0.491 / 11.82 | 0.014 / 0.14 | 0.111 / 0.26 | 0.096 / 0.26 | 0.230 / 0.67 |
-| test_08 | 30.4 | 26 | 0.116 / 19.34 | 0.327 / 0.33 | 0.478 / 0.00 | 0.443 / 0.00 | 0.086 / 0.39 |
+| test_08 | 30.4 | 26 | 0.116 / 19.34 | 0.327 / 0.33 | 0.478 / 0.00 | 0.455 / 0.00 | 0.086 / 0.39 |
 | test_09 | 59.0 | 200 | 0.690 / 1.90 | 0.407 / 0.34 | 0.496 / 0.24 | 0.463 / 0.24 | 0.577 / 0.12 |
