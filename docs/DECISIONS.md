@@ -303,6 +303,8 @@ consequences, including what the decision costs.
 - **Adoption rule, fixed now:** adopt the new data into the product only if the ensemble's validation pixel F1 beats
   the same-run baseline by at least 0.03 (single members varied by up to 0.19, so smaller gains are not credible
   with 3 validation cities). Test results are reported whatever they are and do not decide adoption.
+  The experiment compares both arms under the 3-city protocol. Since D19 the product uses the cross-validation
+  protocol, so if the data is adopted, the product detector is retrained under D19 with it.
 - **Known mismatches, stated before the result:**
   - The labels are narrower than OSCD's: roads, cleared land and unfinished construction count as change in OSCD
     but not here.
@@ -312,3 +314,32 @@ consequences, including what the decision costs.
     East, China and Brazil. A gain or loss on OSCD therefore says little about performance in the new regions.
 - **Licence note:** the export uses an Earth Engine noncommercial project. Using the exported data or models
   trained on it in a paid product needs a commercial Earth Engine licence; check the terms before that step.
+
+
+## D19 result. Cross-validation adopted; the detector improves, Verify trades precision for recall
+
+- **Run:** `research/runs/cv5/` (Colab GPU). Weights were checked against their cards. The detector's test pixel F1
+  was recomputed on CPU (0.501, against 0.508 in the benchmark, which co-registers first).
+- **Detector, clean test:** pixel F1 **0.508** [0.345, 0.657] vs 0.330. Object precision 0.623 vs 0.599. Ground-truth
+  objects found **0.622** vs 0.379. False-positive objects per km² 0.92 vs 0.67. Pixel ECE 0.031 vs 0.037. Better
+  in 9 of 10 test cities (test_06: 0.35 → 0.30). The run cannot separate the effect of the 3 extra training cities
+  from the fixed-iteration schedule or the GPU training.
+- **Verify (product pool `model+cva`), clean test:** object precision **0.741** vs 0.839. False-positive objects
+  per km² **0.37** vs 0.17. Ground-truth objects found **0.502** vs 0.338. That is 329 correct claims (previously 277)
+  and 115 false ones (previously 53).
+- **Investigation required by D19** (the precision and false-positive rate regressed):
+  - The cause is the operating point, not a defect. The policy now actually decides (tau_supported 0.175 instead of
+    the degenerate 0.05). The pre-registered F0.5 rule picked it on out-of-fold predictions, where 0.175 and 0.2 are
+    effectively tied (F0.5 0.331 vs 0.330).
+  - The verifier claims 444 of the 753 detector objects and none of the 3531 CVA-only candidates.
+  - **Cost found:** those CVA-only candidates become abstentions, so the review queue on clean test imagery grows
+    from 184 to 3838 objects (12.5 per km²). The pool rule did not consider review load.
+  - Pool `model` (not selected) would give precision 0.669, 0.70 false positives per km², 57.4% of objects found
+    and 100 abstentions. It is reported, not used: choosing it after seeing test would be test-set tuning.
+- **Decision:** adopt, as D19 fixed in advance. `config.change_model` is now `s2_siam_resnet18_ssl4eo_cv14`, and
+  `models/s2_object_verifier/verifier.json` is the cross-validated verifier. The detector gain is large,
+  reproduced, and broad across cities. Verify finds about half of all ground-truth objects instead of a third, at
+  roughly 2× the false claims per km². The CPU-trained 3-city detector stays in `models/s2_siam_resnet18_ssl4eo_ens`
+  for comparison.
+- **For the next run (to be pre-registered before it):** the candidate-pool rule should include review load, e.g.
+  drop a pool whose extra candidates are never claimed.

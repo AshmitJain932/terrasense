@@ -1,6 +1,15 @@
-# Benchmark report: TerraMind Verify on OSCD (Experiments 1, 4, 5, 6, 7)
+# Benchmark report: TerraMind Verify on OSCD (Experiments 1, 4, 5, 6, 7, 8)
 
 **Bottom line.**
+- **Current product (Experiment 8, `docs/DECISIONS.md` D19).** The detector is now trained on all 14 OSCD
+  training cities, with calibration, threshold, verifier and policy fitted on cross-validated (out-of-fold)
+  predictions.
+  - Detector, clean test: pixel F1 **0.508** (was 0.330), and it finds **62%** of ground-truth objects (was 38%).
+  - Verify: finds **50%** of ground-truth objects (was 34%), with object precision **0.741** (was 0.839) and **0.37**
+    false-positive objects per km² (was 0.17).
+  - Cost: the review queue is much longer.
+  - The sections below Experiment 8 describe the previous product (3 validation cities). They remain the reference
+    for the baselines, which were not re-run.
 - **What improved.** On the 10 OSCD test cities, TerraMind Verify now claims changes with **object precision
   0.839** and **0.17 false-positive objects per km²**. The previous release, with the same protocol, had 0.628 and
   0.58. It finds 33.8% of ground-truth objects (previously 36.1%).
@@ -271,6 +280,59 @@ committed. **The product is unchanged:** it keeps the CPU-trained ResNet-18 ense
 
 **Cost:** about 9 minutes per ResNet-50 member and 2.7 per ResNet-18 member on the Colab GPU; 74 minutes of
 training in all, from the cards. The benchmark's own run time was not logged.
+
+### Experiment 8: cross-validated fitting on all 14 training cities (current product)
+
+**What was run:** `notebooks/colab_cross_validation.ipynb` at commit `68e2189`, on a Colab GPU. The protocol and
+the adoption rule were recorded in D19 before the run. Outputs, cards, logs and checks are in `research/runs/cv5/`.
+
+- **Training:**
+  - 5 fold ensembles, each trained without its held-out cities (`research/cv_folds.json`);
+  - the final detector, trained on all 14 cities;
+  - all with the same recipe: Siamese ResNet-18, SSL4EO-pretrained, ×3, 1600 iterations, no early stopping.
+- **Fitting:** Platt scaling, the threshold, the verifier and the policy are fitted on the out-of-fold predictions
+  of all 14 cities, instead of 3 validation cities.
+- **Test:** once, on the same 10 cities as before (identical data manifest; CVA reproduces exactly).
+
+**1. The detector improved substantially.**
+
+| Clean test | 3-city protocol (previous) | Cross-validation (current) |
+|---|---|---|
+| Pixel F1 [95% CI] | 0.330 | **0.508** [0.345, 0.657] |
+| Object precision | 0.599 | 0.623 |
+| Ground-truth objects found | 0.379 | **0.622** |
+| False-positive objects / km² | 0.67 | 0.92 |
+| Pixel ECE | 0.037 | 0.031 |
+
+- Better in 9 of 10 test cities. Largest gains: test_07 0.11 → 0.34, test_00 0.20 → 0.42, test_09 0.50 → 0.71.
+  Worse in one: test_06 0.35 → 0.30.
+- Recomputed independently on CPU from the weights: 0.501. The benchmark gives 0.508 because it co-registers first.
+- **What it does not show:** the run changes three things at once (3 more training cities, a fixed schedule
+  without early stopping, GPU training). It cannot say which one caused the gain.
+
+**2. Verify finds more changes, with lower precision.**
+
+| Clean test | Previous product | Current product (pool `model+cva`) | Pool `model` (not selected) |
+|---|---|---|---|
+| Claims (correct / false) | 330 (277 / 53) | 444 (329 / 115) | 653 (437 / 216) |
+| Object precision | **0.839** | 0.741 | 0.669 |
+| False-positive objects / km² | **0.17** | 0.37 | 0.70 |
+| Ground-truth objects found | 0.338 | **0.502** | 0.574 |
+| Abstentions (review queue) | 184 | **3838** | 100 |
+
+- The policy now decides something: tau_supported is 0.175, where it used to be the degenerate 0.05. The verifier
+  claims 444 of the 753 detector objects and none of the 3531 classical (CVA) candidates.
+- Those CVA-only candidates are not claimed, but they are not rejected either. They land in the review queue
+  (12.5 objects per km² of clean imagery). This cost was not part of the pool selection rule. It is the main
+  finding to fix next.
+- Under synthetic clouds: Verify precision 0.621 (previously 0.743), ground-truth objects found 0.248 (previously
+  0.127).
+- **Decision (D19 result):** adopted, as fixed in advance. Pool `model` is shown for transparency only; choosing it
+  now, after seeing test results, would be test-set tuning.
+
+**3. Object-level confidence.** On clean imagery the verifier ranks objects slightly worse than the plain mean
+probability (AUC 0.876 vs 0.901). Under cloud it ranks them much better (0.787 vs 0.438). The same pattern held
+before.
 
 ## 3. Limitations of this benchmark
 

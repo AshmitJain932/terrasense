@@ -89,7 +89,11 @@ The detector's encoder starts from the **SSL4EO-S12** self-supervised ResNet-18 
 (Wang et al., 2022; CC-BY-4.0; [torchgeo/resnet18_sentinel2_all_moco](https://huggingface.co/torchgeo/resnet18_sentinel2_all_moco)).
 Download them once into `data_cache/pretrained/`; the training script records their SHA-256 in the model card.
 
-To reproduce the detector on CPU (about 1.5 h on 4 cores):
+The product detector is `s2_siam_resnet18_ssl4eo_cv14` (`docs/DECISIONS.md` D19): 3 members trained on all 14 OSCD
+training cities, plus 5 fold ensembles used only to fit calibration, threshold, verifier and policy. The easiest way
+to reproduce it is the cross-validation Colab notebook below (about 30 minutes of training on a GPU). Unzip its
+weights zip in the repository root; the matching verifier is already committed. On CPU, the steps below train the earlier 3-city detector (about 1.5 h on 4 cores); the
+cross-validated one needs 6 times as much training (see the notebook for the exact commands).
 
 ```bash
 python research/experiments/prepare_oscd.py --src data_cache/oscd/data --dst data_cache/oscd/npz
@@ -210,13 +214,14 @@ run without weights. The double is declared as such in the test code.
   - Water claims from SAR alone were right only 58–62% of the time.
   - The abstaining policy makes a claim on about 91–92% of pixels.
 - **OSCD, 10 test cities** (`research/benchmark_report.md`):
-  - TerraMind Verify claims changes with **object precision 0.839** and **0.17 false-positive objects per km²**,
-    and finds 33.8% of ground-truth objects. The previous release had 0.628, 0.58 per km² and 36.1%.
-  - Most of the gain comes from the new pretrained detector: pixel F1 0.330 vs 0.259, object precision 0.599 vs
-    0.415.
-  - Under synthetic clouds, Verify keeps precision at 0.743 (detector alone: 0.285), at the cost of recall.
-- **Absolute detection is still weak:** pixel F1 is 0.33, below published OSCD results. We do not claim
-  state-of-the-art detection.
+  - Current product (cross-validated on all 14 training cities, D19, Experiment 8): the detector reaches pixel F1
+    **0.508** [0.345, 0.657] and finds 62% of ground-truth objects. The previous release had 0.330 and 38%.
+  - TerraMind Verify finds **50.2%** of ground-truth objects with **object precision 0.741** and **0.37
+    false-positive objects per km²**. The previous release found 33.8%, at 0.839 and 0.17 per km². The new
+    product finds more and is somewhat less precise.
+  - Under synthetic clouds, Verify keeps precision at 0.621 (detector alone: 0.329), at the cost of recall.
+- **Detection is still well short of perfect:** half of the real changes are missed, and the 95% interval is
+  wide (10 test cities). We do not claim state-of-the-art detection.
 - **What did not work, or only partly** (all in the benchmark report):
   - on clean imagery, Verify's gain over its own detector comes almost entirely from abstaining on one
     misregistered city;
@@ -225,8 +230,10 @@ run without weights. The double is declared as such in the test code.
   - adding classical CVA candidates for missed cities lowered precision overall and was not adopted;
   - a larger ResNet-50 detector, trained on a Colab GPU, lost to the ResNet-18 one on validation and test. The same
     GPU run reproduced Verify's results closely, but single-model scores varied by up to 0.19 between runs;
+  - the current verification policy sends every unclaimed classical (CVA) candidate to the review queue:
+    3838 objects on clean test imagery, 12.5 per km²;
   - Platt calibration again worsened pixel ECE;
-  - one bright, arid test city is still largely missed (F1 0.11).
+  - one bright, arid test city is still largely missed (F1 0.14).
 
 ## Limitations (read before use)
 
