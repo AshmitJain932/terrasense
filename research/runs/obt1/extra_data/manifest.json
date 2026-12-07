@@ -1,0 +1,1490 @@
+{
+ "format": "train_change_models.py --extra-data: image1/image2 (13,H,W) uint16 OSCD band order, mask (H,W)",
+ "imagery": "per-pixel median of Cloud Score+ masked Sentinel-2 L1C scenes per calendar year",
+ "label_rule": "change = built fraction >= 0.5 in 2023 and <= 0.1 in 2018; built = building_presence >= 0.5 sampled at 2.0 m",
+ "config": {
+  "year_a": 2018,
+  "year_b": 2023,
+  "size_px": 384,
+  "res_m": 10.0,
+  "clear_threshold": 0.6,
+  "max_scene_cloud_pct": 60.0,
+  "presence_threshold": 0.5,
+  "label_scale_m": 2.0,
+  "new_min": 0.5,
+  "old_max": 0.1,
+  "max_invalid_frac": 0.02
+ },
+ "sources": {
+  "imagery": {
+   "collection": "COPERNICUS/S2_HARMONIZED",
+   "terms": "Copernicus Sentinel data, Sentinel Data Legal Notice (free, attribution)",
+   "attribution": "Contains modified Copernicus Sentinel data"
+  },
+  "cloud_mask": {
+   "collection": "GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED",
+   "licence": "CC-BY-4.0",
+   "citation": "Pasquarella et al. 2023, CVPR Workshops (EarthVision), doi:10.1109/CVPRW59228.2023.00206"
+  },
+  "labels": {
+   "collection": "GOOGLE/Research/open-buildings-temporal/v1",
+   "licence": "CC-BY-4.0 or ODbL-1.0 (user's choice)",
+   "citation": "Sirko et al. 2023, High-Resolution Building and Road Detection from Sentinel-2, arXiv:2310.11622"
+  }
+ },
+ "oscd_exclusion_km": 50.0,
+ "areas": [
+  {
+   "name": "lagos_lekki",
+   "lat": 6.45,
+   "lon": 3.6,
+   "crs": "EPSG:32631",
+   "transform": [
+    10.0,
+    0.0,
+    564420.0,
+    0.0,
+    -10.0,
+    714900.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 34,
+   "scenes_2023": 28,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.03335910373263889,
+    "built_frac_a": 0.05894612639617157,
+    "built_frac_b": 0.09674099403042015,
+    "clear_obs_median_a": 19.0,
+    "clear_obs_median_b": 18.0
+   },
+   "seconds": 6.2,
+   "status": "ok",
+   "file": "lagos_lekki.npz"
+  },
+  {
+   "name": "lagos_ikorodu",
+   "lat": 6.62,
+   "lon": 3.51,
+   "crs": "EPSG:32631",
+   "transform": [
+    10.0,
+    0.0,
+    554450.0,
+    0.0,
+    -10.0,
+    733690.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 34,
+   "scenes_2023": 28,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.026401095920138888,
+    "built_frac_a": 0.24541341138289377,
+    "built_frac_b": 0.28889485661354936,
+    "clear_obs_median_a": 20.0,
+    "clear_obs_median_b": 16.0
+   },
+   "seconds": 8.5,
+   "status": "ok",
+   "file": "lagos_ikorodu.npz"
+  },
+  {
+   "name": "abuja_kubwa",
+   "lat": 9.15,
+   "lon": 7.33,
+   "crs": "EPSG:32632",
+   "transform": [
+    10.0,
+    0.0,
+    314570.0,
+    0.0,
+    -10.0,
+    1013780.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 45,
+   "scenes_2023": 39,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.023301866319444444,
+    "built_frac_a": 0.18051730685758433,
+    "built_frac_b": 0.20140163848640846,
+    "clear_obs_median_a": 28.0,
+    "clear_obs_median_b": 31.0
+   },
+   "seconds": 8.5,
+   "status": "ok",
+   "file": "abuja_kubwa.npz"
+  },
+  {
+   "name": "accra_kasoa",
+   "lat": 5.53,
+   "lon": -0.42,
+   "crs": "EPSG:32630",
+   "transform": [
+    10.0,
+    0.0,
+    783930.0,
+    0.0,
+    -10.0,
+    613790.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 43,
+   "scenes_2023": 33,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.033935546875,
+    "built_frac_a": 0.23531277139985227,
+    "built_frac_b": 0.2863050673852538,
+    "clear_obs_median_a": 25.0,
+    "clear_obs_median_b": 16.0
+   },
+   "seconds": 6.7,
+   "status": "ok",
+   "file": "accra_kasoa.npz"
+  },
+  {
+   "name": "abidjan_bingerville",
+   "lat": 5.36,
+   "lon": -3.89,
+   "crs": "EPSG:32630",
+   "transform": [
+    10.0,
+    0.0,
+    399470.0,
+    0.0,
+    -10.0,
+    594440.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 158,
+   "scenes_2023": 135,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.052741156684027776,
+    "built_frac_a": 0.11793131510093088,
+    "built_frac_b": 0.17401557067786497,
+    "clear_obs_median_a": 66.0,
+    "clear_obs_median_b": 65.0
+   },
+   "seconds": 36.9,
+   "status": "ok",
+   "file": "abidjan_bingerville.npz"
+  },
+  {
+   "name": "dakar_diamniadio",
+   "lat": 14.72,
+   "lon": -17.18,
+   "crs": "EPSG:32628",
+   "transform": [
+    10.0,
+    0.0,
+    263360.0,
+    0.0,
+    -10.0,
+    1630410.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 113,
+   "scenes_2023": 110,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.038370768229166664,
+    "built_frac_a": 0.039211154457663926,
+    "built_frac_b": 0.08327935104201363,
+    "clear_obs_median_a": 47.0,
+    "clear_obs_median_b": 53.0
+   },
+   "seconds": 13.5,
+   "status": "ok",
+   "file": "dakar_diamniadio.npz"
+  },
+  {
+   "name": "ouagadougou_east",
+   "lat": 12.37,
+   "lon": -1.45,
+   "crs": "EPSG:32630",
+   "transform": [
+    10.0,
+    0.0,
+    666590.0,
+    0.0,
+    -10.0,
+    1369870.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 47,
+   "scenes_2023": 52,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.019382052951388888,
+    "built_frac_a": 0.10728949609705928,
+    "built_frac_b": 0.15047200480037443,
+    "clear_obs_median_a": 42.0,
+    "clear_obs_median_b": 46.0
+   },
+   "seconds": 10.9,
+   "status": "ok",
+   "file": "ouagadougou_east.npz"
+  },
+  {
+   "name": "nairobi_kitengela",
+   "lat": -1.48,
+   "lon": 36.96,
+   "crs": "EPSG:32737",
+   "transform": [
+    10.0,
+    0.0,
+    271100.0,
+    0.0,
+    -10.0,
+    9838230.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 48,
+   "scenes_2023": 47,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.022650824652777776,
+    "built_frac_a": 0.13084988048492757,
+    "built_frac_b": 0.14717881926445545,
+    "clear_obs_median_a": 33.0,
+    "clear_obs_median_b": 28.0
+   },
+   "seconds": 11.1,
+   "status": "ok",
+   "file": "nairobi_kitengela.npz"
+  },
+  {
+   "name": "nairobi_ruiru",
+   "lat": -1.15,
+   "lon": 36.96,
+   "crs": "EPSG:32737",
+   "transform": [
+    10.0,
+    0.0,
+    271070.0,
+    0.0,
+    -10.0,
+    9874720.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 50,
+   "scenes_2023": 47,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.027601453993055556,
+    "built_frac_a": 0.11584228494863662,
+    "built_frac_b": 0.14305419905576855,
+    "clear_obs_median_a": 29.0,
+    "clear_obs_median_b": 26.0
+   },
+   "seconds": 8.6,
+   "status": "ok",
+   "file": "nairobi_ruiru.npz"
+  },
+  {
+   "name": "addis_ababa_east",
+   "lat": 9.0,
+   "lon": 38.88,
+   "crs": "EPSG:32637",
+   "transform": [
+    10.0,
+    0.0,
+    484890.0,
+    0.0,
+    -10.0,
+    996770.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 115,
+   "scenes_2023": 124,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.029656304253472224,
+    "built_frac_a": 0.08393391935750413,
+    "built_frac_b": 0.11919162338012433,
+    "clear_obs_median_a": 72.0,
+    "clear_obs_median_b": 80.0
+   },
+   "seconds": 16.4,
+   "status": "ok",
+   "file": "addis_ababa_east.npz"
+  },
+  {
+   "name": "kigali_east",
+   "lat": -1.95,
+   "lon": 30.15,
+   "crs": "EPSG:32736",
+   "transform": [
+    10.0,
+    0.0,
+    180990.0,
+    0.0,
+    -10.0,
+    9786110.0
+   ],
+   "label_tiles_2018": 2,
+   "label_tiles_2023": 2,
+   "scenes_2018": 41,
+   "scenes_2023": 57,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.030185275607638888,
+    "built_frac_a": 0.10662868913191738,
+    "built_frac_b": 0.13696261922637454,
+    "clear_obs_median_a": 27.0,
+    "clear_obs_median_b": 37.0
+   },
+   "seconds": 13.5,
+   "status": "ok",
+   "file": "kigali_east.npz"
+  },
+  {
+   "name": "kampala_kira",
+   "lat": 0.4,
+   "lon": 32.64,
+   "crs": "EPSG:32636",
+   "transform": [
+    10.0,
+    0.0,
+    458020.0,
+    0.0,
+    -10.0,
+    46130.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 43,
+   "scenes_2023": 45,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.027303059895833332,
+    "built_frac_a": 0.10921142564135759,
+    "built_frac_b": 0.13825683580358195,
+    "clear_obs_median_a": 26.0,
+    "clear_obs_median_b": 24.0
+   },
+   "seconds": 10.1,
+   "status": "ok",
+   "file": "kampala_kira.npz"
+  },
+  {
+   "name": "dar_es_salaam_west",
+   "lat": -6.85,
+   "lon": 39.15,
+   "crs": "EPSG:32737",
+   "transform": [
+    10.0,
+    0.0,
+    514650.0,
+    0.0,
+    -10.0,
+    9244750.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 59,
+   "scenes_2023": 50,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.021063910590277776,
+    "built_frac_a": 0.10041232629651455,
+    "built_frac_b": 0.12950466570029878,
+    "clear_obs_median_a": 23.0,
+    "clear_obs_median_b": 21.0
+   },
+   "seconds": 9.3,
+   "status": "ok",
+   "file": "dar_es_salaam_west.npz"
+  },
+  {
+   "name": "lusaka_east",
+   "lat": -15.4,
+   "lon": 28.4,
+   "crs": "EPSG:32735",
+   "transform": [
+    10.0,
+    0.0,
+    648310.0,
+    0.0,
+    -10.0,
+    8298860.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 116,
+   "scenes_2023": 123,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.023946126302083332,
+    "built_frac_a": 0.09331705732377789,
+    "built_frac_b": 0.12163221578607085,
+    "clear_obs_median_a": 90.0,
+    "clear_obs_median_b": 98.0
+   },
+   "seconds": 12.8,
+   "status": "ok",
+   "file": "lusaka_east.npz"
+  },
+  {
+   "name": "luanda_south",
+   "lat": -8.95,
+   "lon": 13.2,
+   "crs": "EPSG:32733",
+   "transform": [
+    10.0,
+    0.0,
+    300170.0,
+    0.0,
+    -10.0,
+    9012110.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 73,
+   "scenes_2023": 62,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.024766710069444444,
+    "built_frac_a": 0.15006754536094982,
+    "built_frac_b": 0.14938720685914733,
+    "clear_obs_median_a": 29.0,
+    "clear_obs_median_b": 21.0
+   },
+   "seconds": 10.1,
+   "status": "ok",
+   "file": "luanda_south.npz"
+  },
+  {
+   "name": "kinshasa_east",
+   "lat": -4.4,
+   "lon": 15.45,
+   "crs": "EPSG:32733",
+   "transform": [
+    10.0,
+    0.0,
+    548000.0,
+    0.0,
+    -10.0,
+    9515560.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 32,
+   "scenes_2023": 31,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.011067708333333334,
+    "built_frac_a": 0.04671142562811939,
+    "built_frac_b": 0.048155924292031055,
+    "clear_obs_median_a": 17.0,
+    "clear_obs_median_b": 15.0
+   },
+   "seconds": 6.5,
+   "status": "ok",
+   "file": "kinshasa_east.npz"
+  },
+  {
+   "name": "cairo_new_capital",
+   "lat": 30.02,
+   "lon": 31.75,
+   "crs": "EPSG:32636",
+   "transform": [
+    10.0,
+    0.0,
+    377530.0,
+    0.0,
+    -10.0,
+    3323570.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 68,
+   "scenes_2023": 65,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.03375244140625,
+    "built_frac_a": 0.03231011295318038,
+    "built_frac_b": 0.06649278450746958,
+    "clear_obs_median_a": 62.0,
+    "clear_obs_median_b": 62.0
+   },
+   "seconds": 12.9,
+   "status": "ok",
+   "file": "cairo_new_capital.npz"
+  },
+  {
+   "name": "cairo_6th_october",
+   "lat": 29.95,
+   "lon": 30.95,
+   "crs": "EPSG:32636",
+   "transform": [
+    10.0,
+    0.0,
+    300240.0,
+    0.0,
+    -10.0,
+    3316930.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 256,
+   "scenes_2023": 258,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.013780381944444444,
+    "built_frac_a": 0.14390407958444484,
+    "built_frac_b": 0.15927571584587794,
+    "clear_obs_median_a": 242.0,
+    "clear_obs_median_b": 234.0
+   },
+   "seconds": 28.9,
+   "status": "ok",
+   "file": "cairo_6th_october.npz"
+  },
+  {
+   "name": "casablanca_bouskoura",
+   "lat": 33.45,
+   "lon": -7.65,
+   "crs": "EPSG:32629",
+   "transform": [
+    10.0,
+    0.0,
+    623550.0,
+    0.0,
+    -10.0,
+    3703910.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 57,
+   "scenes_2023": 58,
+   "quality": {
+    "invalid_frac": 1.0,
+    "change_frac": 0.0,
+    "built_frac_a": 0.0,
+    "built_frac_b": 0.0,
+    "clear_obs_median_a": 47.0,
+    "clear_obs_median_b": 53.0
+   },
+   "seconds": 14.4,
+   "status": "skipped",
+   "reason": "100.0% of pixels unusable"
+  },
+  {
+   "name": "dhaka_purbachal",
+   "lat": 23.85,
+   "lon": 90.5,
+   "crs": "EPSG:32646",
+   "transform": [
+    10.0,
+    0.0,
+    243450.0,
+    0.0,
+    -10.0,
+    2641780.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 88,
+   "scenes_2023": 95,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.006578233506944444,
+    "built_frac_a": 0.005094129762154707,
+    "built_frac_b": 0.012606065541907205,
+    "clear_obs_median_a": 72.0,
+    "clear_obs_median_b": 71.0
+   },
+   "seconds": 24.9,
+   "status": "ok",
+   "file": "dhaka_purbachal.npz"
+  },
+  {
+   "name": "delhi_gurugram",
+   "lat": 28.42,
+   "lon": 77.05,
+   "crs": "EPSG:32643",
+   "transform": [
+    10.0,
+    0.0,
+    698870.0,
+    0.0,
+    -10.0,
+    3147350.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 120,
+   "scenes_2023": 98,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.028333875868055556,
+    "built_frac_a": 0.17197618297389758,
+    "built_frac_b": 0.19881130663730395,
+    "clear_obs_median_a": 104.0,
+    "clear_obs_median_b": 90.0
+   },
+   "seconds": 17.0,
+   "status": "ok",
+   "file": "delhi_gurugram.npz"
+  },
+  {
+   "name": "delhi_noida_ext",
+   "lat": 28.6,
+   "lon": 77.45,
+   "crs": "EPSG:32643",
+   "transform": [
+    10.0,
+    0.0,
+    737660.0,
+    0.0,
+    -10.0,
+    3168040.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 60,
+   "scenes_2023": 48,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.041849772135416664,
+    "built_frac_a": 0.08251085055851742,
+    "built_frac_b": 0.12427598719220138,
+    "clear_obs_median_a": 53.0,
+    "clear_obs_median_b": 44.0
+   },
+   "seconds": 14.7,
+   "status": "ok",
+   "file": "delhi_noida_ext.npz"
+  },
+  {
+   "name": "bengaluru_north",
+   "lat": 13.1,
+   "lon": 77.6,
+   "crs": "EPSG:32643",
+   "transform": [
+    10.0,
+    0.0,
+    780000.0,
+    0.0,
+    -10.0,
+    1451560.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 44,
+   "scenes_2023": 34,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.015570746527777778,
+    "built_frac_a": 0.11764702694714894,
+    "built_frac_b": 0.1241107856559817,
+    "clear_obs_median_a": 37.0,
+    "clear_obs_median_b": 31.0
+   },
+   "seconds": 8.3,
+   "status": "ok",
+   "file": "bengaluru_north.npz"
+  },
+  {
+   "name": "hyderabad_west",
+   "lat": 17.45,
+   "lon": 78.3,
+   "crs": "EPSG:32644",
+   "transform": [
+    10.0,
+    0.0,
+    211290.0,
+    0.0,
+    -10.0,
+    1933280.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 101,
+   "scenes_2023": 99,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.026828342013888888,
+    "built_frac_a": 0.05454589847350791,
+    "built_frac_b": 0.07640679258085786,
+    "clear_obs_median_a": 83.0,
+    "clear_obs_median_b": 88.0
+   },
+   "seconds": 18.4,
+   "status": "ok",
+   "file": "hyderabad_west.npz"
+  },
+  {
+   "name": "chennai_south",
+   "lat": 12.85,
+   "lon": 80.22,
+   "crs": "EPSG:32644",
+   "transform": [
+    10.0,
+    0.0,
+    413440.0,
+    0.0,
+    -10.0,
+    1422590.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 44,
+   "scenes_2023": 45,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.014058430989583334,
+    "built_frac_a": 0.06143636076709905,
+    "built_frac_b": 0.07424343542505893,
+    "clear_obs_median_a": 33.0,
+    "clear_obs_median_b": 34.0
+   },
+   "seconds": 8.2,
+   "status": "ok",
+   "file": "chennai_south.npz"
+  },
+  {
+   "name": "ahmedabad_west",
+   "lat": 23.05,
+   "lon": 72.5,
+   "crs": "EPSG:32643",
+   "transform": [
+    10.0,
+    0.0,
+    241910.0,
+    0.0,
+    -10.0,
+    2553160.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 110,
+   "scenes_2023": 104,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.020643446180555556,
+    "built_frac_a": 0.11240966796357396,
+    "built_frac_b": 0.13409423826053374,
+    "clear_obs_median_a": 104.0,
+    "clear_obs_median_b": 96.0
+   },
+   "seconds": 13.7,
+   "status": "ok",
+   "file": "ahmedabad_west.npz"
+  },
+  {
+   "name": "kolkata_newtown",
+   "lat": 22.58,
+   "lon": 88.47,
+   "crs": "EPSG:32645",
+   "transform": [
+    10.0,
+    0.0,
+    649200.0,
+    0.0,
+    -10.0,
+    2499690.0
+   ],
+   "label_tiles_2018": 2,
+   "label_tiles_2023": 2,
+   "scenes_2018": 101,
+   "scenes_2023": 92,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.02764892578125,
+    "built_frac_a": 0.09276340057532353,
+    "built_frac_b": 0.12121988923773744,
+    "clear_obs_median_a": 87.0,
+    "clear_obs_median_b": 79.0
+   },
+   "seconds": 14.5,
+   "status": "ok",
+   "file": "kolkata_newtown.npz"
+  },
+  {
+   "name": "karachi_east",
+   "lat": 24.95,
+   "lon": 67.25,
+   "crs": "EPSG:32642",
+   "transform": [
+    10.0,
+    0.0,
+    321390.0,
+    0.0,
+    -10.0,
+    2762460.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 129,
+   "scenes_2023": 113,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.018575032552083332,
+    "built_frac_a": 0.026513943097547274,
+    "built_frac_b": 0.04174669046597046,
+    "clear_obs_median_a": 102.0,
+    "clear_obs_median_b": 95.0
+   },
+   "seconds": 10.2,
+   "status": "ok",
+   "file": "karachi_east.npz"
+  },
+  {
+   "name": "lahore_south",
+   "lat": 31.4,
+   "lon": 74.3,
+   "crs": "EPSG:32643",
+   "transform": [
+    10.0,
+    0.0,
+    431530.0,
+    0.0,
+    -10.0,
+    3476060.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 58,
+   "scenes_2023": 56,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.03250461154513889,
+    "built_frac_a": 0.03798936640037533,
+    "built_frac_b": 0.07833604620671192,
+    "clear_obs_median_a": 50.0,
+    "clear_obs_median_b": 48.0
+   },
+   "seconds": 10.6,
+   "status": "ok",
+   "file": "lahore_south.npz"
+  },
+  {
+   "name": "kathmandu_valley",
+   "lat": 27.7,
+   "lon": 85.33,
+   "crs": "EPSG:32645",
+   "transform": [
+    10.0,
+    0.0,
+    333410.0,
+    0.0,
+    -10.0,
+    3067000.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 106,
+   "scenes_2023": 106,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.022664388020833332,
+    "built_frac_a": 0.32249999995100453,
+    "built_frac_b": 0.33318277984507305,
+    "clear_obs_median_a": 85.0,
+    "clear_obs_median_b": 98.0
+   },
+   "seconds": 15.4,
+   "status": "ok",
+   "file": "kathmandu_valley.npz"
+  },
+  {
+   "name": "colombo_east",
+   "lat": 6.9,
+   "lon": 79.95,
+   "crs": "EPSG:32644",
+   "transform": [
+    10.0,
+    0.0,
+    382070.0,
+    0.0,
+    -10.0,
+    764740.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 39,
+   "scenes_2023": 41,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.019707573784722224,
+    "built_frac_a": 0.19122531447171948,
+    "built_frac_b": 0.20498670767341942,
+    "clear_obs_median_a": 21.0,
+    "clear_obs_median_b": 21.0
+   },
+   "seconds": 8.5,
+   "status": "ok",
+   "file": "colombo_east.npz"
+  },
+  {
+   "name": "hanoi_west",
+   "lat": 21.0,
+   "lon": 105.75,
+   "crs": "EPSG:32648",
+   "transform": [
+    10.0,
+    0.0,
+    576020.0,
+    0.0,
+    -10.0,
+    2324250.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 31,
+   "scenes_2023": 28,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.037957085503472224,
+    "built_frac_a": 0.132839897913123,
+    "built_frac_b": 0.17169216565652176,
+    "clear_obs_median_a": 22.0,
+    "clear_obs_median_b": 15.0
+   },
+   "seconds": 6.4,
+   "status": "ok",
+   "file": "hanoi_west.npz"
+  },
+  {
+   "name": "ho_chi_minh_east",
+   "lat": 10.8,
+   "lon": 106.78,
+   "crs": "EPSG:32648",
+   "transform": [
+    10.0,
+    0.0,
+    692690.0,
+    0.0,
+    -10.0,
+    1196350.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 128,
+   "scenes_2023": 69,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.02886962890625,
+    "built_frac_a": 0.12871717663882817,
+    "built_frac_b": 0.16055501298776814,
+    "clear_obs_median_a": 67.0,
+    "clear_obs_median_b": 41.0
+   },
+   "seconds": 14.5,
+   "status": "ok",
+   "file": "ho_chi_minh_east.npz"
+  },
+  {
+   "name": "phnom_penh",
+   "lat": 11.55,
+   "lon": 104.88,
+   "crs": "EPSG:32648",
+   "transform": [
+    10.0,
+    0.0,
+    484990.0,
+    0.0,
+    -10.0,
+    1278710.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 41,
+   "scenes_2023": 40,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.041219075520833336,
+    "built_frac_a": 0.45192681246696037,
+    "built_frac_b": 0.4797545034273046,
+    "clear_obs_median_a": 23.0,
+    "clear_obs_median_b": 31.0
+   },
+   "seconds": 7.5,
+   "status": "ok",
+   "file": "phnom_penh.npz"
+  },
+  {
+   "name": "jakarta_bsd",
+   "lat": -6.3,
+   "lon": 106.65,
+   "crs": "EPSG:32748",
+   "transform": [
+    10.0,
+    0.0,
+    680600.0,
+    0.0,
+    -10.0,
+    9305260.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 38,
+   "scenes_2023": 35,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.027804904513888888,
+    "built_frac_a": 0.14495225698818912,
+    "built_frac_b": 0.17127088755690542,
+    "clear_obs_median_a": 28.0,
+    "clear_obs_median_b": 26.0
+   },
+   "seconds": 6.4,
+   "status": "ok",
+   "file": "jakarta_bsd.npz"
+  },
+  {
+   "name": "jakarta_bekasi",
+   "lat": -6.28,
+   "lon": 107.05,
+   "crs": "EPSG:32748",
+   "transform": [
+    10.0,
+    0.0,
+    724880.0,
+    0.0,
+    -10.0,
+    9307310.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 39,
+   "scenes_2023": 38,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.03471544053819445,
+    "built_frac_a": 0.20141601544547585,
+    "built_frac_b": 0.23251112176831157,
+    "clear_obs_median_a": 27.0,
+    "clear_obs_median_b": 28.0
+   },
+   "seconds": 8.8,
+   "status": "ok",
+   "file": "jakarta_bekasi.npz"
+  },
+  {
+   "name": "manila_cavite",
+   "lat": 14.33,
+   "lon": 120.95,
+   "crs": "EPSG:32651",
+   "transform": [
+    10.0,
+    0.0,
+    276970.0,
+    0.0,
+    -10.0,
+    1587120.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 36,
+   "scenes_2023": 41,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.022854275173611112,
+    "built_frac_a": 0.21836615650287663,
+    "built_frac_b": 0.23865966778334446,
+    "clear_obs_median_a": 22.0,
+    "clear_obs_median_b": 21.0
+   },
+   "seconds": 8.6,
+   "status": "ok",
+   "file": "manila_cavite.npz"
+  },
+  {
+   "name": "cebu",
+   "lat": 10.33,
+   "lon": 123.9,
+   "crs": "EPSG:32651",
+   "transform": [
+    10.0,
+    0.0,
+    596610.0,
+    0.0,
+    -10.0,
+    1143950.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 85,
+   "scenes_2023": 62,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.033528645833333336,
+    "built_frac_a": 0.25982991500930236,
+    "built_frac_b": 0.27789008212241445,
+    "clear_obs_median_a": 19.0,
+    "clear_obs_median_b": 14.0
+   },
+   "seconds": 9.5,
+   "status": "ok",
+   "file": "cebu.npz"
+  },
+  {
+   "name": "bangkok_east",
+   "lat": 13.72,
+   "lon": 100.75,
+   "crs": "EPSG:32647",
+   "transform": [
+    10.0,
+    0.0,
+    687310.0,
+    0.0,
+    -10.0,
+    1519360.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 36,
+   "scenes_2023": 38,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.015448676215277778,
+    "built_frac_a": 0.12965006528121295,
+    "built_frac_b": 0.14353190122119486,
+    "clear_obs_median_a": 26.0,
+    "clear_obs_median_b": 28.0
+   },
+   "seconds": 9.1,
+   "status": "ok",
+   "file": "bangkok_east.npz"
+  },
+  {
+   "name": "lima_north",
+   "lat": -11.9,
+   "lon": -77.05,
+   "crs": "EPSG:32718",
+   "transform": [
+    10.0,
+    0.0,
+    274790.0,
+    0.0,
+    -10.0,
+    8685600.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 74,
+   "scenes_2023": 63,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.023484971788194444,
+    "built_frac_a": 0.24060573968588667,
+    "built_frac_b": 0.17950792073901944,
+    "clear_obs_median_a": 36.0,
+    "clear_obs_median_b": 46.0
+   },
+   "seconds": 9.4,
+   "status": "ok",
+   "file": "lima_north.npz"
+  },
+  {
+   "name": "bogota_soacha",
+   "lat": 4.58,
+   "lon": -74.22,
+   "crs": "EPSG:32618",
+   "transform": [
+    10.0,
+    0.0,
+    584600.0,
+    0.0,
+    -10.0,
+    508200.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 34,
+   "scenes_2023": 24,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.03622775607638889,
+    "built_frac_a": 0.220163302968356,
+    "built_frac_b": 0.24156928171260006,
+    "clear_obs_median_a": 19.0,
+    "clear_obs_median_b": 12.0
+   },
+   "seconds": 7.4,
+   "status": "ok",
+   "file": "bogota_soacha.npz"
+  },
+  {
+   "name": "mexico_tecamac",
+   "lat": 19.71,
+   "lon": -98.97,
+   "crs": "EPSG:32614",
+   "transform": [
+    10.0,
+    0.0,
+    501220.0,
+    0.0,
+    -10.0,
+    2181310.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 110,
+   "scenes_2023": 130,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.011691623263888888,
+    "built_frac_a": 0.08881374771464026,
+    "built_frac_b": 0.0980737303443675,
+    "clear_obs_median_a": 95.0,
+    "clear_obs_median_b": 116.0
+   },
+   "seconds": 28.1,
+   "status": "ok",
+   "file": "mexico_tecamac.npz"
+  },
+  {
+   "name": "guadalajara_tlajomulco",
+   "lat": 20.47,
+   "lon": -103.43,
+   "crs": "EPSG:32613",
+   "transform": [
+    10.0,
+    0.0,
+    661830.0,
+    0.0,
+    -10.0,
+    2266190.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 56,
+   "scenes_2023": 66,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.009894476996527778,
+    "built_frac_a": 0.10335123704842569,
+    "built_frac_b": 0.11439073356410114,
+    "clear_obs_median_a": 46.0,
+    "clear_obs_median_b": 53.0
+   },
+   "seconds": 10.1,
+   "status": "ok",
+   "file": "guadalajara_tlajomulco.npz"
+  },
+  {
+   "name": "queretaro",
+   "lat": 20.62,
+   "lon": -100.4,
+   "crs": "EPSG:32614",
+   "transform": [
+    10.0,
+    0.0,
+    352200.0,
+    0.0,
+    -10.0,
+    2282640.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 62,
+   "scenes_2023": 69,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.010965983072916666,
+    "built_frac_a": 0.28278781472398706,
+    "built_frac_b": 0.299459906701385,
+    "clear_obs_median_a": 52.0,
+    "clear_obs_median_b": 57.0
+   },
+   "seconds": 9.5,
+   "status": "ok",
+   "file": "queretaro.npz"
+  },
+  {
+   "name": "quito_east",
+   "lat": -0.2,
+   "lon": -78.4,
+   "crs": "EPSG:32717",
+   "transform": [
+    10.0,
+    0.0,
+    787490.0,
+    0.0,
+    -10.0,
+    9979790.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 32,
+   "scenes_2023": 32,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.022745768229166668,
+    "built_frac_a": 0.11382486953486175,
+    "built_frac_b": 0.1317835826227262,
+    "clear_obs_median_a": 28.0,
+    "clear_obs_median_b": 28.0
+   },
+   "seconds": 6.5,
+   "status": "ok",
+   "file": "quito_east.npz"
+  },
+  {
+   "name": "santa_cruz_bolivia",
+   "lat": -17.8,
+   "lon": -63.15,
+   "crs": "EPSG:32720",
+   "transform": [
+    10.0,
+    0.0,
+    482180.0,
+    0.0,
+    -10.0,
+    8033850.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 30,
+   "scenes_2023": 33,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.025750054253472224,
+    "built_frac_a": 0.302372775432256,
+    "built_frac_b": 0.32098388657621196,
+    "clear_obs_median_a": 18.0,
+    "clear_obs_median_b": 24.0
+   },
+   "seconds": 8.1,
+   "status": "ok",
+   "file": "santa_cruz_bolivia.npz"
+  },
+  {
+   "name": "asuncion",
+   "lat": -25.3,
+   "lon": -57.55,
+   "crs": "EPSG:32721",
+   "transform": [
+    10.0,
+    0.0,
+    442710.0,
+    0.0,
+    -10.0,
+    7203630.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 198,
+   "scenes_2023": 173,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.01727294921875,
+    "built_frac_a": 0.24897216780002257,
+    "built_frac_b": 0.2619333222926596,
+    "clear_obs_median_a": 81.0,
+    "clear_obs_median_b": 77.0
+   },
+   "seconds": 14.2,
+   "status": "ok",
+   "file": "asuncion.npz"
+  },
+  {
+   "name": "guatemala_city",
+   "lat": 14.6,
+   "lon": -90.52,
+   "crs": "EPSG:32615",
+   "transform": [
+    10.0,
+    0.0,
+    765260.0,
+    0.0,
+    -10.0,
+    1617460.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 47,
+   "scenes_2023": 60,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.014492458767361112,
+    "built_frac_a": 0.26845703096756146,
+    "built_frac_b": 0.2739501950361753,
+    "clear_obs_median_a": 35.0,
+    "clear_obs_median_b": 43.0
+   },
+   "seconds": 13.0,
+   "status": "ok",
+   "file": "guatemala_city.npz"
+  },
+  {
+   "name": "fortaleza",
+   "lat": -3.8,
+   "lon": -38.55,
+   "crs": "EPSG:32724",
+   "transform": [
+    10.0,
+    0.0,
+    548040.0,
+    0.0,
+    -10.0,
+    9581880.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 55,
+   "scenes_2023": 56,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.014763726128472222,
+    "built_frac_a": 0.29251139289752043,
+    "built_frac_b": 0.3208553055833363,
+    "clear_obs_median_a": 31.0,
+    "clear_obs_median_b": 27.0
+   },
+   "seconds": 11.9,
+   "status": "ok",
+   "file": "fortaleza.npz"
+  },
+  {
+   "name": "sao_paulo_west",
+   "lat": -23.55,
+   "lon": -46.85,
+   "crs": "EPSG:32723",
+   "transform": [
+    10.0,
+    0.0,
+    309240.0,
+    0.0,
+    -10.0,
+    7396290.0
+   ],
+   "label_tiles_2018": 1,
+   "label_tiles_2023": 1,
+   "scenes_2018": 178,
+   "scenes_2023": 176,
+   "quality": {
+    "invalid_frac": 0.0,
+    "change_frac": 0.009975857204861112,
+    "built_frac_a": 0.38011637330035025,
+    "built_frac_b": 0.4052286780078147,
+    "clear_obs_median_a": 61.0,
+    "clear_obs_median_b": 71.0
+   },
+   "seconds": 23.7,
+   "status": "ok",
+   "file": "sao_paulo_west.npz"
+  }
+ ],
+ "commit": "1146a864c57410baf2cd71d68ca21245aabcb8d6",
+ "updated": "2026-12-07T06:02:43.622767+00:00"
+}

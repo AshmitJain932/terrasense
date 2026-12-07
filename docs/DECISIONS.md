@@ -343,3 +343,22 @@ consequences, including what the decision costs.
   for comparison.
 - **For the next run (to be pre-registered before it):** the candidate-pool rule should include review load, e.g.
   drop a pool whose extra candidates are never claimed.
+
+
+## D21 result. The Earth Engine areas made the detector worse; not adopted
+
+- **Run:** `research/runs/obt1/`. 49 of 50 areas were exported. The baseline arm is bit-identical to the earlier
+  GPU run, so the difference comes from the data alone.
+- **Validation (decides adoption):** ensemble pixel F1 **0.369** with the new data vs **0.413** without, a change
+  of −0.045. The rule required +0.03, so the data is **not adopted**.
+- **Test (reported, does not decide):** pixel F1 **0.212** [0.109, 0.330] vs 0.304 [0.173, 0.448]. Object precision
+  0.510 vs 0.593. Ground-truth objects found 0.344 vs 0.387. The new-data model is worse under every degraded
+  condition as well.
+- **What the numbers show:**
+  - With the new data, the model became much more conservative: pixel recall fell from 0.199 to 0.129, while pixel
+    precision barely moved (0.593 vs 0.636).
+  - This fits the label mismatch recorded before the run: roads, cleared land and construction sites are "change"
+    in OSCD but "no change" in these labels. This is a hypothesis; the run did not test it.
+- **Not tried, to avoid tuning on 3 validation cities:** other patch shares, thresholds or label rules. Any
+  follow-up needs its own rule fixed in advance.
+- **Product:** unchanged (the cross-validated detector from D19).

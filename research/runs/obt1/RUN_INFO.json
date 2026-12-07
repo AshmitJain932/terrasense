@@ -1,0 +1,43 @@
+{
+ "commit": "1146a864c57410baf2cd71d68ca21245aabcb8d6",
+ "smoke": false,
+ "areas_ok": 49,
+ "jobs": {
+  "s2_siam_resnet18_ssl4eo_ens": [
+   "--arch",
+   "siam_resnet18",
+   "--seeds",
+   "0",
+   "1",
+   "2",
+   "--iters",
+   "2500",
+   "--lr",
+   "1e-3",
+   "--pretrained",
+   "/content/terrasense/data_cache/pretrained/resnet18_sentinel2_all_moco.pth",
+   "--threads",
+   "2"
+  ],
+  "s2_siam_resnet18_ssl4eo_obt": [
+   "--arch",
+   "siam_resnet18",
+   "--seeds",
+   "0",
+   "1",
+   "2",
+   "--iters",
+   "2500",
+   "--lr",
+   "1e-3",
+   "--pretrained",
+   "/content/terrasense/data_cache/pretrained/resnet18_sentinel2_all_moco.pth",
+   "--threads",
+   "2",
+   "--extra-data",
+   "/content/terrasense/data_cache/extra/obt1",
+   "--extra-share",
+   "0.3"
+  ]
+ }
+}

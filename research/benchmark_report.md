@@ -1,4 +1,4 @@
-# Benchmark report: TerraMind Verify on OSCD (Experiments 1, 4, 5, 6, 7, 8)
+# Benchmark report: TerraMind Verify on OSCD (Experiments 1, 4, 5, 6, 7, 8, 9)
 
 **Bottom line.**
 - **Current product (Experiment 8, `docs/DECISIONS.md` D19).** The detector is now trained on all 14 OSCD
@@ -333,6 +333,30 @@ the adoption rule were recorded in D19 before the run. Outputs, cards, logs and 
 **3. Object-level confidence.** On clean imagery the verifier ranks objects slightly worse than the plain mean
 probability (AUC 0.876 vs 0.901). Under cloud it ranks them much better (0.787 vs 0.438). The same pattern held
 before.
+
+### Experiment 9: extra training areas from Earth Engine (not adopted)
+
+**What was run:** `notebooks/colab_earth_engine_extra_data.ipynb` (D21; outputs in `research/runs/obt1/`).
+- **Export:** 49 areas of 3.84 km × 3.84 km on city edges in Africa, South Asia, South-East Asia and Latin America,
+  all at least 50 km from any OSCD city.
+  - Imagery: Sentinel-2 L1C yearly medians for 2018 and 2023.
+  - Labels: "a building appeared" from Open Buildings Temporal.
+- **Training:** the 3-city recipe, twice with the same seeds, without and with the new areas (30% of training
+  patches).
+
+| Detector | Validation pixel F1 | Test pixel F1 [95% CI] | Test pixel P / R | Object precision | GT objects found |
+|---|---|---|---|---|---|
+| Without new data | **0.413** | **0.304** [0.173, 0.448] | 0.636 / 0.199 | 0.593 | 0.387 |
+| With new data (49 areas) | 0.369 | 0.212 [0.109, 0.330] | 0.593 / 0.129 | 0.510 | 0.344 |
+
+- **Not adopted.** The pre-registered rule needed +0.03 on validation; the change was −0.045. Test agrees.
+- **Clean comparison:** the baseline arm is bit-identical to Experiment 7's, so the difference is caused by the data.
+- **Likely reason (a hypothesis, not tested):**
+  - The new labels count only new buildings.
+  - The model learned to stay silent on roads, cleared land and construction sites, which OSCD counts as change.
+  - Recall fell by a third while precision barely moved.
+- **What would test it:** labels that also mark new bare ground and roads, or using the areas for pretraining
+  instead of mixing them into training. Each would need its own rule fixed before running.
 
 ## 3. Limitations of this benchmark
 

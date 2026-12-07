@@ -1,0 +1,153 @@
+{
+  "name": "s2_siam_resnet18_ssl4eo_ens",
+  "arch": "siam_resnet18",
+  "bands": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B8A",
+    "B11",
+    "B12"
+  ],
+  "members": [
+    "member_0.pt",
+    "member_1.pt",
+    "member_2.pt"
+  ],
+  "member_sha256": [
+    "b42509521ad155d6ae06f629e5c4babc2d8a7e4485675c9fb8670e45d154eeeb",
+    "27af84539bb205bd2e6356b8fb12a7bf25365c45237791744f57146f4c35af4c",
+    "4a3e45b99089a2a4bc4047822f201d4fbcb0770681ebfaa90004b77fe7e832d6"
+  ],
+  "temperature": 2.266574350015872,
+  "bias": -2.102099494737148,
+  "params_per_member": 4018033,
+  "training": {
+    "dataset": "OSCD (Daudt et al. 2018), HF mirror blanchon/OSCD_MSI",
+    "processing_level": "L1C",
+    "train_cities": [
+      "train_00",
+      "train_01",
+      "train_03",
+      "train_04",
+      "train_05",
+      "train_06",
+      "train_08",
+      "train_09",
+      "train_10",
+      "train_12",
+      "train_13"
+    ],
+    "extra_training_pairs": [],
+    "extra_share": null,
+    "device": "cuda",
+    "mixed_precision": true,
+    "val_cities": [
+      "train_02",
+      "train_07",
+      "train_11"
+    ],
+    "excluded_cities": [],
+    "early_stopping": true,
+    "test_cities": "OSCD official test split (10 cities), untouched during training",
+    "iters": 2500,
+    "batch": 12,
+    "patch": 96,
+    "lr": 0.001,
+    "optimizer": "AdamW+OneCycle",
+    "loss": "BCE + 0.5*Dice",
+    "augmentation": "rot90, flip, date swap, 50% change-centred crops",
+    "normalisation": "joint per-pair per-band median/IQR (terramind.ai.data.normalise_pair)",
+    "pretrained_encoder": {
+      "weights": "SSL4EO-S12 ResNet-18 MoCo, Sentinel-2 L1C 13 bands (Wang et al. 2022), via torchgeo",
+      "source": "https://huggingface.co/torchgeo/resnet18_sentinel2_all_moco",
+      "licence": "CC-BY-4.0",
+      "sha256": "59bfdff99c7af41adfa2557e684ec59aec79f4cf6bb1a2e9714b802f08e2222e",
+      "bands_kept": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "encoder_lr_factor": 0.1
+    },
+    "members": [
+      {
+        "seed": 0,
+        "best_val_f1": 0.40908875290545993,
+        "best_iter": 1250,
+        "train_seconds": 166.86314010620117
+      },
+      {
+        "seed": 1,
+        "best_val_f1": 0.3205869275233437,
+        "best_iter": 2250,
+        "train_seconds": 158.4998917579651
+      },
+      {
+        "seed": 2,
+        "best_val_f1": 0.32646592709984146,
+        "best_iter": 1250,
+        "train_seconds": 159.36465311050415
+      }
+    ],
+    "torch": "2.14.1+cu130",
+    "python": "3.13.16"
+  },
+  "calibration": {
+    "method": "Platt (T, b) on ensemble mean, validation cities",
+    "val_nll_before": 0.12500013345262642,
+    "val_nll_after": 0.06949352815433155
+  },
+  "limitations": [
+    "Trained on 11 OSCD cities of urban change; not validated for floods, fires or crops.",
+    "Trained on L1C top-of-atmosphere reflectance; L2A input is a domain shift.",
+    "10 m resolution: changes narrower than ~20 m are often undetectable.",
+    "OSCD licence restricts use to research; commercial use requires separate training data."
+  ],
+  "test_metrics": {
+    "dataset": "OSCD test split (10 cities)",
+    "source": "research/benchmark_results.csv",
+    "terramind_ensemble": {
+      "pixel_f1": 0.30363500631675666,
+      "pixel_f1_ci95": [
+        0.17319990401579233,
+        0.448064248949127
+      ],
+      "object_precision": 0.5929203539823009,
+      "fp_objects_per_km2": 0.7472540039818891,
+      "gt_object_recall": 0.3867069486404834,
+      "pixel_ece": 0.03684364307299167
+    },
+    "terramind_verify": {
+      "pixel_f1": 0.297112414750938,
+      "pixel_f1_ci95": [
+        0.15971893771865767,
+        0.4564587144037784
+      ],
+      "object_precision": 0.8535211267605634,
+      "fp_objects_per_km2": 0.16894438350894883,
+      "gt_object_recall": 0.3504531722054381
+    },
+    "terramind_verify_cva": {
+      "pixel_f1": 0.24748407747524237,
+      "pixel_f1_ci95": [
+        0.10118028950674407,
+        0.40043734731044967
+      ],
+      "object_precision": 0.4860050890585242,
+      "fp_objects_per_km2": 0.6562839513232244,
+      "gt_object_recall": 0.33987915407854985
+    }
+  }
+}

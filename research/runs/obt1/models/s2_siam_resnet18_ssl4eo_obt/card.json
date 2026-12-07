@@ -1,0 +1,511 @@
+{
+  "name": "s2_siam_resnet18_ssl4eo_obt",
+  "arch": "siam_resnet18",
+  "bands": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B8A",
+    "B11",
+    "B12"
+  ],
+  "members": [
+    "member_0.pt",
+    "member_1.pt",
+    "member_2.pt"
+  ],
+  "member_sha256": [
+    "6b32472ddc5ccf633f2f29b99581674016dfc417cc792c99c3b97f60844d1a9a",
+    "ab5c46a33d7e6a7183cb9b4d469e141c8cc7a0fc0ab9aa67f1ece0fec4be3933",
+    "9d4b9bbab14eec3e8f85a46e211139e488dd635c859652f2523c4309e94ef01e"
+  ],
+  "temperature": 1.541166028152116,
+  "bias": -1.9583907456703673,
+  "params_per_member": 4018033,
+  "training": {
+    "dataset": "OSCD (Daudt et al. 2018), HF mirror blanchon/OSCD_MSI",
+    "processing_level": "L1C",
+    "train_cities": [
+      "train_00",
+      "train_01",
+      "train_03",
+      "train_04",
+      "train_05",
+      "train_06",
+      "train_08",
+      "train_09",
+      "train_10",
+      "train_12",
+      "train_13"
+    ],
+    "extra_training_pairs": [
+      {
+        "name": "extra:abidjan_bingerville",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.052741156684027776
+      },
+      {
+        "name": "extra:abuja_kubwa",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.023301866319444444
+      },
+      {
+        "name": "extra:accra_kasoa",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.033935546875
+      },
+      {
+        "name": "extra:addis_ababa_east",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.029656304253472224
+      },
+      {
+        "name": "extra:ahmedabad_west",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.020643446180555556
+      },
+      {
+        "name": "extra:asuncion",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.01727294921875
+      },
+      {
+        "name": "extra:bangkok_east",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.015448676215277778
+      },
+      {
+        "name": "extra:bengaluru_north",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.015570746527777778
+      },
+      {
+        "name": "extra:bogota_soacha",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.03622775607638889
+      },
+      {
+        "name": "extra:cairo_6th_october",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.013780381944444444
+      },
+      {
+        "name": "extra:cairo_new_capital",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.03375244140625
+      },
+      {
+        "name": "extra:cebu",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.033528645833333336
+      },
+      {
+        "name": "extra:chennai_south",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.014058430989583334
+      },
+      {
+        "name": "extra:colombo_east",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.019707573784722224
+      },
+      {
+        "name": "extra:dakar_diamniadio",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.038370768229166664
+      },
+      {
+        "name": "extra:dar_es_salaam_west",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.021063910590277776
+      },
+      {
+        "name": "extra:delhi_gurugram",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.028333875868055556
+      },
+      {
+        "name": "extra:delhi_noida_ext",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.041849772135416664
+      },
+      {
+        "name": "extra:dhaka_purbachal",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.006578233506944444
+      },
+      {
+        "name": "extra:fortaleza",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.014763726128472222
+      },
+      {
+        "name": "extra:guadalajara_tlajomulco",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.009894476996527778
+      },
+      {
+        "name": "extra:guatemala_city",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.014492458767361112
+      },
+      {
+        "name": "extra:hanoi_west",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.037957085503472224
+      },
+      {
+        "name": "extra:ho_chi_minh_east",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.02886962890625
+      },
+      {
+        "name": "extra:hyderabad_west",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.026828342013888888
+      },
+      {
+        "name": "extra:jakarta_bekasi",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.03471544053819445
+      },
+      {
+        "name": "extra:jakarta_bsd",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.027804904513888888
+      },
+      {
+        "name": "extra:kampala_kira",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.027303059895833332
+      },
+      {
+        "name": "extra:karachi_east",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.018575032552083332
+      },
+      {
+        "name": "extra:kathmandu_valley",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.022664388020833332
+      },
+      {
+        "name": "extra:kigali_east",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.030185275607638888
+      },
+      {
+        "name": "extra:kinshasa_east",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.011067708333333334
+      },
+      {
+        "name": "extra:kolkata_newtown",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.02764892578125
+      },
+      {
+        "name": "extra:lagos_ikorodu",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.026401095920138888
+      },
+      {
+        "name": "extra:lagos_lekki",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.03335910373263889
+      },
+      {
+        "name": "extra:lahore_south",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.03250461154513889
+      },
+      {
+        "name": "extra:lima_north",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.023484971788194444
+      },
+      {
+        "name": "extra:luanda_south",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.024766710069444444
+      },
+      {
+        "name": "extra:lusaka_east",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.023946126302083332
+      },
+      {
+        "name": "extra:manila_cavite",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.022854275173611112
+      },
+      {
+        "name": "extra:mexico_tecamac",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.011691623263888888
+      },
+      {
+        "name": "extra:nairobi_kitengela",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.022650824652777776
+      },
+      {
+        "name": "extra:nairobi_ruiru",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.027601453993055556
+      },
+      {
+        "name": "extra:ouagadougou_east",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.019382052951388888
+      },
+      {
+        "name": "extra:phnom_penh",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.041219075520833336
+      },
+      {
+        "name": "extra:queretaro",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.010965983072916666
+      },
+      {
+        "name": "extra:quito_east",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.022745768229166668
+      },
+      {
+        "name": "extra:santa_cruz_bolivia",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.025750054253472224
+      },
+      {
+        "name": "extra:sao_paulo_west",
+        "shape": [
+          384,
+          384
+        ],
+        "change_fraction": 0.009975857204861112
+      }
+    ],
+    "extra_share": 0.3,
+    "device": "cuda",
+    "mixed_precision": true,
+    "val_cities": [
+      "train_02",
+      "train_07",
+      "train_11"
+    ],
+    "excluded_cities": [],
+    "early_stopping": true,
+    "test_cities": "OSCD official test split (10 cities), untouched during training",
+    "iters": 2500,
+    "batch": 12,
+    "patch": 96,
+    "lr": 0.001,
+    "optimizer": "AdamW+OneCycle",
+    "loss": "BCE + 0.5*Dice",
+    "augmentation": "rot90, flip, date swap, 50% change-centred crops",
+    "normalisation": "joint per-pair per-band median/IQR (terramind.ai.data.normalise_pair)",
+    "pretrained_encoder": {
+      "weights": "SSL4EO-S12 ResNet-18 MoCo, Sentinel-2 L1C 13 bands (Wang et al. 2022), via torchgeo",
+      "source": "https://huggingface.co/torchgeo/resnet18_sentinel2_all_moco",
+      "licence": "CC-BY-4.0",
+      "sha256": "59bfdff99c7af41adfa2557e684ec59aec79f4cf6bb1a2e9714b802f08e2222e",
+      "bands_kept": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "encoder_lr_factor": 0.1
+    },
+    "members": [
+      {
+        "seed": 0,
+        "best_val_f1": 0.31132184191896745,
+        "best_iter": 500,
+        "train_seconds": 145.69577622413635
+      },
+      {
+        "seed": 1,
+        "best_val_f1": 0.3228914328428455,
+        "best_iter": 1250,
+        "train_seconds": 144.37394404411316
+      },
+      {
+        "seed": 2,
+        "best_val_f1": 0.32849104271933854,
+        "best_iter": 1750,
+        "train_seconds": 146.40261149406433
+      }
+    ],
+    "torch": "2.14.1+cu130",
+    "python": "3.13.16"
+  },
+  "calibration": {
+    "method": "Platt (T, b) on ensemble mean, validation cities",
+    "val_nll_before": 0.10645318294147292,
+    "val_nll_after": 0.07472214152160202
+  },
+  "limitations": [
+    "Trained on 11 OSCD cities of urban change plus 49 extra pairs; not validated for floods, fires or crops.",
+    "Trained on L1C top-of-atmosphere reflectance; L2A input is a domain shift.",
+    "10 m resolution: changes narrower than ~20 m are often undetectable.",
+    "OSCD licence restricts use to research; commercial use requires separate training data."
+  ]
+}

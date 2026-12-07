@@ -232,6 +232,8 @@ run without weights. The double is declared as such in the test code.
     GPU run reproduced Verify's results closely, but single-model scores varied by up to 0.19 between runs;
   - the current verification policy sends every unclaimed classical (CVA) candidate to the review queue:
     3838 objects on clean test imagery, 12.5 per km²;
+  - 49 extra training areas exported from Earth Engine (Open Buildings Temporal labels) lowered validation and test
+    F1 (test 0.304 → 0.212) and were not adopted (D21);
   - Platt calibration again worsened pixel ECE;
   - one bright, arid test city is still largely missed (F1 0.14).
 
