@@ -18,12 +18,29 @@ from reportlab.lib import colors  # noqa: E402
 from reportlab.lib.pagesizes import A4  # noqa: E402
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet  # noqa: E402
 from reportlab.lib.units import mm  # noqa: E402
-from reportlab.platypus import Image, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle  # noqa: E402
+from reportlab.platypus import (  # noqa: E402
+    Image,
+    KeepTogether,
+    PageBreak,
+    Paragraph,
+    SimpleDocTemplate,
+    Spacer,
+    Table,
+    TableStyle,
+)
 from sqlalchemy import select  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
 
 from ..ai.evidence import ABSTAIN_TEXT  # noqa: E402
-from ..db.models import Analysis, Area, ChangeObservation, ImageryAsset, Project, Report, VerificationRecord  # noqa: E402
+from ..db.models import (  # noqa: E402
+    Analysis,
+    Area,
+    ChangeObservation,
+    ImageryAsset,
+    Project,
+    Report,
+    VerificationRecord,
+)
 from ..geo.grid import to_crs  # noqa: E402
 from ..geo.render import stretch  # noqa: E402
 from ..pipeline.ingest import load_asset  # noqa: E402

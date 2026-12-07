@@ -12,3 +12,4 @@ frontend/dist
 .env
 .env.*
 !.env.example
+models_runs

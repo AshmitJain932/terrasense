@@ -108,6 +108,7 @@ def train_one(
     device="cpu",
     amp=False,
     enc_lr=0.1,
+    weights=None,
 ):
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
@@ -133,7 +134,7 @@ def train_one(
     eval_every = max(iters // 10, 50)
     for it in range(1, iters + 1):
         model.train()
-        A, B, M = sample_patches(train_pairs, batch, patch, rng, normed=train_norm)
+        A, B, M = sample_patches(train_pairs, batch, patch, rng, normed=train_norm, weights=weights)
         a, b, m = (torch.from_numpy(x).to(device, non_blocking=True) for x in (A, B, M))
         with torch.autocast("cuda", dtype=torch.float16, enabled=amp):
             lg = model(a, b)
@@ -195,6 +196,12 @@ def main():
     ap.add_argument("--pretrained", default=None, help="SSL4EO-S12 checkpoint matching --arch (siam_resnet18/50)")
     ap.add_argument("--encoder-lr", type=float, default=0.1, help="encoder learning-rate factor when --pretrained")
     ap.add_argument("--extra-data", nargs="*", default=[], help="directories of extra training .npz pairs")
+    ap.add_argument(
+        "--extra-share",
+        type=float,
+        default=None,
+        help="fraction of training patches drawn from --extra-data (default: in proportion to area)",
+    )
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--no-validation", action="store_true", help="fixed --iters, no early stopping/calibration (CV)")
     ap.add_argument("--exclude-cities", nargs="*", default=[], help="training cities never used (CV held-out fold)")
@@ -226,6 +233,13 @@ def main():
         tr, va = split_train_val(pairs)
     extra = load_extra(a.extra_data)
     tr_cities = [p.name for p in tr]
+    weights = None
+    if a.extra_share is not None:
+        if not extra or not 0 < a.extra_share < 1:
+            raise SystemExit("--extra-share needs --extra-data and a value between 0 and 1")
+        area_o, area_e = sum(p.mask.size for p in tr), sum(p.mask.size for p in extra)
+        weights = [p.mask.size / area_o * (1 - a.extra_share) for p in tr]
+        weights += [p.mask.size / area_e * a.extra_share for p in extra]
     tr = tr + extra
     log(f"train cities={tr_cities} (+{len(extra)} extra pairs) val cities={[p.name for p in va]}")
     log(f"device={a.device} amp={amp}")
@@ -249,6 +263,7 @@ def main():
             a.device,
             amp,
             a.encoder_lr,
+            weights,
         )
         fn = f"member_{s}.pt"
         torch.save(m.state_dict(), out / fn)
@@ -280,6 +295,9 @@ def main():
             "extra_training_pairs": [
                 {"name": p.name, "shape": list(p.mask.shape), "change_fraction": float(p.mask.mean())} for p in extra
             ],
+            "extra_share": a.extra_share
+            if a.extra_share is not None
+            else (round(sum(p.mask.size for p in extra) / sum(p.mask.size for p in tr), 4) if extra else None),
             "device": a.device,
             "mixed_precision": amp,
             "val_cities": [p.name for p in va],

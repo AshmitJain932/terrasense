@@ -20,6 +20,7 @@ NAMES = {
     "siam_resnet18_scratch": "Siam-ResNet18, no pretraining, 1 member (ablation)",
     "siam_resnet50_ssl4eo_ens": "Siam-ResNet50, SSL4EO-pretrained, ensemble",
     "siam_resnet50_ssl4eo_extra": "Siam-ResNet50, SSL4EO-pretrained, + extra training data",
+    "siam_resnet18_ssl4eo_obt": "Siam-ResNet18, SSL4EO-pretrained, + Open Buildings Temporal areas",
     "terramind_ensemble": "TerraMind detector ensemble (calibrated; see detector line)",
     "terramind_verify": "**TerraMind Verify**, model candidates",
     "terramind_verify_cva": "**TerraMind Verify**, model + CVA candidates",
@@ -95,7 +96,7 @@ def main(path=ROOT / "research" / "benchmark_results.json"):
                 else f"{f(r['pixel_f1'])} / {f(r['object_precision'])} / {f(r['fp_objects_per_km2'], 2)} / "
                 f"{f(r['gt_object_recall'])}"
             )
-        p(f"| {NAMES[m]} | " + " | ".join(cells) + " |")
+        p(f"| {NAMES.get(m, m)} | " + " | ".join(cells) + " |")
 
     p("\n### Table 3 - calibration and selective prediction (condition `none`)\n")
     p("| Method | Pixel ECE | Pixel Brier | Pixel NLL | Pixel AURC |")
@@ -148,7 +149,7 @@ def main(path=ROOT / "research" / "benchmark_results.json"):
         for m in ("cva_otsu", "fc_siam_diff_ens", "terramind_ensemble", "terramind_verify", "terramind_verify_cva")
         if f"none/{m}" in per_city
     ]
-    p("| City | km² | GT objects | " + " | ".join(NAMES[m].replace("**", "") for m in show) + " |")
+    p("| City | km² | GT objects | " + " | ".join(NAMES.get(m, m).replace("**", "") for m in show) + " |")
     p("|---|---|---|" + "---|" * len(show))
     cities = [u["city"] for u in per_city[f"none/{show[0]}"]]
     for i, city in enumerate(cities):

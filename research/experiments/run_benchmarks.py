@@ -178,7 +178,12 @@ class Runner:
             if d != detector and (models_dir / d / "card.json").exists():
                 self.compare[ens_key(d)] = load_ensemble(models_dir / d, DEVICE)
         fcsd = "s2_fc_siam_diff_ens"
-        self.fcsd_member0 = (self.ens if detector == fcsd else load_ensemble(models_dir / fcsd, DEVICE)).members[0]
+        if detector == fcsd:
+            self.fcsd_member0 = self.ens.members[0]
+        elif (models_dir / fcsd / "card.json").exists():
+            self.fcsd_member0 = load_ensemble(models_dir / fcsd, DEVICE).members[0]
+        else:
+            print(f"WARNING: {fcsd} missing - fc_siam_diff_single will be skipped", flush=True)
         for name, d in (("fc_ef", "s2_fc_ef"), ("bit_lite", "s2_bit_lite")):
             if (models_dir / d / "card.json").exists():
                 self.singles[name] = load_ensemble(models_dir / d, DEVICE).members[0]

@@ -25,3 +25,6 @@ frontend/dist/
 !.env.example
 *.pem
 *.key
+
+# Colab experiment outputs (weights are OSCD-derived: never commit)
+models_runs/

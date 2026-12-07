@@ -89,11 +89,15 @@ def split_train_val(pairs: list[ChangePair]):
     return tr, va
 
 
-def sample_patches(pairs, n: int, size: int, rng: np.random.Generator, pos_frac: float = 0.5, normed=None):
-    """Random crops with flips/rot90 and date swap. Half the crops are centred on change pixels."""
+def sample_patches(
+    pairs, n: int, size: int, rng: np.random.Generator, pos_frac: float = 0.5, normed=None, weights=None
+):
+    """Random crops with flips/rot90 and date swap. Half the crops are centred on change pixels.
+
+    Pairs are drawn in proportion to their area unless ``weights`` (one per pair) is given."""
     A, B, M = [], [], []
     norm = normed if normed is not None else [normalise_pair(p.image1, p.image2) for p in pairs]
-    weights = np.array([p.mask.size for p in pairs], dtype=float)
+    weights = np.array([p.mask.size for p in pairs] if weights is None else weights, dtype=float)
     weights /= weights.sum()
     for _ in range(n):
         k = rng.choice(len(pairs), p=weights)

@@ -123,6 +123,10 @@ weights as downloads. Both scripts use CUDA automatically when it is available (
   (`colab_cross_validation.ipynb`, `docs/DECISIONS.md` D19). It trains 5 fold models and a final detector, fits
   calibration, threshold, verifier and policy on out-of-fold predictions instead of 3 validation cities, and tests
   once.
+- [More training data from Google Earth Engine](https://colab.research.google.com/github/AshmitJain932/terrasense/blob/main/notebooks/colab_earth_engine_extra_data.ipynb)
+  (`colab_earth_engine_extra_data.ipynb`, D21). It exports about 50 areas of Sentinel-2 L1C imagery with
+  "new building" labels from Open Buildings Temporal, then trains the detector without and with them and benchmarks
+  both. Needs an Earth Engine Cloud project (the free noncommercial tier is enough).
 
 `run_benchmarks.py` also selects the detector (best validation pixel F1), fits the object verifier, the policy
 thresholds and the candidate pool on the validation cities, and writes `models/s2_object_verifier/`.

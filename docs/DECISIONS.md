@@ -283,3 +283,32 @@ consequences, including what the decision costs.
     `noise` 4). Clean claims rose from 328 to 330; precision 0.838 → 0.839; GT objects found 0.335 → 0.338.
   - Cost: in the CVA-pool variant, 41 correctly rejected false objects (clean) became abstentions. They are still
     not claimed, but the review queue grows.
+
+
+## D21. Extra training areas from Earth Engine (recorded before any result)
+
+- **Context:** the detector learns from 11 OSCD cities. More and more varied training areas is the most direct
+  route to better detection. Earth Engine hosts labels and matching imagery together.
+- **Data** (`research/experiments/ee_export.py`, `notebooks/colab_earth_engine_extra_data.ipynb`):
+  - 50 areas of 3.84 km × 3.84 km on fast-growing city edges in Africa, South Asia, South-East Asia and Latin
+    America (the coverage of the label source), each seen in 2018 and 2023. Every OSCD city, including training,
+    validation and test cities, is at least 50 km away; the exporter refuses anything closer.
+  - Imagery: Sentinel-2 L1C, 13 bands, a per-pixel median of Cloud Score+ masked scenes per year (`cs_cdf` ≥ 0.60).
+  - Labels: Open Buildings 2.5D Temporal (CC BY 4.0 / ODbL). Change = built fraction ≥ 0.5 in 2023 and ≤ 0.1 in
+    2018, where "built" is `building_presence` ≥ 0.5 sampled at 2 m. Pixels without a clear observation or label
+    coverage in either year are never labelled change; an area with more than 2% such pixels is skipped.
+- **Experiment:** the current recipe (Siamese ResNet-18, SSL4EO-pretrained, ×3, 2500 iterations, seeds 0-2) is
+  trained twice in the same run, without and with the new areas. The new areas supply 30% of training patches
+  (`--extra-share 0.3`, fixed now). Validation and test stay OSCD-only.
+- **Adoption rule, fixed now:** adopt the new data into the product only if the ensemble's validation pixel F1 beats
+  the same-run baseline by at least 0.03 (single members varied by up to 0.19, so smaller gains are not credible
+  with 3 validation cities). Test results are reported whatever they are and do not decide adoption.
+- **Known mismatches, stated before the result:**
+  - The labels are narrower than OSCD's: roads, cleared land and unfinished construction count as change in OSCD
+    but not here.
+  - `building_presence` is uncalibrated model output (itself derived from Sentinel-2), not survey truth.
+  - Yearly medians are smoother than the single scenes in OSCD.
+  - The areas are all in the Global South; OSCD's validation and test cities are mostly in Europe, the US, the Middle
+    East, China and Brazil. A gain or loss on OSCD therefore says little about performance in the new regions.
+- **Licence note:** the export uses an Earth Engine noncommercial project. Using the exported data or models
+  trained on it in a paid product needs a commercial Earth Engine licence; check the terms before that step.
